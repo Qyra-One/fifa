@@ -81,3 +81,16 @@ Reference values were fitted from pitch markings in stills of a screen recording
 Two of the three reference stills fit within 2 pixels; the third is off by about 10. The table's colours are from night matches.
 
 Checks: types and build pass, unit tests 29 of 29, two-phone suite 44 of 44, solo suite 32 of 32 twice in a row. The solo suite had failed once before that: its fast-forward ran through a goal without letting the replay wipe's timer fire, so the match never restarted. The test now waits for it. Six forced goals each played the whole sequence and returned to play in 35 to 36 seconds. No frame rate was measured: there is no graphics chip here.
+
+## Passing, crowd and running, 25 December 2026
+| | Before | After |
+|---|---|---|
+| Passes that go to the player pointed at (951 aims with a teammate within 25 degrees) | 80% | 100% |
+| Passes sent more than 25 degrees off the aim | 10.5% | 0.2% |
+| Crowd colour saturation, of 255 (reference 79) | 156 | 104 |
+
+Running: the legs froze when a player was moved to a new spot while already at speed. It was found with a test script that does exactly that. Across three normal matches (about 355,000 running frames) it happened in none, before or after the fix. A unit test covers it.
+
+Difficulty is too low: a crude scripted player averages 6.5-0.5 on the easiest level and 4.5-1.3 on the hardest (six short matches each). Many of the goals come from runners who are clean through on the keeper. Faster keeper reactions were tried, made no clear difference and were taken out.
+
+Checks: types and build pass, unit tests 32 of 32, two-phone suite 44 of 44, solo suite 32 of 32. No frame rate was measured: there is no graphics chip here.

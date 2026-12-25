@@ -18,7 +18,8 @@
 - [ ] Fit the remaining 198 players from pictures (needs a permitted source of reference pictures)
 - [x] Sculpted heads for Ronaldo, Bellingham, Neymar and Musiala
 - [ ] Point qyra.page at GitHub and switch on Pages (repository owner)
-- [ ] Passing led more by stick direction, less by automatic targeting
+- [x] Passing led by stick direction
+- [ ] Defending and keepers against a runner who gets clean through (a scripted player wins about 5-1 even on the hardest level)
 - [ ] Two real phones on the live address
 - [ ] Frame rate and heat on an M4 MacBook Air at 1080p
 - [ ] Safari and Firefox pass

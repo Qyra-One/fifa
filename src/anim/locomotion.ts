@@ -15,13 +15,12 @@ export class Locomotion {
   constructor(public rig: Rig) {}
   reset(x: number, z: number, yaw: number) { for (let i = 0; i < 2; i++) { const s = i ? -1 : 1, w = .11 * this.rig.scale * s; this.fx[i] = this.lx[i] = x + Math.cos(yaw) * w; this.fz[i] = this.lz[i] = z - Math.sin(yaw) * w; this.fy[i] = 0; this.yaw[i] = this.lyaw[i] = yaw; this.pitch[i] = 0; this.stance[i] = true; } this.vx = this.vz = this.ax = this.az = this.speed = 0; this.prevYaw = yaw; this.init = true; }
   update(dt: number, x: number, z: number, vx: number, vz: number, yaw: number, opt: { stanceWide?: number; crouch?: number; carry?: number } = {}) {
-    if (!this.init) this.reset(x, z, yaw);
-    if (Math.hypot(this.fx[0] - x, this.fz[0] - z) > 3) this.reset(x, z, yaw);
+    if (!this.init || Math.hypot(this.fx[0] - x, this.fz[0] - z) > 3) { this.reset(x, z, yaw); this.vx = vx; this.vz = vz; this.speed = Math.hypot(vx, vz); }
     const r = this.rig, s = r.scale, k = 1 - Math.exp(-dt * 12);
     if (dt > 0) { const ax = (vx - this.vx) / dt, az = (vz - this.vz) / dt, ka = 1 - Math.exp(-dt * 7); this.ax += (clamp(ax, -14, 14) - this.ax) * ka; this.az += (clamp(az, -14, 14) - this.az) * ka;
       let dy = yaw - this.prevYaw; dy -= Math.round(dy / 6.28318) * 6.28318; this.yawRate += (clamp(dy / dt, -9, 9) - this.yawRate) * ka; this.prevYaw = yaw; }
     this.vx = vx; this.vz = vz; this.speed += (Math.hypot(vx, vz) - this.speed) * k; const v = this.speed;
-    const sn = Math.sin(yaw), cs = Math.cos(yaw), fwd = v > .2 ? (vx * sn + vz * cs) / v : 1, lat = v > .2 ? (vx * cs - vz * sn) / v : 0;
+    const sn = Math.sin(yaw), cs = Math.cos(yaw), now = Math.hypot(vx, vz), fwd = now > .2 ? (vx * sn + vz * cs) / now : 1, lat = now > .2 ? (vx * cs - vz * sn) / now : 0; // by the real speed: the smoothed one lags, and dividing by it once froze the legs
     let f = curve(v, FREQ) * (1 + .22 * (1 - Math.max(0, fwd))), d = curve(v, DUTY); const wide = lerp(.115, .045, clamp(v / 6, 0, 1)) * s + (opt.stanceWide ?? 0) * (1 - clamp(v / 4, 0, 1)) + .05 * Math.abs(lat);
     const rest = (i: number) => { const w = wide * (i ? -1 : 1); return [x + cs * w, z - sn * w]; };
     const moving = v > .35;

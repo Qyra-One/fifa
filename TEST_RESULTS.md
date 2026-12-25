@@ -17,7 +17,7 @@ The test reads the QR code from a screenshot of the main screen and opens that a
 Link round trip, both ends on this one machine: median 1.1 to 1.2 ms, p95 1.6 to 2.0 ms with drawing paused. With software drawing running, the median was about 160 ms because the processor was saturated. Neither number says anything about real Wi-Fi.
 
 ## Latest run, 25 December 2026
-Type check clean, unit tests 13 of 13, browser suite 39 of 39, production build passes. For eight of the fitted players, the head was rendered at the picture's angle and measured with the same detector: mean landmark difference 1.6 to 2.7 mm, most proportions within about 5%, with the lips and chin less accurate. The cost of strand hair on a real GPU has not been measured.
+Type check clean, unit tests 13 of 13, browser suite 41 of 41, production build passes. For eight of the fitted players, the head was rendered at the picture's angle and measured with the same detector: mean landmark difference 1.6 to 2.7 mm, most proportions within about 5%, with the lips and chin less accurate. The cost of strand hair on a real GPU has not been measured.
 
 ## Bugs found by testing and fixed
 - The final whistle could sound during a shootout and restart it.

@@ -41,7 +41,7 @@ const RAW: Record<string, string> = {
 7 Vinny_Junior 7 f0 1 14 9 S dafc h2o2B-1
 8 Bruno_Gimma-raysh 3 f1 5 37 5 A pte
 9 Coon-ya 3 f7 3 37 7 B dfwe
-10 Neymar 3 f7 3 73 6 A dpfac j-1
+10 Neymar 3 f1 3 73 6 A dpfac j-1
 11 Raffeen-ya 3 c1 2 75 8 A xfew
 12 Weverton 3 s0 3 30 4 C -
 13 Daneelo 3 s1 3 37 5 C tc
@@ -64,7 +64,7 @@ const RAW: Record<string, string> = {
 4 Arow-joe 1 s1 1 62 7 C tc
 5 Dallow 1 n1 2 26 7 B xe
 6 Noonesh 4 f0 2 47 8 B ed
-7 Ronaldo 2 q1 0 23 7 A fhwsa j4c3b2k2B2
+7 Ronaldo 2 m1 0 23 7 A fhwsa j4c3b2k2B2
 8 Bruno_Fernandez 1 n1 5 62 5 S pwxe h2l2
 9 Ramosh 1 n2 2 26 6 B fh
 10 Bernardo_Silva 0 n2 6 56 5 A dpeac h-2l1B-3

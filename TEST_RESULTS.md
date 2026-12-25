@@ -95,6 +95,17 @@ Difficulty is too low: a crude scripted player averages 6.5-0.5 on the easiest l
 
 Checks: types and build pass, unit tests 32 of 32, two-phone suite 44 of 44, solo suite 32 of 32. No frame rate was measured: there is no graphics chip here.
 
+## Tackles, turns and broadcast view, 25 December 2026
+Unit tests 39 of 39, two-phone browser suite 44 of 44, one-phone suite 32 of 32, type check and build clean.
+
+| Computer v computer, 40 matches each | Before | After |
+|---|---|---|
+| Crosses per match (reaching a team-mate) | 2.4 (0.4) | 3.8 (1.0) |
+| Goals per match | 0.9 | 1.2 |
+| Hip height in a slide tackle | 0.41 m | 0.18 m |
+
+Scripted passing player, six short matches per level: 2.3-0.0 on the easiest, 2.0-0.7 on the middle, 0.3-1.3 on the hardest. Keeper, 20 staged shots: hand to ball median 0.15 m, touching 70% (unchanged within noise).
+
 ## On-pitch rebuild, 25 December 2026
 Unit tests 39 of 39 (seven new ones in `tests/physics.test.ts`), two-phone browser suite 44 of 44, one-phone suite 32 of 32, type check and build clean.
 

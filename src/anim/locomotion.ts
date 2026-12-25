@@ -51,7 +51,7 @@ export class Locomotion {
       } else {
         if (this.stance[i]) { this.stance[i] = false; this.lx[i] = this.fx[i]; this.lz[i] = this.fz[i]; this.lyaw[i] = this.yaw[i]; }
         const q = clamp((ph - d) / (1 - d), 0, 1), tr = (1 - q) * (1 - d) / f, ah = tr + (moving ? d / (2 * f) : 0), rt = rest(i);
-        const e = smooth(Math.pow(q, .8)), tx = rt[0] + vx * ah, tz = rt[1] + vz * ah;
+        const e = smooth(Math.pow(q, .8)), push = moving ? .021 * s : 0, tx = rt[0] + vx * ah - clamp(this.ax, -12, 12) * push, tz = rt[1] + vz * ah - clamp(this.az, -12, 12) * push; /* braking and cutting: the foot is planted against the push */
         this.fx[i] = lerp(this.lx[i], tx, e); this.fz[i] = lerp(this.lz[i], tz, e);
         let dy = yaw - this.lyaw[i]; dy -= Math.round(dy / 6.28318) * 6.28318; this.yaw[i] = this.lyaw[i] + dy * e;
         const early = Math.pow(Math.sin(Math.PI * Math.pow(q, .72)), 1.15);
@@ -68,10 +68,10 @@ export class Locomotion {
     // --- body
     const run = clamp((v - 1.8) / 2.2, 0, 1), c = Math.cos(this.phase * 2 * Math.PI - d * Math.PI), sprint = clamp((v - 5) / 4, 0, 1); // c=+1 : left mid-stance
     this.breath += dt * (1.6 + sprint);
-    const crouch = (opt.crouch ?? 0) * (1 - sprint * .5); this.crouch += (crouch - this.crouch) * k;
+    const cut = clamp((Math.hypot(this.ax, this.az) - 4) / 8, 0, 1), crouch = Math.max((opt.crouch ?? 0) * (1 - sprint * .5), cut * .55); this.crouch += (crouch - this.crouch) * k;
     const bob = moving ? Math.cos(2 * (this.phase * 2 * Math.PI - d * Math.PI)) * lerp(-.018, -.034, run) * Math.min(1, v) : Math.sin(this.breath) * .003;
     const acl = this.ax * sn + this.az * cs, ala = this.ax * cs - this.az * sn;
-    const pitchLean = clamp(acl * 1.55, -15, 20) + v * Math.max(-.3, fwd) * 1.05, side = clamp(ala * 2.3 + this.yawRate * v * .28, -26, 26);
+    const pitchLean = clamp(acl * 1.55, -15, 20) + v * Math.max(-.3, fwd) * 1.05, side = clamp(ala * 2.6 + this.yawRate * v * .3, -30, 30);
     const h = r.sk.hipY * s * lerp(.985, .955, run) - .02 * Math.abs(side) / 14 * s - this.crouch * .2 * s + (this.swing.on ? this.swing.hop - .02 : bob) * s;
     const leanX = Math.sin(pitchLean * .0174) * .10, leanS = Math.sin(side * .0174) * .22;
     r.root[0] = x + sn * leanX + cs * leanS; r.root[1] = h; r.root[2] = z + cs * leanX - sn * leanS;

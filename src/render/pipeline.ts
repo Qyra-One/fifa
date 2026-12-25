@@ -14,7 +14,7 @@ const v = <T,>(x: T) => ({ value: x });
 export interface Grade { exposure: number; fog: THREE.Color; fogK: number; contrast: number; sat: number; warm: number; vignette: number; bloom: number }
 export class Pipeline {
   r: THREE.WebGLRenderer; q: Quality = QUALITY.High; w = 1; h = 1; dyn = 1; main!: THREE.WebGLRenderTarget; ao!: THREE.WebGLRenderTarget; ao2!: THREE.WebGLRenderTarget; mips: THREE.WebGLRenderTarget[] = []; dofT!: THREE.WebGLRenderTarget; cam = new THREE.OrthographicCamera(); quad: THREE.Mesh; scn = new THREE.Scene(); cssW = 1; cssH = 1; dpr = 1;
-  grade: Grade = { exposure: 1, fog: new THREE.Color(.05, .07, .1), fogK: .0016, contrast: 1.2, sat: 1.12, warm: 0, vignette: .28, bloom: .055 }; focus = 0; aperture = 0; fade = 0; flash = 0; time = 0; mAO; mBlur; mDown; mUp; mDof; mFinal; letter = 0;
+  grade: Grade = { exposure: 1, fog: new THREE.Color(.05, .07, .1), fogK: .0016, contrast: 1.2, sat: 1.12, warm: 0, vignette: .16, bloom: .055 }; focus = 0; aperture = 0; fade = 0; flash = 0; time = 0; mAO; mBlur; mDown; mUp; mDof; mFinal; letter = 0;
   constructor(canvas: HTMLCanvasElement) {
     const r = this.r = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false, depth: false, alpha: false, preserveDrawingBuffer: new URLSearchParams(location.search).has('shot') }); r.toneMapping = THREE.NoToneMapping; r.outputColorSpace = THREE.SRGBColorSpace; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.autoClear = false; r.info.autoReset = false; r.setPixelRatio(1);
     this.quad = new THREE.Mesh(tri); this.quad.frustumCulled = false; this.scn.add(this.quad); const D = `uniform sampler2D tD; uniform vec2 uNF; float lin(float d){ return uNF.x*uNF.y/(uNF.y-d*(uNF.y-uNF.x)); }`;

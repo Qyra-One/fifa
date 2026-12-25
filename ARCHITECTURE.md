@@ -39,6 +39,7 @@ Recordings are made offline in three steps, all in `tools/commentary`:
 
 ## Kicks, saves and the ball
 - `src/anim/swing.ts` places both feet for a kick or a trap from where the ball will be at contact; the clip only moves hips, trunk and arms. `Locomotion` takes the feet back when it ends.
+- A standing tackle uses the same foot placement (`poke`). `slide` and `hurdle` are clips; in `Match.nick` the slider sweeps the ball away from the side the man is on.
 - `Match.planSave` decides a save once (`Save`: point, time, body roll). `keeper()` waits until the dive will meet the ball; `stage.ts` puts the gloves on that point.
 - `Ball` gives a touched ball rolling spin; a proper kick (`launch`) sets its own. `netHit` reports how far the net is pushed, which `goalnet.ts` draws.
 - An opponent can only take the ball from its owner by `tackle()`, or once it is 1.75 m away from him.

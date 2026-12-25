@@ -82,5 +82,5 @@ const HANDS: Record<string, (t: number) => Place> = {
   handsHead: t => ({ at: [.125, .125, .0], f: [-.62, .76, -.12], p: [-.76, -.62, 0], e: [1, -.1, .35], w: ss(.04, .42, t) * (1 - ss(2.7, 3.15, t)), head: true }),
   clapHigh: t => ({ at: [.024 + .12 * Math.abs(Math.cos(t / .42 * Math.PI)), .30, .20], f: [-.05, 1, .12], p: [-1, 0, 0], e: [1, -.2, .1], w: 1, head: false }),
 };
-const KICKS = new Set(['pass', 'shoot', 'volley']), DIVES = new Set(['dive', 'diveLow']);
+const KICKS = new Set(['pass', 'shoot', 'volley', 'tackle']), DIVES = new Set(['dive', 'diveLow']);
 const SAVE = new Float32Array(NB * 4), FQ = new Float32Array(4), TMP = new Float32Array(4);

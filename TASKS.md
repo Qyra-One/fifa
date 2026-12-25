@@ -24,7 +24,9 @@
 - [x] Defending rebuilt: goal-side containing, cutting off the run, cover near goal, tackles needed to win the ball; five levels regraded
 - [x] Ball rebuilt: skid then roll, pace of passes, rebounds off bodies, a net that gives and holds the ball
 - [ ] Gloves meet the ball on about 7 saves in 10; the rest are blocks with the body or a few centimetres out
-- [ ] Turning and small steps still simpler than the reference game; tackles and falls still use fixed animations
+- [x] Cuts and turns: the body turns first, hips sink and the foot plants against the push
+- [x] Slide tackle lies on the grass, the man jumps the legs, the ball is swept aside; standing tackle steps to where the ball is
+- [ ] Movement is still simpler than motion capture; fouled falls and getting up are fixed animations
 - [ ] Crosses are rare from the computer (about 2 to 4 a match)
 - [ ] Two real phones on the live address
 - [ ] Frame rate and heat on an M4 MacBook Air at 1080p

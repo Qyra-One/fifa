@@ -25,7 +25,7 @@ float mow2(vec2 P){ float k=fract((P.y+${hz.toFixed(2)})/11.333333); return smoo
 float wear(vec2 P){ vec2 g=vec2(${hx.toFixed(2)}-abs(P.x),P.y); float n=texture2D(uNoise,P*.09).b*.6+texture2D(uNoise,P*.31).a*.4; float w=1.1*exp(-dot((g-vec2(1.2,0.))*vec2(.42,.26),(g-vec2(1.2,0.))*vec2(.42,.26))); w+=.55*exp(-dot(g-vec2(11.,0.),g-vec2(11.,0.))*.9); w+=.35*exp(-dot(P,P)*.18); w+=.30*exp(-pow(abs(P.y)-${(hz + .75).toFixed(2)},2.)*3.)*step(0.,P.x*sign(P.y)); w+=.12; return clamp(smoothstep(.42,.95,w*(.45+n*1.1)),0.,1.); }
 /* tint for a turf point: lean = which way the mower laid the blades */
 vec3 turfTint(vec2 P, vec3 V, out float w){ vec4 n=texture2D(uNoise,P*.021); vec4 n2=texture2D(uNoise,P*.13+.37); w=wear(P); vec2 vd=normalize(V.xz+1e-4); float graze=1.-abs(V.y); float a=mow(P)*vd.y, b=mow2(P)*vd.x; float s=clamp((a*1.15+b*.10)*(.55+.45*graze),-1.,1.); 
-  vec3 c=mix(vec3(.0245,.0555,.0105),vec3(.0505,.0945,.0195),.5+.5*s); c*=.74+.46*n.r+.22*(n2.g-.5)+.22*(n2.a-.5); c=mix(c,c*vec3(1.18,1.02,.84),smoothstep(.52,.85,n.g)*.45); c=mix(c,vec3(.085,.070,.038)*(.8+.4*n2.b),w*.72); return c; }
+  vec3 c=mix(vec3(.0315,.0625,.0135),vec3(.0500,.0915,.0205),.5+.5*s); c*=.74+.46*n.r+.22*(n2.g-.5)+.22*(n2.a-.5); c=mix(c,c*vec3(1.18,1.02,.84),smoothstep(.52,.85,n.g)*.45); c=mix(c,vec3(.085,.070,.038)*(.8+.4*n2.b),w*.72); return c; }
 `;
 export interface PitchOpts { blades: number }
 export class Pitch {

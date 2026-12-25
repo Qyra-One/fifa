@@ -12,7 +12,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "soak": "node --import tsx tests/soak.ts",
-    "e2e": "node tests/e2e/run.mjs"
+    "e2e": "node tests/e2e/run.mjs && node tests/e2e/solo.mjs"
   },
   "dependencies": {
     "mqtt": "^5.18.1",

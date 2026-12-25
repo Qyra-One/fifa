@@ -1,8 +1,8 @@
 # Status
-**Playable build is in `docs/`.** All five menu modes run from start to finish in a browser.
+**Playable build is in `docs/`.** All six menu modes run from start to finish in a browser.
 
 ## Working and tested in Chromium
-Matches with full rules, computer opponents, substitutions, formations, extra time and shootouts; pre-match, goal, card, substitution, half-time, full-time and trophy scenes; replays; commentary with captions and spoken player names; tournament with saved progress; QR rooms with two phone controllers.
+Matches with full rules, computer opponents, substitutions, formations, extra time and shootouts; pre-match, goal, card, substitution, half-time, full-time and trophy scenes; replays; commentary with captions, led by player names and driven by what is happening in the match; tournament with saved progress; QR rooms with one phone (against the computer) or two.
 
 ## Not yet confirmed
 - **Real iPhone and Android phones.** Tested with emulated phones only.
@@ -14,4 +14,6 @@ Matches with full rules, computer opponents, substitutions, formations, extra ti
 ## Known limits
 - Ten players (Messi, Vinícius, Kane, Yamal, Dembélé, Mbappé, Olise, Wirtz, Bruno Fernandes, Vitinha) have heads fitted to measurements from reference pictures. Ronaldo, Bellingham, Neymar and Musiala have heads sculpted by hand to written millimetre targets (`tools/likeness/sculpt.json`), not measured from pictures. The other 194 are built from written descriptions (`BEARDS`, `SHAPES`, `PORTRAIT` in `src/data/scouting.ts`): hair type, temples, facial hair by area, brows and face shape. They suggest the player rather than match them, and lesser-known players are partly generic. Wikimedia refused automated downloads on 25 December 2026, so no further pictures were measured. None are face scans.
 - Detailed skin and sweat appear in close-ups on Ultra, High and Balanced.
+- One phone works in *Play with your phone* only; Tournament and Training Ground use the keyboard or a gamepad.
+- The commentators are synthetic voices (Kokoro) with added performance. Pitch, pace and loudness are measured; nobody has judged them by ear on the build machine.
 - No TURN server: on strict networks, controllers use the slower relay path.

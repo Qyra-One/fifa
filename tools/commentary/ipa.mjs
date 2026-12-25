@@ -1,0 +1,12 @@
+// How a British commentator says each surname, by shirt number (IPA, the symbols the voice model knows).
+const T = {
+  ARG: `mˈuːsəʊ|sɛnˈeɪsi|tˌæliəfˈiːkəʊ|mˌɒntiˈɛl|pəɹˈeɪdɛz|lɪsˈændɹəʊ mɑːtˈiːnɛz|də pˈɔːl|bˈɑːkəʊ|ˈælvəɹɛz|mˈɛsi|ləʊ sˈɛlsəʊ|ɹˈuːli|ɹəmˈɛɹəʊ|pəlˈæsiəʊs|ɡɒnzˈɑːlɛz|ælmˈɑːdə|sˌɪmiˈəʊni|pˈæz|ˌɒtəmˈɛndi|məkˈælɪstə|lˈəʊpɛz|laʊtˈɑːɹəʊ mɑːtˈiːnɛz|ɛmˌɪliˈɑːnəʊ mɑːtˈiːnɛz|fɜːnˈændɛz|mɛdˈiːnə|mɒlˈiːnə`,
+  BRA: `ˈælɪsən|ˈɛdəsən|ɡˌæbɹiˈɛl|mɑːkˈiːnjəʊs|kˌæzɪmˈɪəɹəʊ|ˈælɛks sˈændɹəʊ|vˈɪni dʒˈuːniə|bɹˈuːnəʊ ɡˌiːməɹˈaɪʃ|kˈuːnjə|nˈeɪmɑː|ɹæfˈiːnjə|wˈɛvətən|dənˈiːləʊ|bɹˈɛmə|lˈeɪəʊ pəɹˈɛəɹə|dˈʌɡləs sˈæntɒs|fæbˈiːnjəʊ|dənˈiːləʊ sˈæntɒs|ˈɛndɹɪk|pˌækətˈɑː|luːˈiːz ɛnɹˈiːkeɪ|mˌɑːtɪnˈɛli|ˈɛdəsən|iːbˈænjɛz|ˈiːɡɔː tʃiˈɑːɡəʊ|ɹaɪˈæn`,
+  POR: `diˈəʊɡəʊ kˈɒstə|sɛmˈɛdəʊ|ɹˈuːbɛn dˈiːæʃ|æɹɑːˈuːʒəʊ|dˈæləʊ|nˈuːnɛʃ|ɹənˈældəʊ|bɹˈuːnəʊ fɜːnˈændɛz|ɹˈæməʊs|bɜːnˈɑːdəʊ|ʒuːˈaʊ fˈeɪlɪks|ʒuːzˈeɪ sˈɑː|vˈeɪɡə|ɪnˈæsiəʊ|ʒuːˈaʊ nˈɛvɛʃ|tɹɪŋkˈaʊ|leɪˈaʊ|nˈɛtəʊ|ɡˈɛdɛʃ|kænsˈɛləʊ|ɹˈuːbɛn nˈɛvɛʃ|ɹˈuːi sˈɪlvə|vɪtˈiːnjə|səmˈuː kˈɒstə|nˈuːnəʊ mˈɛndɛz|kˌɒnseɪsˈaʊ`,
+  FRA: `sˈæmbə|ɡˈuːstəʊ|dˈiːnjə|ˌuːpəmɛkˈɑːnəʊ|kˈuːndeɪ|kˈəʊneɪ|dˌɛmbəlˈeɪ|tʃˌuːəmˈeɪni|tuːɹˈæm|ˌɛmbˈæpeɪ|əlˈiːseɪ|bˌɑːkəʊlˈɑː|kˈɒnteɪ|ɹˈæbiəʊ|kˈɒnəteɪ|mɛnjˈɒn|səlˈiːbə|zɑːˈɪə ˈɛməɹi|tˈeɪəʊ ɜːnˈændɛz|duːˈeɪ|lˈuːkəs ɜːnˈændɛz|mətˈɛtə|ɹˈɪsə|ʃˈɛəki|ˌækliˈuːʃ|lækɹwˈɑː`,
+  ENG: `pˈɪkfəd|kˈɒnsə|əʊɹˈaɪli|ɹˈaɪs|stˈəʊnz|ɡwˈeɪhi|sˈækə|ˈændəsən|kˈeɪn|bˈɛlɪŋəm|ɹˈæʃfəd|lˌɪvɹəmˈɛntəʊ|dˈiːn hˈɛndəsən|hˈɛndəsən|bˈɜːn|mˈeɪnuː|ɹˈɒdʒəz|ɡˈɔːdən|wˈɒtkɪnz|mˌædweɪˈɛkeɪ|ˈɛzeɪ|tˈəʊni|tɹˈæfəd|ɹˈiːs dʒˈeɪmz|spˈɛns|kwˈɑːnsə`,
+  ESP: `ɹˈaɪə|puːbˈiːl|ɡɹɪmˈældəʊ|ɛɹˈiːk ɡɑːsˈiːə|jɒɹˈɛnteɪ|mɛɹˈiːnəʊ|fˈɛɹæn tˈɒɹɛs|fæbiˈæn ɹuːˈiːz|ɡˈævi|ˈɒlməʊ|pˈiːnəʊ|pˈɒɹəʊ|ʒuːˈæn ɡɑːsˈiːə|læpˈɔːt|baɪˈeɪnə|ɹˈɒdɹi|nˈiːkəʊ wˈɪliəmz|zˌuːbɪmˈɛndi|jæmˈɑːl|pˈɛdɹi|ɔɪˈɑːzəbˌæl|kuːbˈɑːsi|sɪmˈɒn|kˌuːkuːɹˈɛjə|muːnjˈɒz|ɪɡlˈeɪsiəs`,
+  GER: `nˈɔɪə|ɹˈuːdɪɡə|ˈæntɒn|tˈɑː|pˈævləvɪtʃ|kˈɪmɪʃ|hˈævɜːts|ɡəɹˈɛtskə|lˈeɪvəlɪŋ|muːsiˈɑːlə|vˈɒltəmɑːdə|bˈaʊmæn|ɡɹˈəʊs|bˈaɪə|ʃlˈɒtəbˌɛk|ʃtˈɪlə|vˈɜːts|bɹˈaʊn|zˈɑːneɪ|əmˈɪəɹi|nˈuːbəl|ɹˈaʊm|ɛnmˈɛtʃə|tʃˈaʊ|wˌɛdɹɑːˈəʊɡəʊ|ˈʊndæv`,
+  NED: `vəbɹˈʊɡən|ɡˌɪətɹaʊˈiːdə|də ɹˈuːn|væn dˈaɪk|ˈɑːkeɪ|væn hˈɛkə|klˈaɪvət|ɡɹˈɑːvənbɜːk|vˈɛɡhɔːst|mˈɛmfɪs|ɡˈækpəʊ|vˈiːfə|ɹˈuːfs|ɹˈaɪndəz|væn də vˈɛn|tˈɪl|lˈæŋ|mˈɑːlən|bɹˈɒbi|kˈuːpmaɪnəz|də jˈɒŋ|dˈʌmfɹiːs|flˈɛkən|sˈʌməvɪl|hˈɑːtəʊ|tˈɪmbə`,
+};
+export const IPA = {}; for (const [t, s] of Object.entries(T)) s.split('|').forEach((x, i) => { IPA[`${t}-${i + 1}`] = x.trim(); });

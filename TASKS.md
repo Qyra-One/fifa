@@ -6,6 +6,8 @@
 - [x] Cutscenes, replays, cameras
 - [x] Menus, squads, HUD, reports, tournament, training, settings
 - [x] QR rooms, phone controller, reconnect, rematch
+- [x] One phone against the computer
+- [x] Commentary rebuilt: names, match awareness, emotional range, no repeats between matches
 - [x] Unit, simulation and two-phone browser tests
 - [x] Heads fitted to reference measurements: 10 of 208 players
 - [x] Written looks for the other 198 players

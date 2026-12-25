@@ -11,3 +11,4 @@ Browser 3D football. TypeScript, three.js (WebGL2), Vite. No server of our own; 
 - Faces: `looks.bin`, `looks.webp`, `folds.webp` come from `tools/likeness`. Never commit or ship reference photos.
 - Dev pages: `viewer.html`, `faces.html?ids=FRA-10&d=1`, `portraits.html` (driven by `tools/portraits.mjs`).
 - URL switches: `?q=Ultra|High|Balanced|Performance`, `?half=30`, `?seed=5`, `?nointro`, `?dev`, `?broker=ws://…`, `?pad=https://…/pad.html`. F2 or the backquote key opens the developer dashboard.
+- Commentary: what to say is in `src/game/booth.ts` (only true statements; tested in `tests/booth.test.ts`), the script in `tools/commentary`. After changing lines or squads, re-record (steps in ARCHITECTURE.md).

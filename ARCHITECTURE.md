@@ -5,7 +5,7 @@ index.html → src/main.ts → ui/app.ts (menus, rooms, tournament) ── game/
                                                                      ├ game/stage.ts  sim state → animated athletes
                                                                      ├ cine/    broadcast camera, cutscenes, replays
                                                                      ├ render/  stadium, crowd, pitch, athletes, heads, post
-                                                                     └ audio/   crowd, effects, two-man commentary
+                                                                     └ audio/   crowd, effects, two-man commentary (what to say: game/booth.ts)
 pad.html   → src/controller/pad.ts → net/client.ts ⇄ net/link.ts ⇄ net/host.ts
 ```
 ## Match
@@ -28,3 +28,11 @@ Frame budget (`src/render/world.ts`, `lod`): every preset caps picture width, th
 
 ## Likeness
 `tools/likeness` measures a reference picture (478 landmarks, hair outline, colour ratios), solves for blend, sculpt and control-point weights on the base head, and writes `public/assets/looks.bin` and `looks.webp` (scalp density, brow and beard density, hair length). `cl.py` renders the fitted head, measures it with the same detector and feeds the difference back into the fit. Reference pictures never enter the repository. `src/render/strands.ts` grows hair, beards and brows as ribbons from those maps; `folds.webp` holds shared crease lines weighted by age. `sculpt.py` makes the same data without a picture: it bends the average measured head to the millimetre targets, hairline, brows and beard in `sculpt.json` (it needs `full.pkl` from `full.py`). Players without either share one generic map shaped by their scouting code.
+
+## Commentary
+`src/game/booth.ts` listens to match events and keeps running totals (shots, saves, dribbles, possession changes). It offers a line only when it is true, with a priority and a time after which it is stale. `src/audio/commentary.ts` picks the least recently used recording (remembered between matches in local storage), lets a word finish before interrupting, and plays it. The booth has no rendering code, so `tests/booth.test.ts` runs whole matches and checks names, scores and repetition.
+
+Recordings are made offline in three steps, all in `tools/commentary`:
+1. `lines.mjs` holds the script and `ipa.mjs` how each surname is said. `squads.ts` refreshes `names.json` when squads change.
+2. `synth.mjs` reads the lines with Kokoro; `voice.py` performs them (calm about 130 Hz, excited 175 Hz, goals 230 Hz, with more effort and level).
+3. `manifest.mjs` joins the lines into packs (`public/assets/vo/*.bin`, one per player, team and purpose) and writes `src/audio/lines.json`. A match fetches only the packs it needs.

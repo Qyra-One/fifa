@@ -1,0 +1,13 @@
+# Tasks
+- [x] Match engine, rules, AI, keepers
+- [x] Eight squads, attributes, looks, portraits, kits
+- [x] Stadium, crowd, pitch, lighting, post-processing
+- [x] Commentary, crowd and match audio
+- [x] Cutscenes, replays, cameras
+- [x] Menus, squads, HUD, reports, tournament, training, settings
+- [x] QR rooms, phone controller, reconnect, rematch
+- [x] Unit, simulation and two-phone browser tests
+- [ ] Switch on GitHub Pages (repository owner)
+- [ ] Two real phones on the live address
+- [ ] Frame rate and heat on an M4 MacBook Air at 1080p
+- [ ] Safari and Firefox pass

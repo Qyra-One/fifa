@@ -28,3 +28,4 @@ h1{font-weight:800;font-size:clamp(28px,9vmin,52px);line-height:.95;margin:0}h2{
 .lost{position:absolute;inset:0;background:#07110de8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;z-index:9}.spin{width:42px;height:42px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--lime);animation:s 1s linear infinite}@keyframes s{to{transform:rotate(1turn)}}
 .big{font:800 clamp(38px,15vmin,80px)/1 "Barlow Condensed"}
 @media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
+.play .b.dn{background:var(--c);color:#07110d}.tm span{max-width:calc(100% - 40px)}

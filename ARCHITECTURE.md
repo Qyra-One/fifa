@@ -1,0 +1,25 @@
+# Architecture
+```
+index.html → src/main.ts → ui/app.ts (menus, rooms, tournament) ── game/game.ts (one match)
+                                                                     ├ sim/     rules, physics, AI, keepers (60 Hz, deterministic)
+                                                                     ├ game/stage.ts  sim state → animated athletes
+                                                                     ├ cine/    broadcast camera, cutscenes, replays
+                                                                     ├ render/  stadium, crowd, pitch, athletes, heads, post
+                                                                     └ audio/   crowd, effects, two-man commentary
+pad.html   → src/controller/pad.ts → net/client.ts ⇄ net/link.ts ⇄ net/host.ts
+```
+## Match
+`Match.step()` advances 1/60 s. The ball has gravity, drag, Magnus curve, bounce, rolling friction, posts and net; it is only moved by touches and strikes. Players are limited by acceleration, turn rate and stamina from their own attributes. Each team has a tactical profile (`TeamDef.tac`), and difficulty changes reaction, error and pressing. `src/ui/cup.ts` plays computer-only cup ties with the same engine.
+
+## Picture
+Athletes are skinned meshes in one bone texture, with foot planting by IK. Near the camera a sculpted head, layered hair, a pore-level skin map, subsurface wrap, and a sweat layer with beads and running drops are switched in. Post: ambient occlusion, bloom, depth of field, AgX tone mapping. *Automatic* quality changes resolution first, then preset.
+
+## Rooms
+1. The main screen makes a seven-character code. PBKDF2 turns it into a relay topic and an AES-GCM key, so relays see neither the code nor the messages.
+2. The QR code is `pad.html#CODE`. The code sits after `#`, so it is never sent to the web host.
+3. First phone in gets seat one, second gets seat two, others are refused. Each phone claims its seat with a random secret; the same secret is needed to return to it.
+4. The main screen offers WebRTC. Inputs then travel on an unordered, no-retry channel (six bytes, state repeated every 45 ms, so a lost packet cannot leave a button stuck). If WebRTC is not possible, input stays on the relay.
+5. Silence for 1.8 s (about 3 s on the relay) clears that pad, pauses the match and shows the QR code. The same phone reclaims its seat.
+6. Rooms expire after 45 idle minutes.
+
+**Limits.** The code is the key: anyone who has it can read that room's traffic. Three public relays are used at once (EMQX, HiveMQ, Mosquitto test); they are free and have no uptime promise. `?broker=` points the game at another one. There is no TURN server, so phones on a strict network stay on the relay, which is slower.

@@ -1,0 +1,17 @@
+# Status
+**Playable build is in `docs/`.** All five menu modes run from start to finish in a browser.
+
+## Working and tested in Chromium
+Matches with full rules, computer opponents, substitutions, formations, extra time and shootouts; pre-match, goal, card, substitution, half-time, full-time and trophy scenes; replays; commentary with captions and spoken player names; tournament with saved progress; QR rooms with two phone controllers.
+
+## Not yet confirmed
+- **Real iPhone and Android phones.** Tested with emulated phones only.
+- **Speed on a real graphics chip.** The build machine has none, so there is no frame-rate figure to report. The 60 fps goal on an M4 MacBook Air is untested. *Automatic* quality lowers resolution and then detail to hold speed.
+- **Joining through the public relays.** Tested against a private relay; the public ones cannot be reached from the build machine.
+- **Safari and Firefox.** Not run.
+- **Controller latency over Wi-Fi.** Only measured on one machine (see `TEST_RESULTS.md`).
+
+## Known limits
+- Player faces are modelled by hand from features such as hair, beard, skin tone, build and face shape. They are not face scans, so stars are recognisable rather than exact.
+- Detailed skin and sweat appear in close-ups on Ultra, High and Balanced.
+- No TURN server: on strict networks, controllers use the slower relay path.

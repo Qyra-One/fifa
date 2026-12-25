@@ -255,7 +255,9 @@ export class Match {
     if (k.t > k.dur + (k.kind === 'dive' ? 1.1 : .35)) { g.gk = null; g.saw = -1; }
   }
   /* ------------------------------------------------------------------ main step */
-  step() {
+  /** seconds the man on the ball has stood still; even a deep block then sends somebody */
+  stood = 0;
+  step() { this.stood = this.owner && !this.restart && this.owner.spd < 1.3 ? this.stood + DT : 0;
     this.t += DT; this.tick++; this.phaseT += DT; const b = this.ball; if (this.phase === 'idle' || this.finished) { return; }
     const live = this.phase === 'play'; for (const p of this.allPlayers) { p.stun = Math.max(0, p.stun - DT); p.cool = Math.max(0, p.cool - DT); p.touchT -= DT; p.runCd -= DT; if (p.act) { p.actT += DT; if (p.actT >= p.actDur) p.act = ''; } }
     if (live || this.restart) { if (!this.shootout) this.clock += DT; if (this.possTeam >= 0) this.sides[this.possTeam].possT += DT; }

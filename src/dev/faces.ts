@@ -1,5 +1,6 @@
 // Developer line-up of named players: faces.html?ids=FRA-10,ARG-10&back=1
 import { World } from '../render/world'; import { QUALITY } from '../render/pipeline'; import { TEAMS, NATIONS } from '../data/teams'; import { SCOUT, shirtName } from '../data/scouting'; import { scoutLook } from '../render/athletes';
+import { HAIR } from '../render/hair'; HAIR.sync = true;
 const q = new URLSearchParams(location.search);
 (async () => {
   await Promise.all(['700 40px "Barlow Condensed"', '800 40px "Barlow Condensed"'].map(f => document.fonts.load(f))); const w = new World(document.getElementById('c') as HTMLCanvasElement); w.q = QUALITY[q.get('q') ?? 'Ultra']; w.resize(innerWidth, innerHeight, 1); await w.load('/assets/'); w.setQuality(w.q); const back = q.has('back');

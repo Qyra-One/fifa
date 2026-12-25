@@ -25,7 +25,7 @@ export class Stage {
   constructor(public w: World) { }
   private rowsUsed = 0;
   setup(m: Match, kits: { k: [KitDesign, KitDesign]; gk: [KitDesign, KitDesign] }, salt: number) {
-    this.m = m; this.kits = kits; this.list = []; this.byPlayer.clear(); this.refs = []; this.coaches = []; this.bench = []; for (const a of this.w.actors) if (a) a.mesh.visible = false; let row = 0; this.w.clearKits(); clearSculpts(); this.salt = salt;
+    this.m = m; this.kits = kits; this.list = []; this.byPlayer.clear(); this.refs = []; this.coaches = []; this.bench = []; for (const a of this.w.actors) if (a) a.mesh.visible = false; let row = 0; this.w.clearKits(); clearSculpts(new Set(m.sides.flatMap(S => [...S.players.map(p => p.sp.id), ...S.bench.map(p => p.id)]))); this.salt = salt;
     for (const S of m.sides) for (const p of S.players) this.cast(p, row++);
     for (let i = 0; i < 3; i++) { const a = this.w.actor(row, this.w.look(salt + 900 + i * 17, 181), { kit: this.w.kit('ref', REF_KIT, 'FX'), number: 0, numColor: '#fff', numOutline: '#fff' }); const f = new Performer(a, row++, i ? 'ar' : 'ref', -1, null); this.refs.push(f); this.list.push(f); }
     for (const t of [0, 1]) { const l = this.w.look(salt + 950 + t * 31, 181); l.hairLen = Math.max(.01, l.hairLen); const a = this.w.actor(row, l, { kit: this.w.kit('suit', SUIT, ''), number: 0, numColor: '#fff', numOutline: '#fff', sleeves: true, pants: true }); const f = new Performer(a, row++, 'coach', t, null); f.place((t ? 1 : -1) * 6.6, -37.6, .1 * (t ? -1 : 1)); f.clip('foldArms'); this.coaches.push(f); this.list.push(f); }

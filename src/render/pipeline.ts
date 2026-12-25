@@ -1,10 +1,11 @@
 import * as THREE from 'three';
-export interface Quality { name: string; scale: number; msaa: number; lights: number; shadow: number; ao: boolean; bloom: boolean; dof: boolean; blades: number; crowd: number; lod: number; aniso: number }
+/** cap: widest picture drawn, in pixels. heads: most sculpted heads at once. hair: strand triangles per frame. */
+export interface Quality { name: string; scale: number; cap: number; msaa: number; lights: number; shadow: number; ao: boolean; bloom: boolean; dof: boolean; blades: number; crowd: number; lod: number; aniso: number; heads: number; hair: number }
 export const QUALITY: Record<string, Quality> = {
-  Ultra: { name: 'Ultra', scale: 1, msaa: 4, lights: 4, shadow: 2048, ao: true, bloom: true, dof: true, blades: 130000, crowd: 1, lod: 0, aniso: 16 },
-  High: { name: 'High', scale: 1, msaa: 4, lights: 3, shadow: 2048, ao: true, bloom: true, dof: true, blades: 70000, crowd: 1, lod: .35, aniso: 16 },
-  Balanced: { name: 'Balanced', scale: .85, msaa: 4, lights: 2, shadow: 1536, ao: true, bloom: true, dof: true, blades: 40000, crowd: .75, lod: .7, aniso: 8 },
-  Performance: { name: 'Performance', scale: .67, msaa: 2, lights: 1, shadow: 1024, ao: false, bloom: true, dof: false, blades: 0, crowd: .5, lod: 1.4, aniso: 4 },
+  Ultra: { name: 'Ultra', scale: 1, cap: 2560, msaa: 4, lights: 4, shadow: 2048, ao: true, bloom: true, dof: true, blades: 130000, crowd: 1, lod: 0, aniso: 16, heads: 22, hair: 2000000 },
+  High: { name: 'High', scale: 1, cap: 2048, msaa: 4, lights: 2, shadow: 2048, ao: true, bloom: true, dof: true, blades: 60000, crowd: 1, lod: .35, aniso: 8, heads: 14, hair: 420000 },
+  Balanced: { name: 'Balanced', scale: .85, cap: 1680, msaa: 4, lights: 2, shadow: 1536, ao: true, bloom: true, dof: true, blades: 26000, crowd: .75, lod: .7, aniso: 4, heads: 11, hair: 300000 },
+  Performance: { name: 'Performance', scale: .67, cap: 1280, msaa: 2, lights: 1, shadow: 1024, ao: false, bloom: true, dof: false, blades: 0, crowd: .5, lod: 1.4, aniso: 2, heads: 8, hair: 90000 },
 };
 const FS = `varying vec2 vUv; void main(){ vUv=position.xy*.5+.5; gl_Position=vec4(position.xy,0.,1.); }`;
 const tri = new THREE.BufferGeometry(); tri.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
@@ -39,7 +40,7 @@ export class Pipeline {
   }
   setQuality(q: Quality) { this.q = q; this.resize(this.cssW, this.cssH, this.dpr, true); }
   resize(w: number, h: number, dpr: number, force = false) {
-    this.cssW = w; this.cssH = h; this.dpr = dpr; const k = Math.min(dpr, 2) * this.q.scale * this.dyn; let W = Math.max(320, Math.round(w * k)), H = Math.max(180, Math.round(h * k)); const cap = 2560 / W; if (cap < 1) { W = 2560; H = Math.round(H * cap); } W &= ~1; H &= ~1; if (!force && W === this.w && H === this.h) return; this.w = W; this.h = H; this.r.setSize(W, H, false); for (const t of [this.main, this.ao, this.ao2, this.dofT, ...this.mips]) { t?.depthTexture?.dispose(); t?.dispose(); }
+    this.cssW = w; this.cssH = h; this.dpr = dpr; const k = Math.min(Math.min(dpr, 2) * this.q.scale, this.q.cap / w) * this.dyn; let W = Math.max(320, Math.round(w * k)), H = Math.max(180, Math.round(h * k)); W &= ~1; H &= ~1; if (!force && W === this.w && H === this.h) return; this.w = W; this.h = H; this.r.setSize(W, H, false); for (const t of [this.main, this.ao, this.ao2, this.dofT, ...this.mips]) { t?.depthTexture?.dispose(); t?.dispose(); }
     const o = { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: false, depthBuffer: false } as const; this.main = new THREE.WebGLRenderTarget(W, H, { ...o, depthBuffer: true, samples: this.q.msaa }); this.main.depthTexture = new THREE.DepthTexture(W, H, THREE.UnsignedIntType); const a = { ...o, type: THREE.UnsignedByteType }; const hw = W >> 1, hh = H >> 1; this.ao = new THREE.WebGLRenderTarget(hw, hh, { ...a, type: THREE.HalfFloatType }); this.ao2 = this.ao.clone(); this.dofT = new THREE.WebGLRenderTarget(hw, hh, o); this.mips = []; for (let i = 0, x = hw, y = hh; i < 6 && y > 8; i++, x >>= 1, y >>= 1) this.mips.push(new THREE.WebGLRenderTarget(Math.max(2, x), Math.max(2, y), o));
   }
   private pass(m: THREE.ShaderMaterial, t: THREE.WebGLRenderTarget | null) { this.quad.material = m; this.r.setRenderTarget(t); this.r.render(this.scn, this.cam); }

@@ -6,7 +6,7 @@ Matches with full rules, computer opponents, substitutions, formations, extra ti
 
 ## Not yet confirmed
 - **Real iPhone and Android phones.** Tested with emulated phones only.
-- **Speed on a real graphics chip.** The build machine has none, so there is no frame-rate figure to report. The 60 fps goal on an M4 MacBook Air is untested. *Automatic* quality lowers resolution and then detail to hold speed.
+- **Speed on a real graphics chip.** The build machine has none, so there is no frame-rate figure to report. The 60 fps goal on an M4 MacBook Air is untested. The owner reported the first public build as very laggy and glitchy on their own machine; the 25 December speed pass (see TEST_RESULTS.md) answers that but still needs their confirmation.
 - **Joining through the public relays.** Tested against a private relay; the public ones cannot be reached from the build machine.
 - **Safari and Firefox.** Not run.
 - **Controller latency over Wi-Fi.** Only measured on one machine (see `TEST_RESULTS.md`).

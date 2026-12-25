@@ -12,7 +12,9 @@ pad.html   → src/controller/pad.ts → net/client.ts ⇄ net/link.ts ⇄ net/h
 `Match.step()` advances 1/60 s. The ball has gravity, drag, Magnus curve, bounce, rolling friction, posts and net; it is only moved by touches and strikes. Players are limited by acceleration, turn rate and stamina from their own attributes. Each team has a tactical profile (`TeamDef.tac`), and difficulty changes reaction, error and pressing. `src/ui/cup.ts` plays computer-only cup ties with the same engine.
 
 ## Picture
-Athletes are skinned meshes in one bone texture, with foot planting by IK. Near the camera a sculpted head, layered hair, a pore-level skin map, subsurface wrap, and a sweat layer with beads and running drops are switched in. Post: ambient occlusion, bloom, depth of field, AgX tone mapping. *Automatic* quality changes resolution first, then preset.
+Athletes are skinned meshes in one bone texture, with foot planting by IK. Near the camera a sculpted head, layered hair, a pore-level skin map, subsurface wrap, and a sweat layer with beads and running drops are switched in. Post: ambient occlusion, bloom, depth of field, AgX tone mapping. *Automatic* starts on Balanced; during play it only changes resolution, and it changes preset in menus and pauses, because a preset change can recompile shaders.
+
+Frame budget (`src/render/world.ts`, `lod`): every preset caps picture width, the number of sculpted heads and the hair triangles per frame. Strands are stored in shuffled order, so drawing the first part of the list thins hair evenly while each strand gets wider. Hair is grown in workers (`src/render/hair.ts`). Shadows use simple stand-in bodies except for the nearest faces. `Game.hold` keeps a curtain up until hair is ready and `World.warm()` has drawn every material once, so nothing is compiled or uploaded in play.
 
 ## Rooms
 1. The main screen makes a seven-character code. PBKDF2 turns it into a relay topic and an AES-GCM key, so relays see neither the code nor the messages.

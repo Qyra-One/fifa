@@ -17,9 +17,23 @@ The test reads the QR code from a screenshot of the main screen and opens that a
 Link round trip, both ends on this one machine: median 1.1 to 1.2 ms, p95 1.6 to 2.0 ms with drawing paused. With software drawing running, the median was about 160 ms because the processor was saturated. Neither number says anything about real Wi-Fi.
 
 ## Latest run, 25 December 2026
-Type check clean, unit tests 13 of 13, browser suite 41 of 41, production build passes. For eight of the fitted players, the head was rendered at the picture's angle and measured with the same detector: mean landmark difference 1.6 to 2.7 mm, most proportions within about 5%, with the lips and chin less accurate. The cost of strand hair on a real GPU has not been measured.
+Type check clean, unit tests 14 of 14, browser suite 41 of 41, production build passes. For eight of the fitted players, the head was rendered at the picture's angle and measured with the same detector: mean landmark difference 1.6 to 2.7 mm, most proportions within about 5%, with the lips and chin less accurate. The cost of strand hair on a real GPU has not been measured.
+
+## Speed pass, 25 December 2026
+Measured in software rendering, so only the before/after comparison means anything; none of this is a frame rate. The old build ran on High, the new one on Balanced, the presets *Automatic* would start on for a 1440 x 810 window.
+
+| | Before | After |
+|---|---|---|
+| Page blocked at kick-off | 2.9 s | about 0.1 s, then a loading curtain |
+| Triangles, anthem close-up | 5.46 million | 1.39 million |
+| Triangles, tunnel walk-out | 4.35 million | 1.09 million |
+| Meshes, textures or shaders first loaded in 45 s of intro and play | not measured | none in 60 sampled frames |
+
+Motion checked at a steady 60 and at uneven 45 and 30 frames a second: no player jumps.
 
 ## Bugs found by testing and fixed
+- Hair let the crowd show through it in close-ups.
+- Opponents never challenged a player who stood still on the ball in his own half.
 - The final whistle could sound during a shootout and restart it.
 - A draw crashed the full-time scene.
 - A phone could be thrown out by somebody else failing to take its seat.

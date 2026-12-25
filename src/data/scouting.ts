@@ -118,7 +118,7 @@ const RAW: Record<string, string> = {
 6 Gwayhee 6 f0 1 14 6 A tcs
 7 Sacka 6 f0 2 14 8 A dxfc h-1
 8 Anderson 0 m4 2 62 6 A etp
-9 Kane 0 s4 5 26 5 S fpwhc j3h2c2l1
+9 Kane 0 s4 3 26 5 S fpwhc j3h2c2l1
 10 Bellingham 4 f0 2 47 7 S dephsc h2
 11 Rashford 5 f0 1 41 8 B fwd
 12 Livramento 4 c1 1 47 8 B ea
@@ -214,9 +214,20 @@ const RAW: Record<string, string> = {
 24 Summer-veal 6 t0 2 14 8 B da B-3
 25 Hahto 6 f0 0 14 7 B ct
 26 Timber 6 t0 2 14 6 B ept` };
+/* Closer portraits for the best-known players. Extra letters: p nose tip, u nose bump, m mouth width, i eye spacing, z eye size, q eye slant,
+   v heavy lids, g age lines, f fullness, t forehead height, w head width, s mouth corners, y neck, W brow type (0 bushy 1 natural 2 full 3 straight) */
+const PORTRAIT: Record<string, string> = {
+  'FRA-10': 'j-1n5o5k3w2f1e4s3z-2c1h-1u-2t2W1', 'FRA-7': 'h3j-4n2o4k4f-6m2e3c-1W1', 'FRA-11': 'h3j-2n3o3k2f-2t2W2', 'FRA-17': 'j2n4o4k2h2W1', 'FRA-13': 'j-2n4o3f-3h-2s4W1', 'FRA-19': 'j3l3k3u2W0', 'FRA-8': 'h2n4o4j1W2', 'FRA-9': 'j3n5o4b2W2', 'FRA-16': 'j3n4o3g3W1',
+  'ARG-10': 'j2n2l3u3c2w2z-2g4t3o-2k1W1', 'ARG-9': 'h-1j-2l1u1z1k1W3', 'ARG-22': 'j5c3b3k2l1y3o-1W2', 'ARG-23': 'j4h3c3k3b3l2W2', 'ARG-7': 'j2b3k2n2l2W0', 'ARG-20': 'h2l2k1t2z-1W1', 'ARG-24': 'j1n3o2b1W0', 'ARG-19': 'j5b4g6n2W0', 'ARG-13': 'j4b4k3W0',
+  'POR-7': 'j4c3k5f-5g5l1p1u-2h2b3s2m2W3', 'POR-8': 'h2l3u2k2f-3g3t2W1', 'POR-10': 'h-2l2u2j-2k2f-3o-1W1', 'POR-17': 'n5o5h2j1k2m3W2', 'POR-23': 'h-2j-3l2k2f-2W1', 'POR-25': 'n3o3j-1W1', 'POR-3': 'j4c2b2k2W2', 'POR-20': 'k4u2b2f-3W0', 'POR-11': 'h2k2l1f-3W2',
+  'ENG-9': 'l3u4c4h3j2m1g3f1t3z-3o-1W3', 'ENG-10': 'h2k3f-3o3n2c1e2b2z-1W2', 'ENG-7': 'h-2o2n3f1j1s2e2W1', 'ENG-4': 'h3j1k1l1c2W1', 'ENG-1': 'j3k2b2o-2l2g3W3', 'ENG-5': 'h2k2o-1c1W1', 'ENG-15': 'j4h4l3b3g4c3W3', 'ENG-18': 'h2k3f-5l1o-1j-1W3', 'ENG-21': 'k4f-4n3o3h2W2', 'ENG-11': 'h2n3o2k2W1',
+  'ESP-19': 'h2f-3k2o3n2j-3g-5y-4z2W1', 'ESP-16': 'l4u3h2z-2j2c2t1W0', 'ESP-20': 'h1k-2u2l2j-3f-3z1W1', 'ESP-17': 'n4o4j-1k2W1', 'ESP-24': 'l4u3k3b2f-3W0', 'ESP-9': 'h-2j2n2b2W0', 'ESP-10': 'j2k2l2W1', 'ESP-8': 'h3l3u2W1', 'ESP-22': 'g-5j-1W1', 'ESP-21': 'l3u2c2W3',
+  'GER-10': 'h3f-5j-4o3n2g-4k2y-4W1', 'GER-17': 'j-3n1p3k1f-2g-3z1h1W3', 'GER-1': 'j3h3l2c3g6t2W3', 'GER-6': 'j1k3l1p2f-2W3', 'GER-7': 'h4k3l3f-6j-3W1', 'GER-2': 'k4f-3n4o3b2h3W1', 'GER-19': 'n3o4j-1W2', 'GER-11': 'h3k3f-4l2W1',
+  'BRA-7': 'h3o6n5m4j-1f-3s3c2k2W1', 'BRA-10': 'j-2k4f-2l1c1n1g2W1', 'BRA-1': 'j3l2k2b2h2W0', 'BRA-5': 'j3n4b3g5k2W2', 'BRA-4': 'h2k3f-3n2W1', 'BRA-11': 'k3f-4l2u2W2', 'BRA-8': 'j1n2o1W0', 'BRA-19': 'j2n4o3f2g-4W1', 'BRA-22': 'j-1k2l1W1', 'BRA-9': 'j2n2W1',
+  'NED-4': 'j3c2h2b3w2g2l2y3k2n2o2W2', 'NED-21': 'k3l1u1j-1h2f-3p2W3', 'NED-11': 'h3n2o2k3j1W1', 'NED-8': 'n4o3h2j-1W1', 'NED-10': 'j2n3o3y3f1W2', 'NED-15': 'h2k2j-1c1W3', 'NED-22': 'n4o4j2k2W2', 'NED-14': 'h2l3u2k2W0' };
 export interface Scout { say: string; skin: number; style: string; hair: number; beard: number; face: [number, number]; pace: number; cls: string; traits: string; tw: Record<string, number> }
 export const SCOUT: Record<string, Scout> = {};
-for (const t in RAW) for (const l of RAW[t].split('\n')) { const [n, say, skin, h, b, f, p, c, tr, tw = ''] = l.trim().split(' '); const T: Record<string, number> = {}; for (const m of tw.matchAll(/([a-zA-Z])(-?\d)/g)) T[m[1]] = +m[2]; SCOUT[`${t}-${n}`] = { say: say.replace(/_/g, ' '), skin: +skin, style: h[0], hair: +h[1], beard: +b, face: [+f[0], +f[1]], pace: +p, cls: c, traits: tr === '-' ? '' : tr, tw: T }; }
+for (const t in RAW) for (const l of RAW[t].split('\n')) { const [n, say, skin, h, b, f, p, c, tr, tw = ''] = l.trim().split(' '); const T: Record<string, number> = {}; for (const m of (tw + (PORTRAIT[`${t}-${n}`] ?? '')).matchAll(/([a-zA-Z])(-?\d)/g)) T[m[1]] = +m[2]; SCOUT[`${t}-${n}`] = { say: say.replace(/_/g, ' '), skin: +skin, style: h[0], hair: +h[1], beard: +b, face: [+f[0], +f[1]], pace: +p, cls: c, traits: tr === '-' ? '' : tr, tw: T }; }
 export const CLASS: Record<string, number> = { S: 91, A: 86.5, B: 82.5, C: 78.5, D: 75 };
 export const PACE = [45, 50, 57, 63, 68, 74, 79, 85, 90, 95];
 export const TRAIT: Record<string, { name: string; tip: string; add: Partial<Attr> }> = {

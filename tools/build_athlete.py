@@ -464,14 +464,14 @@ brow *= .55 + .45 * noise(2, 1)
 C0 = np.array([0, ey, ez - .085])
 BX, BY, BZ = ax, X[..., 1] - mc[1], X[..., 2] - ez
 b_up = np.interp(BX, [0, .020, .030, .042, .055, .066, .075], [.006, .006, .008, .016, .028, .050, .075])      # cheek line
-b_back = S(-.088, -.078, BZ + .10 * np.minimum(0, BY + .02)); b_neck = S(-.064, -.042, BY - .7 * np.maximum(0, -.050 - BZ))
+b_back = S(-.088, -.078, BZ + .10 * np.minimum(0, BY + .02)); b_neck = S(-.072, -.036, BY - .7 * np.maximum(0, -.050 - BZ))
 b_side = S(.030, .046, BY); b_burn = 1 - b_side * S(-.056, -.068, BZ) * 0 - b_side * S(-.066, -.056, BZ)       # narrows into the sideburn
-b_jaw = S(.005, -.005, BY - b_up) * b_back * b_neck * np.clip(b_burn, 0, 1)
+b_jaw = S(.012, -.012, BY - b_up) * b_back * b_neck * np.clip(b_burn, 0, 1)
 b_mou = S(.032, .024, BX) * S(.0245 - .10 * BX, .0185 - .10 * BX, BY) * S(-.004, .003, BY) * S(-.03, -.01, BZ) * (1 - .45 * np.exp(-(BX / .0028) ** 2))
 b_cor = S(.012, .006, np.abs(BX - .031)) * S(.014, .006, BY) * S(-.03, -.012, BY) * S(-.03, -.01, BZ)
 b_soul = 1 - .75 * np.exp(-(((BX - .014) / .008) ** 2 + ((BY + .019) / .006) ** 2))
 beard = np.maximum(np.maximum(b_jaw * b_soul, b_mou), b_cor * .85); beard *= 1 - S(.12, .35, L_)
-beard *= (.62 + .38 * S(-.010, -.040, BY)) * (.80 + .4 * noise(9, 8))
+beard *= (.62 + .38 * S(-.010, -.040, BY)) * (.92 + .16 * noise(9, 8))
 # scalp / hairline
 HC = np.array([0, ey + .012, ez - .092]); axis = np.array([0, np.sin(np.radians(56)), -np.cos(np.radians(56))])
 def scalp(Xp):

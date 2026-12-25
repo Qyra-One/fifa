@@ -25,9 +25,9 @@ export type Sky = 'night' | 'dusk' | 'day';
 export interface EnvDef { sky: Sky; top: THREE.Color; hor: THREE.Color; sun: THREE.Color; sunDir: THREE.Vector3; sunI: number; flood: number; floodCol: THREE.Color; envI: number; exposure: number; fog: THREE.Color; lamp: number }
 const C = (r: number, g: number, b: number) => new THREE.Color().setRGB(r, g, b, THREE.LinearSRGBColorSpace);
 export const ENVS: Record<Sky, EnvDef> = {
-  night: { sky: 'night', top: C(.004, .007, .018), hor: C(.02, .026, .05), sun: C(1, 1, 1), sunDir: new THREE.Vector3(0, 1, 0), sunI: 0, flood: 2.3, floodCol: C(1, .985, .95), envI: .75, exposure: .95, fog: C(.05, .062, .085), lamp: 60 },
+  night: { sky: 'night', top: C(.004, .007, .018), hor: C(.02, .026, .05), sun: C(1, 1, 1), sunDir: new THREE.Vector3(0, 1, 0), sunI: 0, flood: 2.3, floodCol: C(1, .985, .95), envI: .75, exposure: .9, fog: C(.05, .062, .085), lamp: 60 },
   dusk: { sky: 'dusk', top: C(.05, .09, .24), hor: C(.95, .40, .16), sun: C(1, .55, .28), sunDir: new THREE.Vector3(-.80, .30, -.52).normalize(), sunI: .5, flood: 1.25, floodCol: C(1, .97, .92), envI: 1.0, exposure: 1.0, fog: C(.16, .12, .13), lamp: 45 },
-  day: { sky: 'day', top: C(.12, .28, .72), hor: C(.62, .74, .92), sun: C(1, .94, .84), sunDir: new THREE.Vector3(-.42, .80, .43).normalize(), sunI: 4.6, flood: .16, floodCol: C(1, 1, 1), envI: 1.1, exposure: .86, fog: C(.42, .50, .60), lamp: 8 },
+  day: { sky: 'day', top: C(.12, .28, .72), hor: C(.62, .74, .92), sun: C(1, .94, .84), sunDir: new THREE.Vector3(-.42, .80, .43).normalize(), sunI: 4.6, flood: .16, floodCol: C(1, 1, 1), envI: 1.1, exposure: 1.18, fog: C(.42, .50, .60), lamp: 8 },
 };
 export const FLOOD_POS: [number, number, number][] = [[-52, 41, 40], [52, 41, 40], [52, 41, -40], [-52, 41, -40]];
 export class Stadium {

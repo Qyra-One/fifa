@@ -3,6 +3,7 @@ import * as THREE from 'three';
 export type Pattern = 'plain' | 'stripes' | 'pinstripe' | 'hoops' | 'sash' | 'halves' | 'chevron' | 'panels' | 'waves' | 'yoke' | 'diamond' | 'centre';
 export interface KitDesign { base: string; second: string; accent: string; shorts: string; socks: string; sockTop: string; number: string; outline: string; pattern: Pattern }
 const S = 1024;
+const lum = (h: string) => { const c = new THREE.Color(h).convertLinearToSRGB(); return c.r * .3 + c.g * .59 + c.b * .11; };
 export function paintKit(k: KitDesign, crest: string): HTMLCanvasElement {
   const c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d')!; const Y = (v: number) => (1 - v) * S; // v up
   const top = 0, bot = Y(.27); x.fillStyle = k.base; x.fillRect(0, 0, S, S);
@@ -29,7 +30,7 @@ export function paintKit(k: KitDesign, crest: string): HTMLCanvasElement {
   // side piping, collar, hem and cuffs
   x.fillStyle = k.accent; x.fillRect(0, 0, S, 26); x.globalAlpha = .9; x.fillRect(0, 60, 5, H); x.fillRect(S - 5, 60, 5, H); x.fillRect(S / 2 - 5, 60, 10, H); x.globalAlpha = 1; x.fillRect(0, bot - 16, S, 10);
   // crest + maker mark (original shapes)
-  const cx = S * .287, cy = Y(.835); x.save(); x.translate(cx, cy); x.beginPath(); x.moveTo(-21, -22); x.lineTo(21, -22); x.lineTo(21, 6); x.quadraticCurveTo(18, 22, 0, 32); x.quadraticCurveTo(-18, 22, -21, 6); x.closePath(); x.fillStyle = k.accent; x.fill(); x.lineWidth = 4; x.strokeStyle = k.number; x.stroke(); x.fillStyle = k.number; x.font = '800 20px "Barlow Condensed",Arial'; x.textAlign = 'center'; x.fillText(crest, 0, 6); x.restore();
+  const cx = S * .287, cy = Y(.835); x.save(); x.translate(cx, cy); x.beginPath(); x.moveTo(-21, -22); x.lineTo(21, -22); x.lineTo(21, 6); x.quadraticCurveTo(18, 22, 0, 32); x.quadraticCurveTo(-18, 22, -21, 6); x.closePath(); x.fillStyle = k.accent; x.fill(); x.lineWidth = 4; x.strokeStyle = k.number; x.stroke(); x.fillStyle = lum(k.accent) > .4 ? '#0b0e12' : '#fff'; x.font = '800 20px "Barlow Condensed",Arial'; x.textAlign = 'center'; x.fillText(crest, 0, 6); x.restore();
   x.save(); x.translate(S * .213, Y(.875)); x.strokeStyle = k.number; x.lineWidth = 5; x.beginPath(); x.moveTo(-14, 6); x.lineTo(0, -8); x.lineTo(14, 6); x.moveTo(-14, 15); x.lineTo(0, 1); x.lineTo(14, 15); x.stroke(); x.restore();
   // sleeves, shorts, socks
   const slv = k.pattern === 'yoke' || k.pattern === 'halves' ? k.second : k.base; x.fillStyle = slv; x.fillRect(0, Y(.255), S * .5, S * .255); x.fillStyle = k.accent; x.fillRect(0, Y(.055), S * .5, S * .04);

@@ -23,14 +23,14 @@ def main(ids):
 def generic(res):
     M=np.stack([res[i]['map'] for i in res if i not in('FRA-7','ESP-19')]); R=np.median(M[...,0],0); g=np.mean(M[...,1],0)*(BROW>.05); g=np.clip(g/max(g.max(),1e-6),0,1); b=np.clip(BRD/BRD.max(),0,1)*(BROW<=.05)*np.clip((np.radians(18)-EL2)/.12,0,1); G=np.maximum(g,b*.92)*(R<.5); return dict(map=np.stack([R,G,np.full_like(R,.5)],-1).clip(0,1))
 def write(res):
-    ids=sorted(res); gen=generic(res); hd=json.dumps(dict(ids=ids,gen=len(ids),tone=[res[i]['tone'] for i in ids],ctl=[round(float(v),5) for v in LMm[ctl].ravel()],sg=SG,tw=TW,th=TH,per=PER,az=float(AZ),e0=float(E0),e1=float(E1),c=C.tolist(),codes=[c+s for c in codes for s in '+-'],n=340)).encode(); hd+=b' '*((4-len(hd)%4)%4)
+    ids=sorted(res); gen=generic(res); cor=dict(map=np.stack([MOU,(CHN*.75+UND).clip(0,1),(CNR+SOUL).clip(0,1)],-1).clip(0,1)); hd=json.dumps(dict(ids=ids,gen=len(ids),tone=[res[i]['tone'] for i in ids],ctl=[round(float(v),5) for v in LMm[ctl].ravel()],sg=SG,tw=TW,th=TH,per=PER,az=float(AZ),e0=float(E0),e1=float(E1),c=C.tolist(),codes=[c+s for c in codes for s in '+-'],n=340)).encode(); hd+=b' '*((4-len(hd)%4)%4)
     pickle.dump({i:dict(X=res[i]['X'],obs=res[i]['obs'],q=res[i]['q']) for i in ids},open('res.pkl','wb'))
     B=b''.join(np.concatenate([np.round(res[i]['x'][:52]*GAIN*10000),np.round(res[i]['x'][52:]*GAIN*1e6)]).clip(-32767,32767).astype('<i2').tobytes() for i in ids)
     open('../../public/assets/looks.bin','wb').write(struct.pack('<I',len(hd))+hd+B); 
-    rows=-(-(len(ids)+1)//PER); at=np.zeros((rows*TH,PER*TW*3),'u1')
-    for n,i in enumerate(ids+[None]):
+    rows=-(-(len(ids)+2)//PER); at=np.zeros((rows*TH,PER*TW*3),'u1')
+    for n,i in enumerate(ids+[None,0]):
         y,x=(n//PER)*TH,(n%PER)*TW*3
-        for k in range(3): at[y:y+TH,x+k*TW:x+(k+1)*TW]=np.round((res[i] if i else gen)['map'][:,:,k]*255)
+        for k in range(3): at[y:y+TH,x+k*TW:x+(k+1)*TW]=np.round((res[i] if i else gen if i is None else cor)['map'][:,:,k]*255)
     from PIL import Image as I; I.fromarray(at).save('../../public/assets/looks.webp',quality=88,method=6); print('wrote',len(ids),len(B)+len(hd),os.path.getsize('../../public/assets/looks.webp'))
 if __name__=='__main__':
     ids=sys.argv[1:] or sorted(p.split('/')[1] for p in glob.glob('ph/*/0.jpg')); write(main(ids))

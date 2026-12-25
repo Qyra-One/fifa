@@ -6,7 +6,7 @@ Run in a cloud container: 4 CPU cores, **no graphics chip**, Chromium with softw
 | Types and build | `npm run build` | Passes |
 | Squads, kits, match engine, shootouts, phone link | `npm test` | 13 of 13 pass |
 | Forty knockout matches | one-off run | 36 went to penalties, all finished with one winner |
-| Two phones through the QR code | `npm run e2e` | 39 of 39 pass |
+| Two phones through the QR code | `npm run e2e` | 41 of 41 pass (one earlier run missed a direct link; the host now offers it again) |
 
 ## Computer v computer, 8 matches (`npm run soak`)
 14.5 shots, 6.6 on target, 1.25 goals, 1.25 expected goals, 155 passes (66% complete), 1.1 fouls per match of three-minute halves. One match simulates about 300 times faster than real time.

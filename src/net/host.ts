@@ -1,6 +1,6 @@
 import { b64, BTN, ICE, Link, RoomKeys, deriveRoom, gathered, newCode, newer, unb64, unpackInput } from './link';
 void b64;
-export interface Seat { slot: 0 | 1; cid: string; secHash: string; live: boolean; via: 'direct' | 'relay' | ''; rtt: number; rtts: number[]; lastSeen: number; joined: boolean; pc: RTCPeerConnection | null; fast: RTCDataChannel | null; ctl: RTCDataChannel | null; seq: number; first: boolean; pings: Map<number, number>; gen: number; lost: number; pk: number; buttons: number; ua: string }
+export interface Seat { slot: 0 | 1; cid: string; secHash: string; live: boolean; via: 'direct' | 'relay' | ''; rtt: number; rtts: number[]; lastSeen: number; joined: boolean; pc: RTCPeerConnection | null; fast: RTCDataChannel | null; ctl: RTCDataChannel | null; seq: number; first: boolean; pings: Map<number, number>; gen: number; lost: number; pk: number; buttons: number; ua: string; tried: number; tries: number }
 export interface HostEvents { change(): void; input(slot: 0 | 1, x: number, y: number, b: Record<string, boolean>): void; message(slot: 0 | 1, m: any): void; lost(slot: 0 | 1): void; back(slot: 0 | 1): void }
 export const LOST_MS = 1800, ROOM_TTL = 45 * 60e3;
 const hash = async (s: string) => { const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))); return [...h].map(b => b.toString(16).padStart(2, '0')).join(''); };
@@ -22,13 +22,13 @@ export class Host {
     const h = await hash(m.sec); let s = this.seat(cid);
     // the seat belongs to whoever holds the secret it was first claimed with; nobody else can take it over
     if (s && s.secHash !== h) { this.refused++; void this.link.send(cid, { t: 'refused', why: 'taken', nc: String(m.nc ?? '').slice(0, 24) }); return; }
-    if (!s) { const free = this.locked ? -1 : this.seats[0] ? this.seats[1] ? -1 : 1 : 0; if (free < 0) { this.refused++; void this.link.send(cid, { t: 'refused', why: 'full', nc: String(m.nc ?? '').slice(0, 24) }); return; } s = this.seats[free as 0 | 1] = { slot: free as 0 | 1, cid, secHash: h, live: false, via: '', rtt: 0, rtts: [], lastSeen: performance.now(), joined: true, pc: null, fast: null, ctl: null, seq: 0, first: true, pings: new Map(), gen: 0, lost: 0, pk: 0, buttons: 0, ua: String(m.ua ?? '').slice(0, 40) }; }
-    this.touched = Date.now(); s.lastSeen = performance.now(); s.first = true; const was = s.live; s.live = true; if (!s.fast || s.fast.readyState !== 'open' || m.fresh) s.via = 'relay'; void this.link.send(cid, { t: 'welcome', slot: s.slot }); if (!was) this.ev.back(s.slot); this.ev.change(); void this.offer(s);
+    if (!s) { const free = this.locked ? -1 : this.seats[0] ? this.seats[1] ? -1 : 1 : 0; if (free < 0) { this.refused++; void this.link.send(cid, { t: 'refused', why: 'full', nc: String(m.nc ?? '').slice(0, 24) }); return; } s = this.seats[free as 0 | 1] = { slot: free as 0 | 1, cid, secHash: h, live: false, via: '', rtt: 0, rtts: [], lastSeen: performance.now(), joined: true, pc: null, fast: null, ctl: null, seq: 0, first: true, pings: new Map(), gen: 0, lost: 0, pk: 0, buttons: 0, ua: String(m.ua ?? '').slice(0, 40), tried: 0, tries: 0 }; }
+    this.touched = Date.now(); s.lastSeen = performance.now(); s.first = true; const was = s.live; s.live = true; if (!s.fast || s.fast.readyState !== 'open' || m.fresh) s.via = 'relay'; void this.link.send(cid, { t: 'welcome', slot: s.slot }); if (!was) this.ev.back(s.slot); this.ev.change(); s.tries = 0; void this.offer(s);
   }
   private async offer(s: Seat) {
-    if (typeof RTCPeerConnection === 'undefined') return; this.drop(s); const gen = ++s.gen; try {
+    if (typeof RTCPeerConnection === 'undefined') return; this.drop(s); s.tried = performance.now(); const gen = ++s.gen; try {
       const pc = s.pc = new RTCPeerConnection(ICE); s.fast = pc.createDataChannel('pad', { ordered: false, maxRetransmits: 0 }); s.ctl = pc.createDataChannel('ctl'); s.fast.binaryType = 'arraybuffer';
-      s.fast.onopen = () => { if (s.gen !== gen) return; s.via = 'direct'; this.ev.change(); }; s.fast.onmessage = e => { if (s.gen === gen) { if (typeof e.data === 'string') this.pong(s, e.data); else this.input(s, new Uint8Array(e.data), 'direct'); } }; s.fast.onclose = () => { if (s.gen === gen && s.via === 'direct') { s.via = 'relay'; this.ev.change(); } };
+      s.fast.onopen = () => { if (s.gen !== gen) return; s.via = 'direct'; s.tries = 0; s.tried = performance.now(); this.ev.change(); }; s.fast.onmessage = e => { if (s.gen === gen) { if (typeof e.data === 'string') this.pong(s, e.data); else this.input(s, new Uint8Array(e.data), 'direct'); } }; s.fast.onclose = () => { if (s.gen === gen && s.via === 'direct') { s.via = 'relay'; this.ev.change(); } };
       s.ctl.onmessage = e => { if (s.gen !== gen) return; try { this.message(s, JSON.parse(e.data)); } catch { /* malformed */ } }; await pc.setLocalDescription(await pc.createOffer()); await gathered(pc); if (s.gen === gen && pc.localDescription) void this.link.send(s.cid, { t: 'offer', gen, sdp: pc.localDescription.sdp });
     } catch { s.pc = null; }
   }
@@ -42,8 +42,10 @@ export class Host {
   send(slot: 0 | 1, m: any) { const s = this.seats[slot]; if (!s) return; if (s.ctl?.readyState === 'open') try { s.ctl.send(JSON.stringify(m)); return; } catch { /* fall through */ } void this.link?.send(s.cid, m, m.t !== 'ping'); }
   all(m: any) { this.send(0, m); this.send(1, m); }
   stats(slot: 0 | 1) { const s = this.seats[slot]; if (!s || !s.rtts.length) return null; const q = [...s.rtts].sort((a, b) => a - b); return { med: q[q.length >> 1], p95: q[Math.floor(q.length * .95)], n: q.length, loss: s.lost / Math.max(1, s.pk + s.lost), via: s.via }; }
+  /** one lost message must not leave a phone on the slower relay for the whole match: offer the direct link again, waiting longer each time */
+  private again(s: Seat, now: number) { if (!s.live || s.fast?.readyState === 'open' || s.tries >= 6 || now - s.tried < 7000 * 1.6 ** s.tries) return; s.tries++; if (s.via === 'direct') { s.via = 'relay'; this.ev.change(); } void this.offer(s); }
   private tick() {
     const now = performance.now(); if (Date.now() - this.touched > ROOM_TTL && !this.locked) { this.state = 'expired'; this.all({ t: 'closed', why: 'expired' }); clearInterval(this.timer); setTimeout(() => this.link.close(), 400); this.ev.change(); return; }
-    for (const s of this.seats) { if (!s) continue; const n = ++this.pn; s.pings.set(n, now); if (s.pings.size > 40) s.pings.delete(s.pings.keys().next().value!); if (s.via === 'direct' && s.fast?.readyState === 'open') try { s.fast.send('p' + n); } catch { /* closing */ } else if (n % 2 === 0) void this.link.send(s.cid, { t: 'ping', n }, false); if (s.live && now - s.lastSeen > (s.via === 'direct' ? LOST_MS : LOST_MS * 1.7)) { s.live = false; s.via = ''; s.rtt = 0; s.buttons = 0; this.ev.lost(s.slot); this.ev.change(); } }
+    for (const s of this.seats) { if (!s) continue; this.again(s, now); const n = ++this.pn; s.pings.set(n, now); if (s.pings.size > 40) s.pings.delete(s.pings.keys().next().value!); if (s.via === 'direct' && s.fast?.readyState === 'open') try { s.fast.send('p' + n); } catch { /* closing */ } else if (n % 2 === 0) void this.link.send(s.cid, { t: 'ping', n }, false); if (s.live && now - s.lastSeen > (s.via === 'direct' ? LOST_MS : LOST_MS * 1.7)) { s.live = false; s.via = ''; s.rtt = 0; s.buttons = 0; this.ev.lost(s.slot); this.ev.change(); } }
   }
 }

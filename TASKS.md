@@ -8,6 +8,7 @@
 - [x] QR rooms, phone controller, reconnect, rematch
 - [x] Unit, simulation and two-phone browser tests
 - [x] Heads fitted to reference measurements: 10 of 208 players
+- [x] Written looks for the other 198 players
 - [ ] Fit the remaining 198 players (needs a permitted source of reference pictures)
 - [ ] Switch on GitHub Pages (repository owner)
 - [ ] Two real phones on the live address

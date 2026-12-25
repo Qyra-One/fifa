@@ -67,3 +67,17 @@ A person's player sharply turning in open space, 60 tries each for three players
 Tests: 29 unit and simulation, 44 two-phone browser, 32 one-phone browser, all passing. How the touchpad feels on a real phone is not tested here.
 
 A simple scripted player using only the touchpad (one decision every 0.3 s) averaged 4.3 to 0.7 on the easiest setting and 4.0 to 2.0 on the hardest over six matches each, so the hardest setting may now be too easy.
+
+## Broadcast view pass, 25 December 2026
+Reference values were fitted from pitch markings in stills of a screen recording; the recording and stills are not in the repository.
+
+| | Reference | Ours |
+|---|---|---|
+| Camera height / distance to the play | 17 to 18 m / about 43 to 46 m | 17.5 m / 45 m |
+| Pitch visible across the middle | 36 to 37 m | 36.5 m, wider at speed |
+| Median grass colour (RGB) | 103, 137, 58 | 99, 139, 53 |
+| Average crowd colour | 46, 44, 49 | 40, 39, 48 (still more saturated: 156 against 79 of 255) |
+
+Two of the three reference stills fit within 2 pixels; the third is off by about 10. The table's colours are from night matches.
+
+Checks: types and build pass, unit tests 29 of 29, two-phone suite 44 of 44, solo suite 32 of 32 twice in a row. The solo suite had failed once before that: its fast-forward ran through a goal without letting the replay wipe's timer fire, so the match never restarted. The test now waits for it. Six forced goals each played the whole sequence and returned to play in 35 to 36 seconds. No frame rate was measured: there is no graphics chip here.

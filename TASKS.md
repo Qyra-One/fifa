@@ -8,7 +8,9 @@
 - [x] QR rooms, phone controller, reconnect, rematch
 - [x] One phone against the computer
 - [x] Touchpad controller (tap and swipe) and close control on the ball
-- [x] Broadcast camera closer and lower; stronger key light, darker stands, haze removed
+- [x] Broadcast camera, light, grass and crowd matched to measurements of a modern football game's broadcast view (replaces the closer, lower camera, which was a step the wrong way)
+- [x] Goal scenes: main-camera run to the corner, chase shot, group hug with scorer card, first-person, wide and behind-the-shooter replays, scorers strip at the restart
+- [x] Smaller scoreboard and player bars, smaller radar, captions off by default
 - [x] Commentary rebuilt: names, match awareness, emotional range, no repeats between matches
 - [x] Unit, simulation and two-phone browser tests
 - [x] Heads fitted to reference measurements: 10 of 208 players
@@ -16,6 +18,7 @@
 - [ ] Fit the remaining 198 players from pictures (needs a permitted source of reference pictures)
 - [x] Sculpted heads for Ronaldo, Bellingham, Neymar and Musiala
 - [ ] Point qyra.page at GitHub and switch on Pages (repository owner)
+- [ ] Passing led more by stick direction, less by automatic targeting
 - [ ] Two real phones on the live address
 - [ ] Frame rate and heat on an M4 MacBook Air at 1080p
 - [ ] Safari and Firefox pass

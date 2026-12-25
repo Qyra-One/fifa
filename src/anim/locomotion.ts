@@ -60,7 +60,7 @@ export class Locomotion {
     const crouch = (opt.crouch ?? 0) * (1 - sprint * .5); this.crouch += (crouch - this.crouch) * k;
     const bob = moving ? Math.cos(2 * (this.phase * 2 * Math.PI - d * Math.PI)) * lerp(-.018, -.034, run) * Math.min(1, v) : Math.sin(this.breath) * .003;
     const acl = this.ax * sn + this.az * cs, ala = this.ax * cs - this.az * sn;
-    const pitchLean = clamp(acl * 1.55, -15, 20) + v * Math.max(-.3, fwd) * 1.05, side = clamp(ala * 2.0 + this.yawRate * v * .22, -20, 20);
+    const pitchLean = clamp(acl * 1.55, -15, 20) + v * Math.max(-.3, fwd) * 1.05, side = clamp(ala * 2.3 + this.yawRate * v * .28, -26, 26);
     const h = r.sk.hipY * s * lerp(.985, .955, run) - .02 * Math.abs(side) / 14 * s - this.crouch * .2 * s + bob * s;
     const leanX = Math.sin(pitchLean * .0174) * .10, leanS = Math.sin(side * .0174) * .22;
     r.root[0] = x + sn * leanX + cs * leanS; r.root[1] = h; r.root[2] = z + cs * leanX - sn * leanS;

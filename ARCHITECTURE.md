@@ -20,7 +20,7 @@ Frame budget (`src/render/world.ts`, `lod`): every preset caps picture width, th
 1. The main screen makes a seven-character code. PBKDF2 turns it into a relay topic and an AES-GCM key, so relays see neither the code nor the messages.
 2. The QR code is `pad.html#CODE`. The code sits after `#`, so it is never sent to the web host.
 3. First phone in gets seat one, second gets seat two, others are refused. Each phone claims its seat with a random secret; the same secret is needed to return to it.
-4. The main screen offers WebRTC. Inputs then travel on an unordered, no-retry channel (six bytes, state repeated every 45 ms, so a lost packet cannot leave a button stuck). If WebRTC is not possible, input stays on the relay.
+4. The main screen offers WebRTC. Inputs then travel on an unordered, no-retry channel (six bytes, state repeated every 45 ms, so a lost packet cannot leave a button stuck). If WebRTC is not possible, input stays on the relay. Taps and swipes are one-off events: each is numbered, sent on every route, and counted once by the host (`Client.gesture`, `Host.message`). `Match.gesture` turns them into kicks and tackles; `Match.swipeKind` decides shoot, cross or long ball from the position, and the phone shows its answer.
 5. Silence for 1.8 s (about 3 s on the relay) clears that pad, pauses the match and shows the QR code. The same phone reclaims its seat.
 6. Rooms expire after 45 idle minutes.
 

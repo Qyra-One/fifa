@@ -4,6 +4,8 @@ export interface SquadPlayer { id: string; name: string; num: number; pos: Pos; 
 export interface Tactics { possession: number; directness: number; press: number; line: number; width: number; tempo: number; risk: number; counter: number }
 export interface TeamDef { id: string; name: string; short: string; formation: string; tactics: Tactics; squad: SquadPlayer[]; xi: number[] /* indices into squad, slot order */ }
 export interface Input { mx: number; mz: number; sprint: boolean; pass: boolean; through: boolean; shoot: boolean; cross: boolean; skill: boolean }
+/** touchpad gestures, in pitch axes. p: how hard it was flicked, 0..1 */
+export interface Gesture { k: 'tap' | 'swipe'; x: number; z: number; p: number }
 export const emptyInput = (): Input => ({ mx: 0, mz: 0, sprint: false, pass: false, through: false, shoot: false, cross: false, skill: false });
 export type Difficulty = 0 | 1 | 2 | 3 | 4;
 export type Phase = 'kickoff' | 'play' | 'throwin' | 'corner' | 'goalkick' | 'freekick' | 'penalty' | 'goal' | 'halftime' | 'shootout' | 'full' | 'idle';

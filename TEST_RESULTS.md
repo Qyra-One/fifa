@@ -53,3 +53,17 @@ All 3,891 lines recorded (97 minutes, 30 MB, 219 packs); none missing or silent.
 | Goals and big saves | 141 Hz | 232 Hz |
 
 An offline speech recogniser got 13% of words wrong on calm lines both before and after the pitch work, 27% then 33% on excited ones, and 31% then 39% on shouts (16 clips, from an earlier take). Whole simulated matches confirm that shot calls name a player from the right team, scores are right and no longer line is said more than three times in a match. Nobody has judged the voices by ear yet.
+
+## Touchpad and close control, 25 December 2026
+A person's player sharply turning in open space, 60 tries each for three players (simulation, no opponents near):
+
+| Turn | Lost the ball, before | After |
+|---|---|---|
+| Jogging, 90 degrees | 20 to 33% | 0% |
+| Jogging, 180 degrees | 100% | 0% |
+| Sprinting, 90 degrees | 80 to 98% | 0% |
+| Sprinting, 180 degrees | 100% | 0% |
+
+Tests: 29 unit and simulation, 44 two-phone browser, 32 one-phone browser, all passing. How the touchpad feels on a real phone is not tested here.
+
+A simple scripted player using only the touchpad (one decision every 0.3 s) averaged 4.3 to 0.7 on the easiest setting and 4.0 to 2.0 on the hardest over six matches each, so the hardest setting may now be too easy.

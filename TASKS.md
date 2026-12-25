@@ -8,6 +8,7 @@
 - [x] QR rooms, phone controller, reconnect, rematch
 - [x] One phone against the computer
 - [x] Touchpad controller (tap and swipe) and close control on the ball
+- [x] Broadcast camera closer and lower; stronger key light, darker stands, haze removed
 - [x] Commentary rebuilt: names, match awareness, emotional range, no repeats between matches
 - [x] Unit, simulation and two-phone browser tests
 - [x] Heads fitted to reference measurements: 10 of 208 players

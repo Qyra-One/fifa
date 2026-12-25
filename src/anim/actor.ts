@@ -10,7 +10,9 @@ export class Animator {
   gaze: [number, number, number] | null = null; private gy = 0; private gp = 0; gazeW = 1; crouch = 0; wide = 0; carry = 0; yaw = 0;
   /** world-space point the striking foot should meet, with the time (s) until contact */
   strike: { x: number; y: number; z: number; t: number; right: boolean; w: number } | null = null;
-  reach: { x: number; y: number; z: number; w: number; both: boolean } | null = null;
+  reach: { x: number; y: number; z: number; w: number; both: boolean; /** hands meet the ball from the body's side, with a palm on each half of it */ ball?: boolean; roll?: number } | null = null;
+  /** a goalkeeper's dive as planned by the simulation: seconds in, seconds until the hands meet the ball, hip height and body angle (degrees off vertical) at that moment */
+  dive: { t: number; dur: number; py: number; roll: number } | null = null;
   constructor(sk: SkelData, scale = 1) { this.rig = new Rig(sk, scale); this.loco = new Locomotion(this.rig); }
   play(name: string, o: { mirror?: boolean; speed?: number; fadeIn?: number; fadeOut?: number; at?: number; hold?: boolean } = {}) {
     const c = CLIPS[name]; if (!c) throw new Error('clip ' + name);
@@ -20,7 +22,7 @@ export class Animator {
     L.c = c; L.t = o.at ?? 0; L.target = 1; L.speed = o.speed ?? 1; L.mirror = !!o.mirror; L.fadeIn = o.fadeIn ?? .1; L.fadeOut = o.fadeOut ?? .2; L.hold = !!o.hold;
   }
   stop(which: 'full' | 'upper' | 'all' = 'all', fade = .2) { if (which !== 'upper') for (const l of this.full) { l.target = 0; l.fadeOut = fade; } if (which !== 'full') { this.upper.target = 0; this.upper.fadeOut = fade; } }
-  clear() { this.full = [layer(), layer()]; this.upper = layer(); this.strike = null; this.reach = null; this.gaze = null; this.crouch = 0; this.carry = 0; }
+  clear() { this.full = [layer(), layer()]; this.upper = layer(); this.strike = null; this.reach = null; this.dive = null; this.loco.swing.on = false; this.gaze = null; this.crouch = 0; this.carry = 0; }
   playing(name: string) { return (this.full[0].c?.name === name && this.full[0].target > 0) || (this.upper.c?.name === name && this.upper.target > 0); }
   get fullWeight() { return Math.max(this.full[0].w, this.full[1].w); }
   private step(l: Layer, dt: number) {
@@ -32,25 +34,30 @@ export class Animator {
     const r = this.rig; this.yaw = yaw;
     this.loco.update(dt, x, z, vx, vz, yaw, { crouch: this.crouch, stanceWide: this.wide, carry: this.carry });
     this.step(this.full[1], dt); this.step(this.full[0], dt); this.step(this.upper, dt);
-    const rx = r.root[0], ry = r.root[1], rz = r.root[2]; let fk = false;
     for (const l of [this.full[1], this.full[0]]) {
       if (!l.c || l.w <= 0) continue; const w = l.w * l.w * (3 - 2 * l.w);
-      sampleClip(l.c, l.t, this.tmp, l.mirror); channelsToPose(this.tmp, this.q, yaw);
+      if (KICKS.has(l.c.name)) { // hips, trunk and arms from the clip; the legs belong to the kick itself
+        sampleClip(l.c, l.t, this.tmp, l.mirror); channelsToPose(this.tmp, this.q, yaw); for (let i = 0; i < NB; i++) if (i === B.pelvis || !LOWER.has(i)) qslerp(r.local, i * 4, r.local, i * 4, this.q, i * 4, i === B.pelvis ? w * .75 : w); r.fk(); this.loco.legs(yaw); continue; }
+      const D = this.dive && DIVES.has(l.c.name) ? this.dive : null; if (D) l.t = D.t < D.dur ? l.c.contact * D.t / D.dur : l.c.contact + D.t - D.dur;
+      sampleClip(l.c, l.t, this.tmp, l.mirror); if (D) { const q = Math.max(0, Math.min(1, 1 - (l.t - l.c.contact - .1) / .25)); this.tmp[5] *= 1 + (D.roll / 84 - 1) * q; }
+      channelsToPose(this.tmp, this.q, yaw);
       const [ox, oy, oz] = rootOffset(this.tmp), s = r.scale, sn = Math.sin(yaw), cs = Math.cos(yaw);
       // solve the clip alone first so it can be grounded, then blend
       SAVE.set(r.local); const sx = r.root[0], sy = r.root[1], sz = r.root[2];
       r.local.set(this.q); const bx = x + (cs * ox + sn * oz) * s, bz = z + (-sn * ox + cs * oz) * s; let by = r.sk.hipY * s + this.tmp[1] * s; r.root[0] = bx; r.root[1] = by; r.root[2] = bz; r.fk();
-      if (l.c.ground) by += -r.lowest(); by += (oy - this.tmp[1]) * s;
+      if (l.c.ground) by += -r.lowest();
+      if (D) { const q = Math.min(1, D.t / D.dur), e = q * q * (3 - 2 * q), fall = Math.max(0, D.t - D.dur); by = D.t < D.dur ? by + (D.py - by) * e : Math.max(by, D.py - 4.9 * fall * fall); } else by += (oy - this.tmp[1]) * s;
       for (let i = 0; i < NB; i++) qslerp(r.local, i * 4, SAVE, i * 4, this.q, i * 4, w);
-      r.root[0] = sx + (bx - sx) * w; r.root[1] = sy + (by - sy) * w; r.root[2] = sz + (bz - sz) * w; fk = true;
+      r.root[0] = sx + (bx - sx) * w; r.root[1] = sy + (by - sy) * w; r.root[2] = sz + (bz - sz) * w;
     }
     if (this.upper.c && this.upper.w > 0) { const l = this.upper, w = l.w * l.w * (3 - 2 * l.w); sampleClip(l.c!, l.t, this.tmp, l.mirror); channelsToPose(this.tmp, this.q, yaw);
-      for (let i = 0; i < NB; i++) if (!LOWER.has(i)) qslerp(r.local, i * 4, r.local, i * 4, this.q, i * 4, w); fk = true; }
+      for (let i = 0; i < NB; i++) if (!LOWER.has(i)) qslerp(r.local, i * 4, r.local, i * 4, this.q, i * 4, w); }
     this.look(dt, yaw); r.root[1] += y; r.fk();
     for (const l of [this.full[0], this.upper]) if (l.c && l.w > 0 && HANDS[l.c.name]) this.place(l, yaw);
     // hands: catches, handshakes, hugs, trophies
-    if (this.reach && this.reach.w > 0) { const g = this.reach; for (const S of g.both ? ['L', 'R'] : ['R']) { const m = S === 'L' ? 1 : -1, o = g.both ? .085 * m : 0; const px = g.x + Math.cos(yaw) * o, pz = g.z - Math.sin(yaw) * o;
-      r.ik(B['uarm' + S], B['farm' + S], B['hand' + S], px, g.y, pz, -Math.sin(yaw) + Math.cos(yaw) * m * .7, -.8, -Math.cos(yaw) - Math.sin(yaw) * m * .7, -1, undefined, g.w); } r.fk(B.clavL); }
+    if (this.reach && this.reach.w > 0) { const g = this.reach; const C = B.chest * 3, ex = g.x - r.wp[C], ey = g.y - r.wp[C + 1], ez = g.z - r.wp[C + 2], el = Math.hypot(ex, ey, ez) || 1, bk = g.ball ? .12 / el : 0, rl = (g.roll ?? 0) * .01745, cr = Math.cos(rl), sr = Math.sin(rl);
+      for (const S of g.both ? ['L', 'R'] : ['R']) { const m = S === 'L' ? 1 : -1, o = g.both ? (g.ball ? .1 : .085) * m : 0; const px = g.x + Math.cos(yaw) * o * cr - ex * bk, pz = g.z - Math.sin(yaw) * o * cr - ez * bk, py = g.y - o * sr - ey * bk;
+      r.ik(B['uarm' + S], B['farm' + S], B['hand' + S], px, Math.max(.05, py), pz, -Math.sin(yaw) + Math.cos(yaw) * m * .7, -.8, -Math.cos(yaw) - Math.sin(yaw) * m * .7, -1, undefined, g.w); } r.fk(B.clavL); }
     if (this.strike && this.strike.w > 0) { const k = this.strike; const S = k.right ? 'R' : 'L', f = B['foot' + S], e = B['toes' + S]; const ox = r.wp[f * 3] - r.wp[e * 3], oy = r.wp[f * 3 + 1] - r.wp[e * 3 + 1], oz = r.wp[f * 3 + 2] - r.wp[e * 3 + 2];
       FQ.set(r.wq.subarray(f * 4, f * 4 + 4)); r.ik(B['thigh' + S], B['shin' + S], f, k.x + ox * .8, Math.max(.06, k.y + oy * .5), k.z + oz * .8, Math.sin(yaw), .2, Math.cos(yaw), 1, FQ, k.w); r.fk(B['thigh' + S]); }
   }
@@ -75,4 +82,5 @@ const HANDS: Record<string, (t: number) => Place> = {
   handsHead: t => ({ at: [.125, .125, .0], f: [-.62, .76, -.12], p: [-.76, -.62, 0], e: [1, -.1, .35], w: ss(.04, .42, t) * (1 - ss(2.7, 3.15, t)), head: true }),
   clapHigh: t => ({ at: [.024 + .12 * Math.abs(Math.cos(t / .42 * Math.PI)), .30, .20], f: [-.05, 1, .12], p: [-1, 0, 0], e: [1, -.2, .1], w: 1, head: false }),
 };
+const KICKS = new Set(['pass', 'shoot', 'volley']), DIVES = new Set(['dive', 'diveLow']);
 const SAVE = new Float32Array(NB * 4), FQ = new Float32Array(4), TMP = new Float32Array(4);

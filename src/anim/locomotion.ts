@@ -1,4 +1,5 @@
 import { Rig, B, qzxy, qyxz, qrot } from './rig';
+import { Swing, Foot, SwingOpt } from './swing';
 // Foot-placement driven locomotion. Each foot is pinned to a world position for the whole stance phase and
 // flies to a predicted landing spot during swing, so feet cannot skate at any speed or travel direction.
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t, clamp = (x: number, a: number, b: number) => x < a ? a : x > b ? b : x;
@@ -12,8 +13,10 @@ export class Locomotion {
   vx = 0; vz = 0; ax = 0; az = 0; speed = 0; init = false; stepping = false; crouch = 0; bank = 0; yawRate = 0; prevYaw = 0; landed = 0; breath = Math.random() * 9;
   /** strike[i] is true on the frame foot i lands: used for turf particles and audio */
   strike = [false, false];
+  /** a kick in progress takes both feet over; `out` is what the legs were last asked to do */
+  swing = new Swing(); out: [Foot, Foot] = [{ x: 0, y: 0, z: 0, yaw: 0, pitch: 0 }, { x: 0, y: 0, z: 0, yaw: 0, pitch: 0 }]; private toe = [0, 0]; private res = [new Float32Array(5), new Float32Array(5)]; private resT = 0; private join = false;
   constructor(public rig: Rig) {}
-  reset(x: number, z: number, yaw: number) { for (let i = 0; i < 2; i++) { const s = i ? -1 : 1, w = .11 * this.rig.scale * s; this.fx[i] = this.lx[i] = x + Math.cos(yaw) * w; this.fz[i] = this.lz[i] = z - Math.sin(yaw) * w; this.fy[i] = 0; this.yaw[i] = this.lyaw[i] = yaw; this.pitch[i] = 0; this.stance[i] = true; } this.vx = this.vz = this.ax = this.az = this.speed = 0; this.prevYaw = yaw; this.init = true; }
+  reset(x: number, z: number, yaw: number) { for (let i = 0; i < 2; i++) { const s = i ? -1 : 1, w = .11 * this.rig.scale * s; this.fx[i] = this.lx[i] = x + Math.cos(yaw) * w; this.fz[i] = this.lz[i] = z - Math.sin(yaw) * w; this.fy[i] = 0; this.yaw[i] = this.lyaw[i] = yaw; this.pitch[i] = 0; this.stance[i] = true; Object.assign(this.out[i], { x: this.fx[i], y: 0, z: this.fz[i], yaw, pitch: 0 }); } this.swing.on = false; this.join = false; this.resT = 0; this.vx = this.vz = this.ax = this.az = this.speed = 0; this.prevYaw = yaw; this.init = true; }
   update(dt: number, x: number, z: number, vx: number, vz: number, yaw: number, opt: { stanceWide?: number; crouch?: number; carry?: number } = {}) {
     if (!this.init || Math.hypot(this.fx[0] - x, this.fz[0] - z) > 3) { this.reset(x, z, yaw); this.vx = vx; this.vz = vz; this.speed = Math.hypot(vx, vz); }
     const r = this.rig, s = r.scale, k = 1 - Math.exp(-dt * 12);
@@ -28,10 +31,15 @@ export class Locomotion {
       let err = 0; for (let i = 0; i < 2; i++) { const q = rest(i); let dy = Math.abs(yaw - this.yaw[i]); dy = Math.abs(dy - Math.round(dy / 6.28318) * 6.28318); err = Math.max(err, Math.hypot(q[0] - this.fx[i], q[1] - this.fz[i]) + dy * .22); }
       if (err > .17) this.stepping = true; else if (err < .1 && this.stance[0] && this.stance[1]) this.stepping = false; f = 1.25; d = .6;
     } else this.stepping = true;
-    if (this.stepping) this.phase = (this.phase + f * dt) % 1;
+    // a foot left far behind (a hard turn, a sudden push) is picked up sooner instead of being dragged at full stretch
+    if (moving && !this.swing.on) for (let i = 0; i < 2; i++) if (this.stance[i]) { const o = Math.hypot(this.fx[i] - x, this.fz[i] - z) / s; if (o > .5) f *= 1 + clamp((o - .5) * 3, 0, 1.2); }
+    f *= 1 + .16 * clamp((Math.hypot(this.ax, this.az) - 3) / 7, 0, 1);
+    if (this.stepping && !this.swing.on) this.phase = (this.phase + f * dt) % 1;
     const lift = curve(v, LIFT) * s * (fwd > 0 ? 1 : lerp(1, .5, -fwd)) * (moving ? 1 : 1.3);
     const px: number[] = [0, 0], py = [0, 0], pz = [0, 0], pt = [0, 0], py2 = [0, 0], tb = [0, 0];
-    for (let i = 0; i < 2; i++) {
+    if (this.swing.on) { const go = this.swing.step(dt, x, z, vx, vz, s), o = this.swing.out; for (let i = 0; i < 2; i++) { this.strike[i] = false; px[i] = this.fx[i] = o[i].x; py[i] = this.fy[i] = Math.max(0, o[i].y); pz[i] = this.fz[i] = o[i].z; pt[i] = this.pitch[i] = o[i].pitch; py2[i] = this.yaw[i] = o[i].yaw; tb[i] = o[i].y < .06 ? Math.max(0, o[i].pitch) : 0; }
+      if (!go) { const k = this.swing.right ? 1 : 0, n = 1 - k; this.phase = k ? .5 : 0; this.stance[k] = true; this.strike[k] = true; this.stance[n] = false; this.lx[n] = this.fx[n]; this.lz[n] = this.fz[n]; this.lyaw[n] = this.yaw[n]; this.stepping = true; this.join = true; } }
+    else for (let i = 0; i < 2; i++) {
       const ph = (this.phase + i * .5) % 1; this.strike[i] = false;
       const st = ph < d || !this.stepping;
       if (st) {
@@ -43,7 +51,7 @@ export class Locomotion {
       } else {
         if (this.stance[i]) { this.stance[i] = false; this.lx[i] = this.fx[i]; this.lz[i] = this.fz[i]; this.lyaw[i] = this.yaw[i]; }
         const q = clamp((ph - d) / (1 - d), 0, 1), tr = (1 - q) * (1 - d) / f, ah = tr + (moving ? d / (2 * f) : 0), rt = rest(i);
-        const e = smooth(q), tx = rt[0] + vx * ah, tz = rt[1] + vz * ah;
+        const e = smooth(Math.pow(q, .8)), tx = rt[0] + vx * ah, tz = rt[1] + vz * ah;
         this.fx[i] = lerp(this.lx[i], tx, e); this.fz[i] = lerp(this.lz[i], tz, e);
         let dy = yaw - this.lyaw[i]; dy -= Math.round(dy / 6.28318) * 6.28318; this.yaw[i] = this.lyaw[i] + dy * e;
         const early = Math.pow(Math.sin(Math.PI * Math.pow(q, .72)), 1.15);
@@ -53,6 +61,10 @@ export class Locomotion {
       }
       px[i] = this.fx[i]; pz[i] = this.fz[i]; py[i] = this.fy[i]; pt[i] = this.pitch[i]; py2[i] = this.yaw[i];
     }
+    // hand-overs between kick and run are carried by a residual that fades, so no foot ever jumps
+    if (!this.swing.on && this.join) { this.join = false; this.resT = 1; for (let i = 0; i < 2; i++) { const o = this.out[i]; let dy = o.yaw - py2[i]; dy -= Math.round(dy / 6.28318) * 6.28318; this.res[i].set([o.x + vx * dt - px[i], o.y - py[i], o.z + vz * dt - pz[i], dy, o.pitch - pt[i]]); } }
+    if (this.resT > 0 && !this.swing.on) { this.resT = Math.max(0, this.resT - dt / .16); const e = smooth(this.resT); for (let i = 0; i < 2; i++) { const q = this.res[i]; px[i] += q[0] * e; py[i] = Math.max(0, py[i] + q[1] * e); pz[i] += q[2] * e; py2[i] += q[3] * e; pt[i] += q[4] * e; } }
+    for (let i = 0; i < 2; i++) { const o = this.out[i]; o.x = px[i]; o.y = py[i]; o.z = pz[i]; o.yaw = py2[i]; o.pitch = pt[i]; this.toe[i] = tb[i]; }
     // --- body
     const run = clamp((v - 1.8) / 2.2, 0, 1), c = Math.cos(this.phase * 2 * Math.PI - d * Math.PI), sprint = clamp((v - 5) / 4, 0, 1); // c=+1 : left mid-stance
     this.breath += dt * (1.6 + sprint);
@@ -60,7 +72,7 @@ export class Locomotion {
     const bob = moving ? Math.cos(2 * (this.phase * 2 * Math.PI - d * Math.PI)) * lerp(-.018, -.034, run) * Math.min(1, v) : Math.sin(this.breath) * .003;
     const acl = this.ax * sn + this.az * cs, ala = this.ax * cs - this.az * sn;
     const pitchLean = clamp(acl * 1.55, -15, 20) + v * Math.max(-.3, fwd) * 1.05, side = clamp(ala * 2.3 + this.yawRate * v * .28, -26, 26);
-    const h = r.sk.hipY * s * lerp(.985, .955, run) - .02 * Math.abs(side) / 14 * s - this.crouch * .2 * s + bob * s;
+    const h = r.sk.hipY * s * lerp(.985, .955, run) - .02 * Math.abs(side) / 14 * s - this.crouch * .2 * s + (this.swing.on ? this.swing.hop - .02 : bob) * s;
     const leanX = Math.sin(pitchLean * .0174) * .10, leanS = Math.sin(side * .0174) * .22;
     r.root[0] = x + sn * leanX + cs * leanS; r.root[1] = h; r.root[2] = z + cs * leanX - sn * leanS;
     const py_ = moving ? -c * 0 + Math.sin(this.phase * 2 * Math.PI - d * Math.PI) * lerp(3, 9, run) : 0, roll = moving ? c * lerp(2.2, 3.6, run) : 0;
@@ -82,8 +94,11 @@ export class Locomotion {
     L[B.jaw * 4] = Math.sin(-.012 + sprint * .06); L[B.jaw * 4 + 3] = Math.cos(-.012 + sprint * .06);
     r.fk();
     // --- legs
-    for (let i = 0; i < 2; i++) this.leg(i, px[i], py[i], pz[i], pt[i], py2[i], tb[i], yaw);
+    this.legs(yaw);
   }
+  /** solve both legs again, after something above them has moved the hips */
+  legs(yaw: number) { for (let i = 0; i < 2; i++) { const o = this.out[i]; this.leg(i, o.x, o.y, o.z, o.pitch, o.yaw, this.toe[i], yaw); } }
+  kick(o: SwingOpt, x: number, y: number, z: number) { this.swing.start(this, o, x, y, z); this.resT = 0; this.join = false; }
   /** place one foot by its ball-of-foot point, yaw and pitch (radians, + = heel up) */
   leg(i: number, x: number, y: number, z: number, pitch: number, fyaw: number, toeBend: number, yaw: number, weight = 1) {
     const r = this.rig, S = i ? 'R' : 'L', s = r.scale, [oy, oz] = r.sk.ballOff, base = .027 * s;

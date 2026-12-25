@@ -1,0 +1,14 @@
+@font-face{font-family:"Barlow Condensed";font-weight:500;font-display:swap;src:url(./assets/fonts/bc500.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:500;font-display:swap;src:url(./assets/fonts/bcx500.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(./assets/fonts/bc600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(./assets/fonts/bcx600.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(./assets/fonts/bc700.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(./assets/fonts/bcx700.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(./assets/fonts/bc800.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(./assets/fonts/bcx800.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB}
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(./assets/fonts/b400.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(./assets/fonts/bx400.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(./assets/fonts/b500.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(./assets/fonts/bx500.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(./assets/fonts/b600.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(./assets/fonts/bx600.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB}

@@ -1,16 +1,18 @@
 import * as THREE from 'three';
 import { NB, prepareSkeleton, SkelData } from '../anim/rig';
 import { Animator } from '../anim/actor';
+import type { Scout } from '../data/scouting';
+import { buildHead, clearHeads, HeadAssets, HeadBuild, loadHeads, SHELLS } from './heads';
 
 export const MAX_ACTORS = 64;
-export interface AthleteAssets { geo: THREE.BufferGeometry[][]; skel: SkelData[]; faceMask: THREE.Texture; detail: THREE.Texture; wrinkle: THREE.Texture; digits: THREE.Texture }
-export interface Look { variant: number; skin: number; hair: number; hairLen: number; hairCurl: number; hairFade: number; beard: number; boot: [string, string]; height: number; eye: number }
-export interface Dress { kit: THREE.Texture; number: number; numColor: string; numOutline: string; numShorts?: string; gloves?: string | null; sleeves?: boolean; pants?: boolean; captain?: boolean }
+export interface AthleteAssets { geo: THREE.BufferGeometry[][]; skel: SkelData[]; parent: number[]; joints: any[]; faceMask: THREE.Texture; detail: THREE.Texture; skinC: THREE.Texture; skinA: THREE.Texture; heads: HeadAssets; bodyIdx: THREE.BufferAttribute[]; wrinkle: THREE.Texture; digits: THREE.Texture }
+export interface Look { variant: number; skin: number; hair: number; hairLen: number; hairCurl: number; hairFade: number; beard: number; boot: [string, string]; height: number; eye: number; style?: number; card?: string; face?: { brow?: number; b: number; w: number; tw: Record<string, number>; key: string } }
+export interface Dress { kit: THREE.Texture; number: number; numColor: string; numOutline: string; numShorts?: string; gloves?: string | null; sleeves?: boolean; pants?: boolean; captain?: boolean; name?: string }
 
-async function loadTex(url: string, srgb = false) { const t = await new THREE.TextureLoader().loadAsync(url); t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 4; return t; }
+async function loadTex(url: string, srgb = false) { const t = await new THREE.TextureLoader().loadAsync(url); t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 8; return t; }
 
 export async function loadAthletes(base: string): Promise<AthleteAssets> {
-  const [buf, faceMask, detail] = await Promise.all([fetch(base + 'athlete.bin').then(r => { if (!r.ok) throw new Error('athlete.bin ' + r.status); return r.arrayBuffer(); }), loadTex(base + 'facemask.png'), loadTex(base + 'skindetail.png')]);
+  const [heads, skinC, skinA, buf, faceMask, detail] = await Promise.all([loadHeads(base), loadTex(base + 'skinC.jpg', true), loadTex(base + 'skinA.jpg', true), fetch(base + 'athlete.bin').then(r => { if (!r.ok) throw new Error('athlete.bin ' + r.status); return r.arrayBuffer(); }), loadTex(base + 'facemask.png'), loadTex(base + 'skindetail.jpg')]);
   const hl = new DataView(buf).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, hl))), o = 4 + hl;
   const T = <A,>(n: string, C: any): A => { const [a, l] = h.dir[n]; return new C(buf, o + a, l); };
   const uv = new THREE.BufferAttribute(T<Float32Array>('uv', Float32Array), 2), si = new THREE.BufferAttribute(T<Uint8Array>('sidx', Uint8Array), 4), sw = new THREE.BufferAttribute(T<Uint8Array>('sw', Uint8Array), 4, true), aux = new THREE.BufferAttribute(T<Uint8Array>('aux', Uint8Array), 4);
@@ -21,7 +23,8 @@ export async function loadAthletes(base: string): Promise<AthleteAssets> {
     geo.push(lod.map(ix => { const g = new THREE.BufferGeometry(); g.setAttribute('position', p); g.setAttribute('normal', n); g.setAttribute('uv', uv); g.setAttribute('sIdx', si); g.setAttribute('sW', sw); g.setAttribute('aux', aux); g.setIndex(ix); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e6); return g; }));
     skel.push(prepareSkeleton(h.parent, h.joints[v]));
   }
-  return { geo, skel, faceMask, detail, wrinkle: wrinkleTexture(), digits: digitTexture() };
+  const kind = aux.array as Uint8Array, bodyIdx = [0, 1].map(i => { const a = lod[i].array, o: number[] = []; for (let k = 0; k < a.length; k += 3) if (![0, 5, 6, 7].includes(kind[a[k] * 4])) o.push(a[k], a[k + 1], a[k + 2]); return new THREE.BufferAttribute(Uint16Array.from(o), 1); });
+  return { heads, skinC, skinA, bodyIdx, geo, skel, parent: h.parent, joints: h.joints, faceMask, detail, wrinkle: wrinkleTexture(), digits: digitTexture() };
 }
 
 /** tileable cloth normal map: long directional folds + knit. rg = normal, b = height */
@@ -47,12 +50,26 @@ export const boneData = new Float32Array(NB * 3 * 4 * MAX_ACTORS);
 export const boneTex = new THREE.DataTexture(boneData, NB * 3, MAX_ACTORS, THREE.RGBAFormat, THREE.FloatType);
 
 const VERT_HEAD = /* glsl */`
+#ifdef SHELL
+attribute float aShell;
+#endif
 attribute vec4 sIdx; attribute vec4 sW; attribute vec4 aux; uniform sampler2D boneTex; uniform float uRow; uniform vec4 uHair; uniform vec4 uFlags; uniform vec3 uWind;
-varying vec2 vKuv; flat varying float vMat; varying vec3 vAux; varying vec3 vRest; varying vec3 vWpos;
+varying vec2 vKuv; flat varying float vMat; varying vec3 vAux; varying vec3 vRest; varying vec3 vWpos; varying float vBrd;
 mat4 bm(float i){ ivec2 p=ivec2(int(i+.5)*3,int(uRow+.5)); vec4 a=texelFetch(boneTex,p,0),b=texelFetch(boneTex,p+ivec2(1,0),0),c=texelFetch(boneTex,p+ivec2(2,0),0); return mat4(a.x,b.x,c.x,0.,a.y,b.y,c.y,0.,a.z,b.z,c.z,0.,a.w,b.w,c.w,1.); }
 mat4 skinM(){ return bm(sIdx.x)*sW.x+bm(sIdx.y)*sW.y+bm(sIdx.z)*sW.z+bm(sIdx.w)*sW.w; }
+uniform float uBeardLen;
 vec3 athlete(vec3 p, vec3 n, mat4 m){ float mt=aux.x; vec3 q=p*2.2;
-  if(mt>5.5&&mt<6.5){ float s=aux.z/255., f=aux.y/255.; float side=smoothstep(.0,.055,abs(q.x))*(1.-smoothstep(1.70,1.77,q.y)); float len=uHair.x*(1.-uHair.z*.85*side); q+=n*(.0015+len*s*smoothstep(.02,.5,f)); q.y+=len*s*s*.25; q.z-=len*s*s*.3; }
+#ifdef SHELL
+  mt=6.; if(aux.y<8.){ q+=n*(.0004+uBeardLen*aShell*smoothstep(20.,120.,aux.z)); q.y-=uBeardLen*aShell*aShell*.5; return (m*vec4(q,1.)).xyz; }
+  if(mt>5.5){ float s=aShell, f=aux.y/255.;
+#else
+  if(mt>5.5&&mt<6.5){ float s=aux.z/255., f=aux.y/255.;
+#endif
+  float side=smoothstep(.0,.055,abs(q.x))*(1.-smoothstep(1.70,1.77,q.y)); float len=uHair.x*(1.-uHair.z*.85*side), st=uHair.w, g=smoothstep(.02,.5,f); if(st>1.5&&st<3.5){ float c=st<2.5?abs(fract((abs(q.x)*1.0+(1.78-q.y)*.35)*62.)-.5)*2.:length(fract(q.xz*vec2(58.)+q.y*40.)-.5)*1.6; len*=clamp(1.25-c,.12,1.); }
+    float cmb=uHair.y>.6?0.:smoothstep(.012,.03,uHair.x); vec3 dn=normalize(mix(n,normalize(vec3(n.x*.55,n.y+.15,n.z*.3-.55)),cmb*s*.8)); q+=dn*(.0015+len*s*g*(1.-.25*cmb)); q.y+=len*s*s*.12; q.z-=len*s*s*.25;
+    if(st>.5&&st<1.5){ float bk=smoothstep(.03,-.05,q.z)*smoothstep(1.80,1.70,q.y); q.y-=.115*s*bk*g; q.z-=.012*s*bk; q.x*=1.+.10*s*bk; }
+    if(st>3.5&&st<4.5){ float d=length((p*2.2-vec3(0.,1.775,-.075))*vec3(1.,1.,1.)); q+=normalize(vec3(p.x*2.2,.030,-.05))*.055*s*exp(-d*d/.0011); }
+    if(st>4.5){ float fr=smoothstep(.0,.09,q.z)*smoothstep(1.71,1.76,q.y); q.y+=.022*s*fr; q.z+=.006*s*fr; } }
   if(mt>7.5&&mt<8.5&&uFlags.x>.5) q+=n*.0075;
   if(mt>8.5&&mt<9.5&&uFlags.y>.5) q+=n*.008;
   if(mt>9.5&&uFlags.z>.5) q+=n*.022;
@@ -62,76 +79,163 @@ vec3 athlete(vec3 p, vec3 n, mat4 m){ float mt=aux.x; vec3 q=p*2.2;
   return w; }
 `;
 const FRAG_HEAD = /* glsl */`
-uniform sampler2D kitTex, faceMask, skinDet, wrinkle, digits; uniform vec3 uSkin, uHairCol, uBootA, uBootB, uNumCol, uNumOut, uNumSh, uGlove, uEye; uniform vec4 uHair, uFlags, uNum; uniform float uBeard, uSweat, uDetail, uGrime;
-varying vec2 vKuv; flat varying float vMat; varying vec3 vAux; varying vec3 vRest; varying vec3 vWpos;
+uniform sampler2D kitTex, faceMask, skinDet, wrinkle, digits; uniform vec3 uSkin, uHairCol, uBootA, uBootB, uNumCol, uNumOut, uNumSh, uGlove, uEye; uniform vec4 uHair, uFlags, uNum; uniform float uBeard, uSweat, uDetail, uGrime; uniform sampler2D uName; uniform float uNamed;
+varying vec2 vKuv; flat varying float vMat; varying vec3 vAux; varying vec3 vRest; varying vec3 vWpos; varying float vBrd;
+uniform sampler2D skinC, skinA, cardTex, hairTex; uniform vec3 uMeanC, uMeanA; uniform float uTone, uTime; uniform vec4 uMark;
 float h31(vec3 p){ p=fract(p*.1031); p+=dot(p,p.zyx+31.32); return fract((p.x+p.y)*p.z); }
 float vn(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z); }
+float gSp=.35; float gEye=0.; float gHA=1.; float gH=0.; float gWet=0.; float gWetR=.3; vec2 gWG=vec2(0.); float gWL=0.; float gRun=0.; float gM; float gRough; vec3 gN; float gSkin; float gCloth;
+float cell(vec3 p){ vec3 i=floor(p), f=fract(p); float d=1.; for(int x=-1;x<=1;x++) for(int y=-1;y<=1;y++) for(int z=-1;z<=1;z++){ vec3 g=vec3(x,y,z); vec3 o=vec3(h31(i+g),h31(i+g+17.),h31(i+g+41.)); vec3 r=g+o-f; d=min(d,dot(r,r)); } return sqrt(d); }
+float h21(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
+// sweat: a thin film, beads that gather on forehead / lip / nose / neck, and drops that break loose and run down the face
+void beads(vec2 q, float s, float dens, float seed, float px, inout vec2 g2, inout float w){ float fade=1.-smoothstep(.09,.24,px/s); if(fade<=0.) return; vec2 g=q/s, i=floor(g), f=fract(g)-.5; float r1=h21(i+seed); if(r1>dens) return; float r=(.13+.27*pow(h21(i+seed+7.),2.)); vec2 o=(vec2(h21(i+seed+3.),h21(i+seed+5.))-.5)*(1.-2.4*r); vec2 d=(f-o)*vec2(1.,.84); d.x*=1.+.22*sign(d.y)*h21(i+9.); d+=.10*r*(vec2(vn(vec3(g*3.,seed)),vn(vec3(g*3.,seed+5.)))-.5); float k=1.-dot(d,d)/(r*r); if(k>0.){ float e=smoothstep(0.,.22,k)*fade; g2=mix(g2,-1.15*d/r,e); w=max(w,e); } }
+vec3 bumpG(vec3 n, vec3 sx, vec3 sy, vec2 d, float fd){ vec3 r1=cross(sy,n), r2=cross(n,sx); float dt=dot(sx,r1)*fd; vec3 g=sign(dt)*(d.x*r1+d.y*r2); return normalize(abs(dt)*n-g); }
+vec3 bump(vec3 n, vec3 sx, vec3 sy, float h, float fd){ vec3 r1=cross(sy,n), r2=cross(n,sx); float dt=dot(sx,r1)*fd; vec3 g=sign(dt)*(dFdx(h)*r1+dFdy(h)*r2); return normalize(abs(dt)*n-g); }
+void sweat(vec3 p, float lip, float dry){ if(uSweat<.02) return; float ey=uMark.x, ez=uMark.y, ny=uMark.z; vec3 c=p-vec3(0.,ey,ez-.088); vec2 q=vec2(atan(c.x,c.z)*.088,p.y); float y=p.y-ey, ax=abs(q.x); float front=smoothstep(.17,.10,ax);
+  float zone=.85*smoothstep(.022,.034,y)*smoothstep(.100,.070,y)+.75*exp(-pow((y-(ny-ey)-.004)/.022,2.))*smoothstep(.020,.010,ax)+.9*smoothstep(.004,.010,ny-p.y)*smoothstep(.026,.018,ny-p.y)*smoothstep(.030,.020,ax)+.28*smoothstep(.040,.055,ax)*smoothstep(-.075,-.02,y)+.6*smoothstep(-.105,-.125,y)+.10; zone*=front*(1.-lip)*(1.-dry)*(1.-smoothstep(.1,.5,vAux.x));
+  vec2 qx=dFdx(q), qy=dFdy(q); float px=max(length(qx),length(qy)); vec2 g=vec2(0.); float w=0.; float cl=.35+1.1*vn(vec3(q*70.,2.));
+  beads(q+.31,.0021,zone*uSweat*.9,29.,px,g,w); beads(q,.0036,zone*uSweat*cl*.95,1.,px,g,w); beads(q+.7,.0066,zone*uSweat*cl*.5,13.,px,g,w);
+  for(int k=0;k<2;k++){ float cw=k==0?.0125:.019; float gx=q.x/cw+float(k)*.5; float id=floor(gx); float r=h21(vec2(id,float(k)*31.+uNum.w)); if(r>uSweat*.80) continue; float r2=h21(vec2(id,7.+float(k))); float ph=uTime*(.030+.045*r2)+r*37.; float cyc=floor(ph); ph=fract(ph); ph=ph+.035*sin(ph*31.4+r2*6.); float pc=abs((id+.5-float(k)*.5)*cw+(r2-.5)*cw*.45); float top=pc>.014&&pc<.046?ey-.016-.01*r2:ey+.072-.03*h21(vec2(id,cyc)); float yh=top-ph*(.215); float path=(id+.5-float(k)*.5)*cw+(sin(p.y*150.+r*40.)+.5*sin(p.y*390.+r2*20.))*.0011+(r2-.5)*cw*.45; float dx=q.x-path, dy=p.y-yh; if(abs(q.x)>.105||p.y>top) continue;
+    float R=.0017+.0011*r2; float aa=1.-smoothstep(.25,.7,px/R);
+    float tl=smoothstep(.095,.0,dy)*step(0.,dy); float tw=.00085+.00055*tl; float tr=1.-pow(dx/tw,2.); float br=smoothstep(.30,.55,vn(vec3(q*vec2(200.,150.),r*9.))+tl*.35); if(tr>0.&&tl>0.){ float e=smoothstep(0.,.5,tr)*br*smoothstep(0.,.2,tl)*aa; g=mix(g,vec2(-.85*dx/tw,0.),e); w=max(w,e); gRun=max(gRun,e*smoothstep(-.2,-.75,dx/tw)*(.4+.6*tl)); }
+    vec2 e2=vec2(dx,dy*(dy>0.?.52:.95))/R; float kk=1.-dot(e2,e2); if(kk>0.){ float e=smoothstep(0.,.2,kk)*aa; g=mix(g,-1.2*e2,e); w=max(w,e); vec2 hl=e2-vec2(-.35,.40); gRun=max(gRun*(1.-e),e*4.*smoothstep(.30,.05,length(hl))); } }
+  gWG=vec2(dot(g,qx),dot(g,qy)); gWL=g.y*w; float film=uSweat*(.25+.6*smoothstep(.35,.65,vn(p*55.+3.)))*front*(1.-smoothstep(.2,.7,vAux.x)*.6); gWet=max(film*.55,w); gWetR=mix(.36-.10*uSweat,.04,w); gRough=mix(gRough,.36,film); }
 vec2 digit(vec2 p, float d){ if(d<-.5||p.x<0.||p.x>1.||p.y<0.||p.y>1.) return vec2(0.); vec2 q=vec2((d+p.x)/10.,p.y); vec4 t=textureGrad(digits,q,dFdx(vKuv)*vec2(.55,1.2),dFdy(vKuv)*vec2(.55,1.2)); return t.rg; }
 vec2 number(vec2 uv, vec2 c, vec2 s){ vec2 p=(uv-c)/s; if(abs(p.x)>1.05||abs(p.y)>.6) return vec2(0.); p.y+=.5; if(uNum.x<-.5) return digit(vec2(p.x+.5,p.y),uNum.y); return max(digit(vec2(p.x+.94,p.y),uNum.x),digit(vec2(p.x+.06,p.y),uNum.y)); }
-float gM; float gRough; vec3 gN; float gSkin; float gCloth;
 vec3 athleteColor(){ float m=vMat; gRough=.62; gSkin=0.; gCloth=0.; gN=vec3(0.); vec3 c=vec3(1.);
-  bool skin=m<.5||m>7.5;
+  bool skin=m<.5||(m>7.5&&m<10.5);
   if(m>7.5&&m<8.5&&uFlags.x>.5){ c=uGlove*(.75+.25*texture2D(wrinkle,vKuv*7.).b); gRough=.8; gCloth=1.; return c; }
   if(m>8.5&&m<9.5&&uFlags.y>.5){ vec4 k=texture2D(kitTex,vec2(.12,.12)); vec3 w=texture2D(wrinkle,vKuv*vec2(5.,3.)).rgb; gN=vec3(w.rg-.5,0.)*1.0; gCloth=1.; gRough=.78; return k.rgb*(.82+.3*w.b); }
   if(m>9.5&&uFlags.z>.5||m>2.5&&m<3.5&&uFlags.z>.5){ vec3 w=texture2D(wrinkle,vRest.xy*vec2(6.,3.)).rgb; gN=vec3(w.rg-.5,0.)*1.2; gCloth=1.; gRough=.85; return texture2D(kitTex,vec2(.62,.2)).rgb*(.8+.3*w.b); }
-  if(skin){ gSkin=1.; vec3 d=texture2D(skinDet,vKuv).rgb; float lum=dot(uSkin,vec3(.33)); c=uSkin*(.86+.32*(d.r-.5)*1.5+.02); c*=mix(vec3(1.),vec3(1.13,.86,.82),d.g*.55*smoothstep(.03,.3,lum)); gRough=.52-.05*uSweat;
-    if(m<.5){ vec3 f=texture2D(faceMask,vKuv).rgb; c=mix(c,c*vec3(.98,.62,.60)+vec3(.02,0.,.003),f.r*.75); gRough=mix(gRough,.36,f.r); float hd=clamp(vAux.x*1.1,0.,1.); float side=smoothstep(.0,.055,abs(vRest.x))*(1.-smoothstep(1.70,1.77,vRest.y)); float grain=.7+.3*vn(vRest*900.);
-      c=mix(c,uHairCol*.5,clamp(f.g*1.15*grain,0.,.95)); c=mix(c,mix(c,uHairCol,.75),clamp(f.b*uBeard*(.45+.75*vn(vRest*1300.)),0.,.92)); c=mix(c,uHairCol*.55+uSkin*.06,hd*grain*(1.-uHair.z*.55*side)*step(.0005,uHair.x)); c*=1.-d.b*.18; }
-    float pore=vn(vRest*1500.)-.5; gN=vec3(pore,vn(vRest*1500.+7.)-.5,0.)*.10*uDetail; return c; }
-  if(m<2.5){ gCloth=1.; vec4 k=texture2D(kitTex,vKuv); c=k.rgb; vec3 w=texture2D(wrinkle,vKuv*vec2(3.2,2.2)+uNum.w*.37).rgb; vec3 w2=texture2D(wrinkle,vKuv*vec2(1.7,1.1)+uNum.w*.61+.3).rgb; float amt=m<1.5?1.:1.15; gN=vec3((w.rg-.5)*.7+(w2.rg-.5)*.9,0.)*amt; c*=.92+.08*w.b+.06*w2.b; gRough=.74; 
+  if(skin){ gSkin=1.; vec3 d=texture2D(skinDet,vKuv).rgb; vec3 r=mix(pow(texture2D(skinC,vKuv).rgb/uMeanC,vec3(1.35)),texture2D(skinA,vKuv).rgb/uMeanA,uTone); c=uSkin*clamp(r,0.,2.4);
+    if(m<.5){ float ck=exp(-pow(length(vec2(abs(vRest.x)-.040,vRest.y-uMark.x+.036)/vec2(.020,.018)),2.))+.9*exp(-pow(length(vec2(vRest.x,vRest.y-uMark.z)/vec2(.016,.016)),2.))+.8*smoothstep(.066,.076,abs(vRest.x)); c*=mix(vec3(1.),vec3(1.04,.80,.76),ck*.55*(1.-uTone*.7)); } gRough=.50; gH=(d.r-.5)*.0011;
+    float blot=vn(vRest*38.+uNum.w)*.6+vn(vRest*95.+uNum.w)*.4; c*=vec3(1.)+(blot-.5)*vec3(.10,.17,.18)*(1.-uTone*.5);
+    if(m<.5){ vec3 f=texture2D(faceMask,vKuv).rgb; gRough=mix(gRough,.40,f.r); float hd=clamp(vAux.x*1.1,0.,1.); float side=smoothstep(.0,.055,abs(vRest.x))*(1.-smoothstep(1.70,1.77,vRest.y)); float grain=.7+.3*vn(vRest*900.); float far=1.-uDetail;
+      c=mix(c,uHairCol*.38,clamp(f.g*1.7*grain,0.,.95)*far);
+      float bd=pow(uBeard,.8)*1.3, strand=vn(vRest*vec3(2100.,800.,2100.))*.6+vn(vRest*vec3(900.,420.,900.)+4.)*.4; float bk=clamp(f.b*bd*(.25+1.25*smoothstep(.32,.68,strand))+f.b*max(0.,bd-.75)*.5,0.,.95); c=mix(c,uHairCol*.55+uSkin*.05,bk); gRough=mix(gRough,.62,bk); c=mix(c,c*vec3(.82,.88,.92),f.b*.25*(1.-uTone));
+      float sc=vn(vRest*vec3(1500.,1500.,1500.)); c=mix(c,uHairCol*.5+uSkin*.06,clamp(d.b*(.45+.55*smoothstep(.25,.6,sc))*(1.-uHair.z*.35*side)*(uHair.x<.0005?.30:1.),0.,.96)); c*=mix(1.,.62+.38*vAux.z,.75);
+#ifdef FACE_HI
+      sweat(vRest,f.r,clamp(bk*1.5+d.b,0.,1.)); c*=(1.-.08*gWet)*clamp(1.+.55*gWL,.6,1.6);
+#endif
+    } else { float w=uSweat*(.35+.65*smoothstep(.35,.7,vn(vRest*60.))); gRough=mix(gRough,.30,w); }
+    if(uDetail>.5){ float pz=cell(vRest*620.); float fine=vn(vRest*1900.); gH+=(-.00011*(1.-smoothstep(.10,.42,pz))+.00005*fine)*(m<.5?1.:.8); c*=1.-.10*(1.-smoothstep(.08,.35,pz)); } return c; }
+  if(m<2.5){ gCloth=1.; vec4 k=texture2D(kitTex,vKuv); c=k.rgb; vec3 w=texture2D(wrinkle,vKuv*vec2(3.2,2.2)+uNum.w*.37).rgb; vec3 w2=texture2D(wrinkle,vKuv*vec2(1.7,1.1)+uNum.w*.61+.3).rgb; float amt=m<1.5?1.:1.15; gN=vec3((w.rg-.5)*.62+(w2.rg-.5)*.6,0.)*amt; c*=.95+.05*w.b+.03*w2.b; gRough=.74; 
     float knit=sin((vRest.x+vRest.z)*2400.)*sin(vRest.y*2400.); c*=1.+knit*.05*uDetail;
-    vec2 n=vec2(0.); if(m<1.5&&uNum.z>.5){ n=number(vKuv,vec2(.75,.735),vec2(.090,.25)); vec2 n2=number(vKuv,vec2(.25,.70),vec2(.034,.085)); n=max(n,n2);} else if(m>1.5&&uNum.z>.5){ n=number(vKuv,vec2(.578,.166),vec2(.030,.05)); }
+    vec2 n=vec2(0.); if(m<1.5&&uNum.z>.5){ n=number(vKuv,vec2(.75,.735),vec2(.090,.25)); vec2 n2=number(vKuv,vec2(.25,.70),vec2(.034,.085)); n=max(n,n2); vec2 q=(vKuv-vec2(.75,.893))/vec2(.350,.062)+.5; if(uNamed>.5&&q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.) n=max(n,texture2D(uName,q).rg); } else if(m>1.5&&uNum.z>.5){ n=number(vKuv,vec2(.578,.166),vec2(.030,.05)); }
     if(m<1.5){ c=mix(c,uNumOut,smoothstep(.35,.6,n.g)); c=mix(c,uNumCol,smoothstep(.35,.6,n.r)); } else c=mix(c,uNumSh,smoothstep(.35,.6,n.r)); if(n.r>.5) gRough=.5;
     if(uFlags.w>.5&&m<1.5&&vKuv.x<.24&&vKuv.y<.115&&vKuv.y>.055) c=mix(vec3(.95,.75,.05),vec3(.05),step(.9,fract(vKuv.y*70.)));
     c=mix(c,vec3(.10,.13,.045),uGrime*smoothstep(.45,.75,w2.b)*(m>1.5?.8:.25)); return c; }
   if(m<3.5){ gCloth=1.; c=texture2D(kitTex,vKuv).rgb; float rib=sin(vKuv.x*1500.); gN=vec3(rib*.10*uDetail,0.,0.)+vec3(texture2D(wrinkle,vKuv*vec2(5.,9.)).rg-.5,0.)*.5; gRough=.82; c*=.92+.08*rib*uDetail; c=mix(c,vec3(.12,.14,.05),uGrime*.5*vn(vRest*30.)); return c; }
   if(m<4.5){ float t=vKuv.y; float a=vKuv.x; if(t>1.5){ gRough=.4; return uBootB*.7; } float under=step(.62,a)*step(a,.88); float sw=smoothstep(.012,.0,abs(fract(a*2.+.02)-.36-.22*sin(t*5.)+.1)-.045)*step(.25,t)*step(t,.8); c=mix(uBootA,uBootB,sw); c=mix(c,uBootB*.6,under); float lace=step(abs(a-.25),.045)*step(.34,t)*step(t,.62); c=mix(c,vec3(.9)*step(.45,fract(t*42.))+c*.6,lace*.8); gRough=mix(.34,.5,under); gN=vec3(vn(vRest*700.)-.5,vn(vRest*700.+5.)-.5,0.)*.2*uDetail; if(t<.16&&vRest.y>.098) {c=vec3(.03);} return c; }
-  if(m<5.5){ float r=length(vKuv-vec2(0.,-.02)); c=vec3(.78,.74,.72)*(1.-.35*smoothstep(.55,1.,r)); vec3 iris=uEye*(.6+.8*vn(vec3(atan(vKuv.y,vKuv.x)*9.,r*6.,1.))); c=mix(iris,c,smoothstep(.44,.48,r)); c=mix(vec3(.01),c,smoothstep(.17,.21,r)); c*=mix(.35,1.,smoothstep(.52,.40,abs(r-.0)))*.0+1.; gRough=.08; return c*.85; }
-  if(m<6.5){ float s=vAux.y, d=vAux.x; float side=smoothstep(.0,.055,abs(vRest.x))*(1.-smoothstep(1.70,1.77,vRest.y)); if(uHair.x<.0012) discard;
-    vec3 q=vRest*mix(vec3(1150.,420.,520.),vec3(430.),uHair.y); if(uHair.y>.3){ q+=2.2*vec3(vn(vRest*150.),vn(vRest*150.+3.),vn(vRest*150.+9.)); } float st=vn(q)*.65+vn(q*2.1)*.35; float th=mix(.12,.70,s)+ (1.-smoothstep(.05,.55,d))*.6; if(st<th) discard;
+  if(m<5.5){ vec2 e=vKuv-vec2(0.,-.02); float r=length(e), an=atan(e.y,e.x); float vein=smoothstep(.62,.9,vn(vec3(e*9.,1.)+vn(vec3(e*22.,4.))*1.6))*smoothstep(.5,.95,r); c=mix(vec3(.70,.66,.63),vec3(.62,.26,.22),vein*.35+.18*smoothstep(.6,1.,abs(e.x))); float fib=vn(vec3(an*14.,r*5.,1.))*.6+vn(vec3(an*37.,r*9.,3.))*.4; vec3 iris=uEye*(.55+1.1*fib)*(1.15-.55*smoothstep(.30,.46,r))+uEye*vec3(1.4,1.1,.7)*.5*smoothstep(.30,.20,r); c=mix(iris,c,smoothstep(.425,.485,r)); c=mix(vec3(.006),c,smoothstep(.165,.205,r));
+    float lid=mix(.30,1.,smoothstep(.52,.02,vKuv.y))*mix(.75,1.,smoothstep(-.7,-.35,vKuv.y)); c*=lid*(.45+.55*vAux.z); gRough=.35; gWet=1.; gWetR=.03; gEye=1.; return c; }
+  if(m<6.5){ float s=vAux.y, d=vAux.x; float side=smoothstep(.0,.055,abs(vRest.x))*(1.-smoothstep(1.70,1.77,vRest.y)); 
+#ifdef SHELL
+    if(vBrd>0.){ float fb=texture2D(faceMask,vKuv).b*smoothstep(.45,1.,uBeard+.25); vec3 qb=vRest*vec3(1500.,700.,1500.); float sb=vn(qb)*.65+vn(qb*2.1)*.35, tb=mix(.34,.80,s)+(1.-smoothstep(.10,.80,fb))*.55; gHA=clamp((sb-tb)/max(fwidth(sb),.02)+.6,0.,1.); if(gHA<.04) discard; c=uHairCol*(.35+.8*s)*(.7+.6*vn(vRest*500.)); gRough=.5; return c; }
+#endif
+    if(uHair.x<.0012) discard;
+    vec3 q=vRest*mix(vec3(1150.,420.,520.),vec3(430.),uHair.y); if(uHair.y>.3){ q+=2.2*vec3(vn(vRest*150.),vn(vRest*150.+3.),vn(vRest*150.+9.)); } float st=vn(q)*.65+vn(q*2.1)*.35; float th=mix(.12,.70,s)+ (1.-smoothstep(.05,.55,d))*.6;
+#ifdef SHELL
+    th=mix(.12,.70,s)+(1.-smoothstep(.10,.75,texture2D(skinDet,vKuv,1.5).b))*.75;
+#endif
+    gHA=clamp((st-th)/max(fwidth(st),.02)+.6,0.,1.); if(gHA<.04) discard;
     c=uHairCol*(.32+.95*s)*(.7+.6*vn(vRest*vec3(260.,60.,60.))); gRough=.5; gN=vec3(st-.5,vn(q+3.)-.5,0.)*.9; return c; }
-  gRough=.3; return vec3(.86,.82,.74)*.8; }
+  if(m<7.5){ gRough=.25; return vec3(.74,.69,.60)*(.15+.85*vAux.z); }
+#ifdef CARD
+  { vec3 t; if(m>12.5){ t=texture2D(cardTex,vKuv).rgb; gHA=t.g; c=uHairCol*.25; } else if(m<11.5){ t=texture2D(cardTex,vKuv).rgb; gHA=clamp(t.r*1.25,0.,1.); c=uHairCol*.42+uSkin*.03; gRough=.6; }
+    else { t=texture2D(hairTex,vKuv).rgb; gHA=t.g; float L=t.r*2.; c=uHairCol*mix(.55,1.45,smoothstep(.35,1.7,L))*(.55+.45*L); L=mix(L,L*(.55+.9*vn(vec3(vKuv*vec2(620.,14.),3.))),.6); c*=.8+.35*L; gRough=.52; gSp=mix(.06,.9,smoothstep(.55,1.9,L)); gH=t.r*.0016; } if(gHA<.05) discard; if(m>11.5) gHA=clamp((gHA-.42)/max(fwidth(gHA),.08)+.5,0.,1.); else gHA=smoothstep(.10,.75,gHA)*.92; if(gHA<.03) discard; return c; }
+#endif
+  return vec3(.8); }
 `;
 
+export const TIME = { value: 0 };
+const DIRECT = THREE.ShaderChunk.lights_physical_pars_fragment.replace('vec3 irradiance = dotNL * directLight.color;', `vec3 irradiance = dotNL * directLight.color;
+  vec3 skinWrap = irradiance; if(gSkin>.5){ float g=dot(gGeoN,directLight.direction), d=dot(geometryNormal,directLight.direction); vec3 wr=vec3(.30,.11,.06)*mix(1.,.6,uTone); vec3 nl=vec3(mix(d,g,.75),mix(d,g,.35),mix(d,g,.2)); vec3 k=clamp((nl+wr)/(1.+wr),0.,1.); skinWrap=k*mix(vec3(1.),k,wr*1.6)*directLight.color; }`).replace(/reflectedLight\.directDiffuse \+= irradiance/, 'reflectedLight.directDiffuse += skinWrap');
+export type Part = 'body' | 'face' | 'shell' | 'card';
+function athleteMaterial(u: Record<string, THREE.IUniform>, part: Part) {
+  const hi = part === 'face', m = new THREE.MeshPhysicalMaterial({ roughness: .6, metalness: 0, side: THREE.DoubleSide, specularIntensity: .7, alphaToCoverage: true, clearcoat: hi ? 1 : 0, clearcoatRoughness: .1 }); m.defines = { ...m.defines, ...(hi ? { FACE_HI: 1 } : {}), ...(part === 'shell' ? { SHELL: 1 } : {}), ...(part === 'card' ? { CARD: 1 } : {}) };
+  m.onBeforeCompile = s => {
+    Object.assign(s.uniforms, u);
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + VERT_HEAD).replace('#include <beginnormal_vertex>', 'mat4 skM=skinM(); vec3 objectNormal=normalize(mat3(skM)*normal);')
+      .replace('#include <begin_vertex>', 'vec3 transformed=athlete(position,normal,skM); vKuv=uv; vMat=aux.x; vBrd=0.; vAux=aux.yzw/255.;\n#ifdef SHELL\nvMat=6.; vBrd=aux.y<8.?aux.z/255.:0.; vAux.y=aShell;\n#endif\nvRest=position*2.2; vWpos=transformed;');
+    s.fragmentShader = s.fragmentShader.replace('float dotNVcc = saturate( dot( geometryClearcoatNormal, geometryViewDir ) );', 'float dotNVcc = saturate( dot( gGeoN, geometryViewDir ) );').replace('#include <common>', '#include <common>\nvec3 gGeoN;\n' + FRAG_HEAD).replace('#include <lights_physical_pars_fragment>', DIRECT)
+      .replace('#include <color_fragment>', 'diffuseColor.rgb=athleteColor(); diffuseColor.a=gHA; if(!gl_FrontFacing&&gCloth>.5) diffuseColor.rgb*=.35;')
+      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=gRough;')
+      .replace('#include <normal_fragment_maps>', `if(vMat>10.5) normal*=faceDirection; gGeoN=normal; { vec3 dpx=dFdx(-vViewPosition),dpy=dFdy(-vViewPosition); vec2 a=dFdx(vKuv),b=dFdy(vKuv); vec3 t=dpx*b.y-dpy*a.y; float tl=length(t); if(tl>1e-9){ t/=tl; vec3 bt=cross(normal,t); normal=normalize(normal+(t*gN.x+bt*gN.y)*faceDirection); } if(uDetail>.5) normal=bump(normal,dpx,dpy,gH,faceDirection); }`)
+      .replace('#include <clearcoat_normal_fragment_begin>', `#ifdef USE_CLEARCOAT
+        vec3 clearcoatNormal=bumpG(normalize(mix(gGeoN,normal,.35)),dFdx(-vViewPosition),dFdy(-vViewPosition),gWG,faceDirection);
+        #endif`)
+      .replace('#include <lights_physical_fragment>', `#include <lights_physical_fragment>
+        #ifdef USE_CLEARCOAT
+        material.clearcoat=gWet; material.clearcoatRoughness=clamp(gWetR,.03,1.);
+        #endif`)
+      .replace('#include <aomap_fragment>', /* glsl */`vec3 upV=(viewMatrix*vec4(0.,1.,0.,0.)).xyz; float hor=mix(.12,1.,smoothstep(-.45,.25,dot(reflect(-normalize(vViewPosition),gGeoN),upV))); reflectedLight.indirectSpecular*=mix(1.,hor,gSkin); float aoB=mix(1.,vAux.z,.85); reflectedLight.indirectDiffuse*=aoB; reflectedLight.indirectSpecular*=aoB*aoB; reflectedLight.directDiffuse*=mix(1.,smoothstep(0.,.55,aoB),.55); reflectedLight.directSpecular*=smoothstep(.1,.6,aoB);
+        #ifdef USE_CLEARCOAT
+        clearcoatSpecularIndirect*=hor*aoB*aoB*(1.-.75*pow(1.-clamp(dot(gGeoN,normalize(vViewPosition)),0.,1.),2.)); clearcoatSpecularDirect=min(clearcoatSpecularDirect*smoothstep(.15,.6,aoB),vec3(3.5)); clearcoatSpecularIndirect+=vec3(.95,.98,1.)*gRun*.085*smoothstep(.2,.7,aoB);
+        #endif
+        float nvA=clamp(dot(normal,normalize(vViewPosition)),0.,1.);
+        if(gSkin>.5){ reflectedLight.indirectDiffuse*=mix(vec3(.80),vec3(.90,.76,.73),1.-nvA)*mix(vec3(1.,.86,.80),vec3(1.),aoB); reflectedLight.directDiffuse*=1.12; }
+        if(gCloth>.5){ reflectedLight.indirectDiffuse+=reflectedLight.indirectDiffuse*pow(1.-nvA,3.)*.9; reflectedLight.directSpecular*=.45; reflectedLight.indirectSpecular*=.4; } if(vMat>5.5&&vMat<6.5||vMat>10.5){ vec3 hs=gSp*mix(vec3(.5),uHairCol*3.5,.5); reflectedLight.directSpecular*=hs; reflectedLight.indirectSpecular*=hs*.5; }`);
+  };
+  m.customProgramCacheKey = () => 'athlete-' + part; return m;
+}
+
 let uid = 0;
+/** one-off head and body for a named player: two base shapes blended, then local sculpting around measured landmarks */
+const sculpted = new Map<string, { geo: THREE.BufferGeometry[]; skel: SkelData }>();
+export function clearSculpts() { sculpted.forEach(s => s.geo.forEach(g => g.dispose())); sculpted.clear(); clearHeads(); }
+function sculpt(A: AthleteAssets, l: Look) {
+  const f = l.face; if (!f) return { geo: A.geo[l.variant], skel: A.skel[l.variant] }; const hit = sculpted.get(f.key); if (hit) return hit;
+  const ga = A.geo[l.variant][0], gb = A.geo[f.b][0], pa = ga.attributes.position.array as Int16Array, pb = gb.attributes.position.array as Int16Array, na = ga.attributes.normal.array as Int8Array, nb = gb.attributes.normal.array as Int8Array, ax = ga.attributes.aux.array as Uint8Array, N = pa.length / 4, K = 2.2 / 32767, w = f.w; const P = new Float32Array(N * 3), n8 = new Int8Array(na.length); let ey = 0, ez = 0, ex = 0, c = 0;
+  for (let i = 0; i < N; i++) { for (let k = 0; k < 3; k++) { P[i * 3 + k] = (pa[i * 4 + k] * (1 - w) + pb[i * 4 + k] * w) * K; n8[i * 4 + k] = Math.round(na[i * 4 + k] * (1 - w) + nb[i * 4 + k] * w); } if (ax[i * 4] === 5 && P[i * 3] > 0) { ex += P[i * 3]; ey += P[i * 3 + 1]; ez += P[i * 3 + 2]; c++; } } ex /= c; ey /= c; ez /= c;
+  let nz = -9, ny = 0; for (let i = 0; i < N; i++) if (ax[i * 4] === 0 && Math.abs(P[i * 3]) < .012 && P[i * 3 + 1] > ey - .07 && P[i * 3 + 1] < ey - .015 && P[i * 3 + 2] > nz) { nz = P[i * 3 + 2]; ny = P[i * 3 + 1]; } const my = ny - .034, cy = my - .043; const t = (k: string) => (f.tw[k] ?? 0) / 9, G = (d2: number, s: number) => Math.exp(-d2 / (2 * s * s)), S = (a: number, b: number, x: number) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const T = { j: t('j'), n: t('n'), l: t('l'), o: t('o'), h: t('h'), c: t('c'), b: t('b'), k: t('k'), B: t('B') };
+  for (let i = 0; i < N; i++) { const m = ax[i * 4], o = i * 3; let x = P[o], y = P[o + 1], z = P[o + 2]; const head = (m === 0 || m >= 5 && m <= 7) ? S(cy - .06, cy - .01, y) : 0;
+    if (head > 0 && m !== 5) { const front = S(ez - .09, ez - .02, z), sx = Math.sign(x) || 1; x *= 1 + .13 * T.j * S(ey - .035, my, y) * head; const gn = G((y - ny) ** 2 + (z - nz) ** 2 * .5 + x * x * .6, .015) * front; x *= 1 + .55 * T.n * gn; z += .011 * T.l * gn; y -= .004 * T.l * gn; const gm = G((y - my) ** 2 * 2.2 + x * x * .35, .012) * front; z += .006 * T.o * gm; y += (y - my) * .5 * T.o * gm; const gc = G((y - cy) ** 2 + x * x * .7, .016) * front; z += .011 * T.c * gc; y -= .007 * T.c * gc; const gb2 = G((y - ey - .021) ** 2 * 1.5 + (Math.abs(x) - ex) ** 2 * .3, .011) * front; z += .006 * T.b * gb2; const gk = G((Math.abs(x) - .052) ** 2 + (y - ey + .038) ** 2, .018) * S(ez - .10, ez - .03, z); x += sx * .008 * T.k * gk; z += .004 * T.k * gk; }
+    if (head > 0) y = ey + (y - ey) * (1 + .075 * T.h * head); else if (T.B && m !== 4) { const a = .013 * T.B; x += n8[i * 4] / 127 * a; z += n8[i * 4 + 2] / 127 * a; }
+    P[o] = x; P[o + 1] = y; P[o + 2] = z; }
+  const p16 = new Int16Array(pa.length); for (let i = 0; i < N; i++) { for (let k = 0; k < 3; k++) p16[i * 4 + k] = Math.max(-32767, Math.min(32767, Math.round(P[i * 3 + k] / K))); p16[i * 4 + 3] = pa[i * 4 + 3]; }
+  const pos = new THREE.BufferAttribute(p16, 4, true), nor = new THREE.BufferAttribute(n8, 4, true); const geo = A.geo[l.variant].map(g => { const q = new THREE.BufferGeometry(); for (const k of ['uv', 'sIdx', 'sW', 'aux']) q.setAttribute(k, g.attributes[k]); q.setAttribute('position', pos); q.setAttribute('normal', nor); q.setIndex(g.index); q.boundingSphere = g.boundingSphere; return q; });
+  const skel = prepareSkeleton(A.parent, A.joints[l.variant].map((v: any, i: number) => Array.isArray(v) ? v.map((q: number, k: number) => q * (1 - w) + A.joints[f.b][i][k] * w) : v * (1 - w) + A.joints[f.b][i] * w)); const r = { geo, skel }; sculpted.set(f.key, r); return r;
+}
+function nameTexture(s: string) { const c = document.createElement('canvas'); c.width = 1024; c.height = 144; const x = c.getContext('2d')!; x.fillStyle = '#000'; x.fillRect(0, 0, 1024, 144); s = s.toUpperCase(); x.font = '700 112px "Barlow Condensed","Arial Narrow",Arial,sans-serif'; (x as any).letterSpacing = '7px'; x.textAlign = 'center'; x.textBaseline = 'middle'; const w = x.measureText(s).width, k = Math.min(1, 960 / w); x.translate(512, 78); x.scale(k, 1); x.lineJoin = 'round'; x.lineWidth = 9; x.strokeStyle = '#0f0'; x.strokeText(s, 0, 0); x.fillStyle = '#ff0'; x.fillText(s, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.NoColorSpace; t.anisotropy = 8; return t; }
 export class Athlete {
+  hi: THREE.Mesh[] = []; private head: HeadBuild | null = null; hiOn = false; private shells = false;
+  private body: { geo: THREE.BufferGeometry[]; skel: SkelData };
   mesh: THREE.Mesh; anim: Animator; mat: THREE.MeshPhysicalMaterial; depth: THREE.MeshDepthMaterial; u: Record<string, THREE.IUniform>; row: number; lod = -1; visible = true;
   constructor(private A: AthleteAssets, public look: Look, row: number) {
+    this.body = sculpt(A, look);
     this.row = row; this.u = { boneTex: { value: boneTex }, uRow: { value: row }, uHair: { value: new THREE.Vector4() }, uFlags: { value: new THREE.Vector4() }, uWind: { value: new THREE.Vector3() }, kitTex: { value: null }, faceMask: { value: A.faceMask }, skinDet: { value: A.detail }, wrinkle: { value: A.wrinkle }, digits: { value: A.digits },
-      uSkin: { value: new THREE.Color() }, uHairCol: { value: new THREE.Color() }, uBootA: { value: new THREE.Color() }, uBootB: { value: new THREE.Color() }, uNumCol: { value: new THREE.Color() }, uNumOut: { value: new THREE.Color() }, uNumSh: { value: new THREE.Color() }, uGlove: { value: new THREE.Color('#e8f0ee') }, uEye: { value: new THREE.Color() }, uNum: { value: new THREE.Vector4(-1, 1, 1, uid++) }, uBeard: { value: 0 }, uSweat: { value: 0 }, uDetail: { value: 0 }, uGrime: { value: 0 } };
-    this.mat = new THREE.MeshPhysicalMaterial({ roughness: .6, metalness: 0, side: THREE.DoubleSide, specularIntensity: .7 });
-    this.mat.onBeforeCompile = s => {
-      Object.assign(s.uniforms, this.u);
-      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + VERT_HEAD)
-        .replace('#include <beginnormal_vertex>', 'mat4 skM=skinM(); vec3 objectNormal=normalize(mat3(skM)*normal);')
-        .replace('#include <begin_vertex>', 'vec3 transformed=athlete(position,normal,skM); vKuv=uv; vMat=aux.x; vAux=aux.yzw/255.; vRest=position*2.2; vWpos=transformed;');
-      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + FRAG_HEAD)
-        .replace('#include <color_fragment>', 'diffuseColor.rgb=athleteColor(); if(!gl_FrontFacing&&gCloth>.5) diffuseColor.rgb*=.35;')
-        .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=gRough;')
-        .replace('#include <normal_fragment_maps>', `{ vec3 dpx=dFdx(-vViewPosition),dpy=dFdy(-vViewPosition); vec2 a=dFdx(vKuv),b=dFdy(vKuv); vec3 t=dpx*b.y-dpy*a.y; float tl=length(t); if(tl>1e-9){ t/=tl; vec3 bt=cross(normal,t); normal=normalize(normal+(t*gN.x+bt*gN.y)*faceDirection); } }`)
-        .replace('#include <aomap_fragment>', /* glsl */`float aoB=mix(1.,vAux.z,.85); reflectedLight.indirectDiffuse*=aoB; reflectedLight.indirectSpecular*=aoB*aoB; reflectedLight.directDiffuse*=mix(1.,smoothstep(0.,.55,aoB),.55);
-          float nvA=clamp(dot(normal,normalize(vViewPosition)),0.,1.);
-          if(gSkin>.5){ vec3 sss=diffuseColor.rgb*vec3(1.,.36,.22); reflectedLight.directDiffuse+=reflectedLight.directDiffuse*vec3(.10,.0,-.01)+sss*.10*(1.-nvA)*reflectedLight.indirectDiffuse; }
-          if(gCloth>.5){ reflectedLight.indirectDiffuse+=reflectedLight.indirectDiffuse*pow(1.-nvA,3.)*.9; reflectedLight.directSpecular*=.45; reflectedLight.indirectSpecular*=.4; } if(vMat>5.5&&vMat<6.5){ reflectedLight.directSpecular*=.22; reflectedLight.indirectSpecular*=.12; }`);
-    };
-    this.mat.customProgramCacheKey = () => 'athlete';
+      uSkin: { value: new THREE.Color() }, uHairCol: { value: new THREE.Color() }, uBootA: { value: new THREE.Color() }, uBootB: { value: new THREE.Color() }, uNumCol: { value: new THREE.Color() }, uNumOut: { value: new THREE.Color() }, uNumSh: { value: new THREE.Color() }, uGlove: { value: new THREE.Color('#e8f0ee') }, uEye: { value: new THREE.Color() }, uNum: { value: new THREE.Vector4(-1, 1, 1, uid++) }, uBeard: { value: 0 }, uSweat: { value: .55 }, uDetail: { value: 0 }, uGrime: { value: 0 }, uName: { value: null }, uNamed: { value: 0 }, skinC: { value: A.skinC }, skinA: { value: A.skinA }, uMeanC: { value: new THREE.Vector3(...A.heads.J.skin.C) }, uMeanA: { value: new THREE.Vector3(...A.heads.J.skin.A) }, uTone: { value: 0 }, uTime: TIME, uMark: { value: new THREE.Vector4() }, uBeardLen: { value: 0 }, cardTex: { value: A.heads.cards }, hairTex: { value: null } };
+    this.mat = athleteMaterial(this.u, 'body');
     this.depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide });
     this.depth.onBeforeCompile = s => { Object.assign(s.uniforms, this.u); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + VERT_HEAD).replace('#include <begin_vertex>', 'vec3 transformed=athlete(position,normal,skinM()); if(aux.x>5.5&&aux.x<6.5&&aux.z>140.) transformed=vec3(0.);'); };
     this.depth.customProgramCacheKey = () => 'athleteDepth';
-    this.mesh = new THREE.Mesh(A.geo[look.variant][1], this.mat); this.mesh.customDepthMaterial = this.depth; this.mesh.castShadow = this.mesh.receiveShadow = true; this.mesh.frustumCulled = false;
-    this.anim = new Animator(A.skel[look.variant], look.height / 1.8); this.applyLook(look); this.setLod(1);
+    this.mesh = new THREE.Mesh(this.body.geo[1], this.mat); this.mesh.customDepthMaterial = this.depth; this.mesh.castShadow = this.mesh.receiveShadow = true; this.mesh.frustumCulled = false;
+    for (const part of ['face', 'shell', 'card'] as const) { const m = new THREE.Mesh(new THREE.BufferGeometry(), athleteMaterial(this.u, part)); m.frustumCulled = false; m.visible = false; m.castShadow = part !== 'shell'; m.receiveShadow = true; if (part === 'card') { const d = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide }); d.onBeforeCompile = s => { Object.assign(s.uniforms, this.u); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vC; varying float vM;\n' + VERT_HEAD).replace('#include <begin_vertex>', 'vec3 transformed=athlete(position,normal,skinM()); vC=uv; vM=aux.x;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vC; varying float vM; uniform sampler2D hairTex;').replace('#include <map_fragment>', 'if(vM<11.5||vM>12.5||texture2D(hairTex,vC).g<.5) discard;'); }; d.customProgramCacheKey = () => 'athleteCardDepth'; m.customDepthMaterial = d; } else m.customDepthMaterial = this.depth; this.mesh.add(m); this.hi.push(m); }
+    this.anim = new Animator(this.body.skel, look.height / 1.8); this.applyLook(look); this.setLod(1);
   }
-  applyLook(l: Look) { this.look = l; const u = this.u; u.uSkin.value.copy(SKIN[l.skin]); u.uHairCol.value.set(HAIR[l.hair]); u.uHair.value.set(l.hairLen, l.hairCurl, l.hairFade, 0); u.uBeard.value = l.beard; u.uBootA.value.set(l.boot[0]); u.uBootB.value.set(l.boot[1]); u.uEye.value.set(EYES[l.eye]); this.anim.rig.sk = this.A.skel[l.variant]; this.anim.rig.scale = l.height / 1.8; this.lod = -1; this.setLod(1); }
-  dress(d: Dress) { const u = this.u; u.kitTex.value = d.kit; const n = d.number; u.uNum.value.set(n >= 10 ? Math.floor(n / 10) : -1, n % 10, n > 0 ? 1 : 0, u.uNum.value.w); u.uNumCol.value.set(d.numColor); u.uNumOut.value.set(d.numOutline); u.uNumSh.value.set(d.numShorts ?? d.numOutline); u.uFlags.value.set(d.gloves ? 1 : 0, d.sleeves ? 1 : 0, d.pants ? 1 : 0, d.captain ? 1 : 0); if (d.gloves) u.uGlove.value.set(d.gloves); }
-  setLod(l: number) { if (l === this.lod) return; this.lod = l; this.mesh.geometry = this.A.geo[this.look.variant][l]; this.u.uDetail.value = l === 0 ? 1 : 0; }
+  applyLook(l: Look) { this.look = l; this.body = sculpt(this.A, l); const u = this.u; u.uSkin.value.copy(SKIN[l.skin]); u.uHairCol.value.set(HAIR[l.hair]); u.uHair.value.set(l.hairLen, l.hairCurl, l.hairFade, l.style ?? 0); u.uBeard.value = l.beard; u.uBootA.value.set(l.boot[0]); u.uBootB.value.set(l.boot[1]); u.uEye.value.set(EYES[l.eye]); this.anim.rig.sk = this.body.skel; this.anim.rig.scale = l.height / 1.8; this.head = l.face ? buildHead(this.A.heads, l) : null; if (this.head) { const h = this.head; this.hi[0].geometry = h.face; this.hi[1].geometry = h.shell; this.hi[2].geometry = h.card; u.uMark.value.copy(h.mark); u.hairTex.value = this.A.heads.hair.get(h.hair) ?? this.A.heads.cards; } u.uTone.value = TONE[l.skin]; u.uBeardLen.value = Math.max(0, l.beard - .5) * .008; this.shells = l.hairLen > .0012 || l.beard > .52; if (l.card) u.uHair.value.set(.005, l.hairCurl * .5, .2, 0); this.lod = -1; this.setLod(1); }
+  dress(d: Dress) { const u = this.u; u.kitTex.value = d.kit; const n = d.number; u.uNum.value.set(n >= 10 ? Math.floor(n / 10) : -1, n % 10, n > 0 ? 1 : 0, u.uNum.value.w); u.uNumCol.value.set(d.numColor); u.uNumOut.value.set(d.numOutline); u.uNumSh.value.set(d.numShorts ?? d.numOutline); u.uFlags.value.set(d.gloves ? 1 : 0, d.sleeves ? 1 : 0, d.pants ? 1 : 0, d.captain ? 1 : 0); if (d.gloves) u.uGlove.value.set(d.gloves); u.uName.value?.dispose(); u.uName.value = d.name ? nameTexture(d.name) : null; u.uNamed.value = d.name ? 1 : 0; }
+  /** hi swaps in the sculpted head; the body mesh then draws without its own */
+  setLod(l: number, hi = false) { hi &&= !!this.head; if (l === this.lod && hi === this.hiOn) return; this.lod = l; this.hiOn = hi; const g = this.body.geo[l]; if (hi) { let b = this.bodies.get(g); if (!b) { b = new THREE.BufferGeometry(); for (const k in g.attributes) b.setAttribute(k, g.attributes[k]); b.setIndex(this.A.bodyIdx[Math.min(l, 1)]); b.boundingSphere = g.boundingSphere; this.bodies.set(g, b); } this.mesh.geometry = b; } else this.mesh.geometry = g; this.hi[0].visible = this.hi[2].visible = hi; this.hi[1].visible = hi && this.shells; this.u.uDetail.value = l === 0 || hi ? 1 : 0; }
+  private bodies = new WeakMap<THREE.BufferGeometry, THREE.BufferGeometry>();
   commit() { this.anim.rig.write(boneData, this.row * NB * 12); }
 }
+const TONE = [0, 0, .12, .34, .55, .8, .95, 1]; void SHELLS;
 const lin = (h: string) => new THREE.Color(h);
-export const SKIN = ['#e8bfa6', '#ddb094', '#cd9b79', '#b98663', '#a06f4e', '#87593e', '#6f4732', '#5a3828'].map(lin);
-export const HAIR = ['#0c0907', '#17100b', '#2a1a10', '#46301b', '#7a5a35', '#a8845a', '#5a2f18'];
+export const SKIN = ['#c5937a', '#b98468', '#a87455', '#956246', '#815139', '#6d432f', '#583628', '#452b20'].map(lin);
+export const HAIR = ['#0c0907', '#17100b', '#2a1a10', '#35220f', '#5c4224', '#96764a', '#4a220e', '#cdb988', '#8d8a86'];
 export const EYES = ['#3a2110', '#4b2e16', '#5b6b4a', '#4d6d86'];
 export const BOOTS: [string, string][] = [['#f4f4f0', '#101114'], ['#0d0e11', '#e9e9e4'], ['#ff4b2e', '#fff3e6'], ['#d9ff3b', '#141414'], ['#1fd1d8', '#0b2230'], ['#f7f7f4', '#d8a531'], ['#e8328b', '#ffffff'], ['#2a4bff', '#ffffff']];
-/** deterministic, anonymous appearance: never derived from the real squad member */
+const STYLE: Record<string, [number, number, number, number]> = { b: [0, 0, 0, 0], z: [.003, .4, .2, 0], s: [.009, 0, .3, 0], n: [.017, 0, .3, 0], m: [.029, .1, .25, 0], q: [.021, 0, .6, 5], f: [.011, .9, .92, 0], c: [.036, 1, .85, 0], a: [.058, 1, .25, 0], t: [.044, 1, .8, 3], r: [.013, .8, .2, 2], l: [.024, .1, 0, 1], L: [.034, 1, 0, 1], u: [.013, 0, .1, 4] };
+const CARD: Record<string, string | undefined> = { n: 'short01', q: 'short04', m: 'culturalibre_hair_02', a: 'afro01', l: 'rehmanpolanski_hair_bun_brown', L: 'culturalibre_hair_01' };
+/** appearance of a named squad member, from the scouting sheet */
+export function scoutLook(s: Scout, id: string, heightCm: number): Look {
+  let h = 7; for (const c of id) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; const r = () => { h = (Math.imul(h ^ (h >>> 15), 2246822519) + 0x9e3779b9) >>> 0; return h / 4294967296; }; r(); r(); const [len, curl, fade, style] = STYLE[s.style]; const tw: Record<string, number> = {}; for (const k of 'jnlohcbkpumizqvgfetwsy') tw[k] = (s.tw[k] ?? 0) * 1.5 + (r() - .5) * (k in s.tw ? 1 : 5); tw.v += 5; tw.z -= 3; tw.B = (s.tw.B ?? 0) + (s.traits.includes('s') ? 1.5 : 0);
+  return { variant: s.face[0], skin: s.skin, hair: s.hair, hairLen: len, hairCurl: s.skin >= 5 ? Math.max(curl, style === 0 && len > .005 ? 1 : curl) : s.style === 'f' ? .3 : curl, hairFade: fade, style, beard: s.beard / 9, boot: BOOTS[Math.floor(r() * BOOTS.length)], height: heightCm / 100, eye: s.skin >= 3 ? 0 : s.hair === 5 || s.skin === 0 && r() < .55 ? 3 : Math.floor(r() * 3), card: CARD[s.style], face: { brow: Math.floor(r() * 4), b: s.face[1], w: .25 + r() * .25, tw, key: id } };
+}
+/** deterministic invented appearance, used for officials, coaches and bench extras */
 export function randomLook(seed: number, heightCm = 182): Look {
   let s = (seed * 2654435761) >>> 0; const r = () => { s = (Math.imul(s ^ (s >>> 15), 2246822519) + 0x9e3779b9) >>> 0; return s / 4294967296; }; for (let i = 0; i < 4; i++) r();
   const variant = Math.floor(r() * 8), dark = [1, 4].includes(variant) ? 5 : variant === 7 ? 4 : variant === 3 ? 2 : 0, skin = Math.min(7, dark + Math.floor(r() * 3)), afro = skin >= 5;

@@ -462,19 +462,24 @@ brow = S(1.25, .55, np.abs(dy - arch) / th) * S(-.06, .06, t) * S(1.05, .85, t) 
 brow *= .55 + .45 * noise(2, 1)
 # beard area: jaw, chin, moustache
 C0 = np.array([0, ey, ez - .085])
-jaw = S(mc[1] + .034, mc[1] + .012, X[..., 1] - .018 * S(.03, .06, ax)) * S(jp['neck'][1] + .035, jp['neck'][1] + .065, X[..., 1] + .25 * (X[..., 2] - ez + .06) * 0)
-jaw *= S(ez - .10, ez - .075, X[..., 2])
-under_eye = S(.050, .062, ax) * S(mc[1] + .065, mc[1] + .03, X[..., 1])
-beard = np.maximum(jaw * S(mc[1] + .022, mc[1] + .010, X[..., 1]), S(.03, .02, ax) * S(mc[1] + .021, mc[1] + .016, X[..., 1]) * (X[..., 2] > ez - .02))
-beard = np.maximum(beard, under_eye * S(ez - .10, ez - .085, X[..., 2]) * S(ez - .045, ez - .06, X[..., 2]) * (X[..., 1] > mc[1]))
-beard *= 1 - S(.15, .4, L_)
+BX, BY, BZ = ax, X[..., 1] - mc[1], X[..., 2] - ez
+b_up = np.interp(BX, [0, .020, .030, .042, .055, .066, .075], [.006, .006, .008, .016, .028, .050, .075])      # cheek line
+b_back = S(-.088, -.078, BZ + .10 * np.minimum(0, BY + .02)); b_neck = S(-.064, -.042, BY - .7 * np.maximum(0, -.050 - BZ))
+b_side = S(.030, .046, BY); b_burn = 1 - b_side * S(-.056, -.068, BZ) * 0 - b_side * S(-.066, -.056, BZ)       # narrows into the sideburn
+b_jaw = S(.005, -.005, BY - b_up) * b_back * b_neck * np.clip(b_burn, 0, 1)
+b_mou = S(.032, .024, BX) * S(.0245 - .10 * BX, .0185 - .10 * BX, BY) * S(-.004, .003, BY) * S(-.03, -.01, BZ) * (1 - .45 * np.exp(-(BX / .0028) ** 2))
+b_cor = S(.012, .006, np.abs(BX - .031)) * S(.014, .006, BY) * S(-.03, -.012, BY) * S(-.03, -.01, BZ)
+b_soul = 1 - .75 * np.exp(-(((BX - .014) / .008) ** 2 + ((BY + .019) / .006) ** 2))
+beard = np.maximum(np.maximum(b_jaw * b_soul, b_mou), b_cor * .85); beard *= 1 - S(.12, .35, L_)
+beard *= (.62 + .38 * S(-.010, -.040, BY)) * (.80 + .4 * noise(9, 8))
 # scalp / hairline
 HC = np.array([0, ey + .012, ez - .092]); axis = np.array([0, np.sin(np.radians(56)), -np.cos(np.radians(56))])
 def scalp(Xp):
-    d = Xp - HC; d = d / np.maximum(np.linalg.norm(d, axis=-1, keepdims=True), 1e-6)
-    a = np.degrees(np.arccos(np.clip(d @ axis, -1, 1))); side = np.abs(d[..., 0])
-    lim = 91 - 8 * S(.55, .92, side) - 7 * np.exp(-((side - .46) / .14) ** 2) * (d[..., 2] > 0)
-    return S(lim + 3, lim - 5, a)
+    # natural hairline: rounded forehead edge, temple corner, sideburn in front of the ear, nape behind it
+    x, y, z = np.abs(Xp[..., 0]), Xp[..., 1] - ey, Xp[..., 2] - ez
+    zf = np.interp(y, [-.030, -.012, .006, .022, .040, .054, .064, .078], [-.082, -.076, -.068, -.060, -.050, -.036, -.012, .06])
+    yl = np.interp(z, [-.200, -.145, -.115, -.098, -.088, -.060], [-.078, -.074, -.056, -.034, -.030, -.030])
+    return S(zf + .005, zf - .006, z) * S(yl - .004, yl + .007, y) * S(.066, .058, x * 0)
 hairm = scalp(X)
 ear_img = np.zeros(len(V)); ear_img[ears] = 1
 eimg, _ = raster(isB & (headw > .3), ear_img[:, None]); hairm *= 1 - S(.3, .8, eimg[..., 0])
@@ -482,7 +487,16 @@ lipm = S(.18, .5, L_)
 def save(ch, name, blur=1.0):
     im = np.stack([np.clip(c, 0, 1) * cov for c in ch], -1); im = Image.fromarray((im * 255).astype('uint8'))
     im.filter(ImageFilter.GaussianBlur(blur)).save(f'{OUT}/{name}.png')
+ear_w = np.zeros(len(V))
+for sd_ in 'lr': i_, d_ = target(f'ears/{sd_}-ear-wing-incr'); ear_w[i_] = np.maximum(ear_w[i_], np.linalg.norm(d_, axis=1))
+ear_w /= ear_w.max(); erim, _ = raster(isB & (headw > .3), ear_w[:, None]); earM = S(.10, .25, erim[..., 0])
+beard *= 1 - earM
 save([lipm, brow, beard], 'facemask', .8)
+# natural hairline for the close-up heads, one value per texel
+hx, hy, hz = ax + 0, X[..., 1] - ey, X[..., 2] - ez; wob = (noise(14, 11) - .5) * .007
+hf = np.interp(hy, [-.040, -.020, 0, .015, .028, .038, .048, .056, .062, .068, .09], [-.074, -.070, -.062, -.052, -.038, -.032, -.032, -.025, -.010, .03, .08])
+hl = np.interp(hz, [-.210, -.165, -.135, -.120, -.112, -.082, -.077, -.050], [-.080, -.078, -.060, -.020, .012, .014, -.026, -.030])
+hline = S(.006, -.006, hz - hf + wob) * S(-.007, .007, hy - hl + wob) * (1 - earM); save([hline, hline, hline], 'hairline', .6)
 # neutral skin detail: pores, blotches, warm nose/cheeks/ears
 warm = np.exp(-(((ax - .032) / .02) ** 2 + ((X[..., 1] - (ey - .035)) / .02) ** 2)) + np.exp(-((ax / .013) ** 2 + ((X[..., 1] - (ey - .038)) / .015) ** 2)) + S(.3, .8, eimg[..., 0])
 fine = noise(1, 3) * .5 + noise(3, 4) * .3 + noise(12, 5) * .2; blot = noise(40, 6)

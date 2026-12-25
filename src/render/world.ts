@@ -4,7 +4,7 @@ import { Pitch } from './pitch';
 import { Stadium, ENVS, FLOOD_POS, Sky } from './stadium';
 import { Goals, ballMesh } from './goalnet';
 import { Crowd, bakeCrowd } from './crowd';
-import { Athlete, AthleteAssets, Dress, Look, boneTex, loadAthletes, MAX_ACTORS, randomLook } from './athletes';
+import { Athlete, AthleteAssets, Dress, Look, boneTex, loadAthletes, MAX_ACTORS, randomLook, TIME } from './athletes';
 import { KitDesign, kitTexture } from './kits';
 export const REF_KIT: KitDesign = { base: '#16181c', second: '#2b2f36', accent: '#d9ff3b', shorts: '#101114', socks: '#101114', sockTop: '#d9ff3b', number: '#16181c', outline: '#16181c', pattern: 'yoke' };
 export const SUIT: KitDesign = { base: '#14181f', second: '#14181f', accent: '#dcdcdc', shorts: '#14181f', socks: '#0c0d10', sockTop: '#0c0d10', number: '#14181f', outline: '#14181f', pattern: 'plain' };
@@ -26,9 +26,9 @@ export class World {
   actor(row: number, look: Look, dress: Dress) { let a = this.actors[row]; if (!a) { a = this.actors[row] = new Athlete(this.A, look, row); this.scene.add(a.mesh); } else a.applyLook(look); a.anim.clear(); a.dress(dress); a.mesh.visible = true; a.visible = true; return a; }
   look(seed: number, h: number) { return randomLook(seed, h); }
   /** choose mesh detail by how tall each athlete is on screen */
-  private lod() { const c = this.cam, k = this.pipe.h / (2 * Math.tan(c.fov * Math.PI / 360)), b = this.q.lod; for (const a of this.actors) { if (!a || !a.mesh.visible) continue; const r = a.anim.rig.root, d = Math.hypot(r[0] - c.position.x, r[1] - c.position.y, r[2] - c.position.z), px = 1.8 / d * k / (1 + b); a.setLod(px > 330 ? 0 : px > 62 ? 1 : 2); } }
+  private lod() { const c = this.cam, k = this.pipe.h / (2 * Math.tan(c.fov * Math.PI / 360)), b = this.q.lod; for (const a of this.actors) { if (!a || !a.mesh.visible) continue; const r = a.anim.rig.root, d = Math.hypot(r[0] - c.position.x, r[1] - c.position.y, r[2] - c.position.z), px = 1.8 / d * k / (1 + b); a.setLod(px > 330 ? 0 : px > 62 ? 1 : 2, px > 190); } }
   render(dt: number) {
-    this.time += dt; const p = this.pipe, f = this.focus; p.time = this.time; this.stadium.update(this.time); this.crowd.update(this.time, dt); this.goals.update(dt); for (const a of this.actors) if (a && a.mesh.visible) a.commit(); boneTex.needsUpdate = true; this.lod();
+    this.time += dt; TIME.value = this.time; const p = this.pipe, f = this.focus; p.time = this.time; this.stadium.update(this.time); this.crowd.update(this.time, dt); this.goals.update(dt); for (const a of this.actors) if (a && a.mesh.visible) a.commit(); boneTex.needsUpdate = true; this.lod();
     const R = this.shadowR; for (const l of [...this.lights, this.sun]) { if (!l.visible || !l.castShadow) continue; const sc = l.shadow.camera, dir = l === this.sun ? ENVS[this.sky].sunDir : new THREE.Vector3(l.userData.x ?? l.position.x, 41, 0); void dir; const base = l === this.sun ? ENVS.day.sunDir.clone().multiplyScalar(90) : new THREE.Vector3(...FLOOD_POS[this.lights.indexOf(l)]); const st = R * 2 / this.q.shadow * 4; const fx = Math.round(f.x / st) * st, fz = Math.round(f.z / st) * st; const v = base.clone(); if (l !== this.sun) v.set(base.x * .82, base.y, base.z * .82); l.position.set(fx + v.x, v.y, fz + v.z); l.target.position.set(fx, 0, fz); if (sc.right !== R) { sc.left = -R; sc.right = R; sc.top = R * .62; sc.bottom = -R * .62; sc.updateProjectionMatrix(); } }
     const feet: { x: number; z: number; on: number }[] = []; if (this.pitch.blades) { const near = this.actors.filter(a => a && a.mesh.visible).map(a => ({ a: a!, d: Math.hypot(a!.anim.rig.root[0] - this.cam.position.x, a!.anim.rig.root[2] - this.cam.position.z) })).sort((x, y) => x.d - y.d).slice(0, 11); for (const { a } of near) for (const S of FEET) { const w = a.anim.rig.wp; feet.push({ x: w[S * 3], z: w[S * 3 + 2], on: w[S * 3 + 1] < .16 ? 1 : 0 }); } feet.push({ x: this.ball.position.x, z: this.ball.position.z, on: this.ball.position.y < .2 ? 1 : 0 }); }
     this.cam.updateMatrixWorld(); this.pitch.update(this.cam, this.time, feet); p.render(this.scene, this.cam);

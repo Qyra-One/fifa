@@ -2,6 +2,7 @@ import raw from '../../data/rosters.json';
 import type { TeamDef, Tactics, SquadPlayer, Pos } from '../sim/types';
 import type { KitDesign } from '../render/kits';
 import { rate, RawPlayer } from './ratings';
+import { SCOUT } from './scouting';
 export interface NationMeta { primary: string; secondary: string; ink: string; style: string; blurb: string; home: KitDesign; away: KitDesign; gk: KitDesign; crest: string; flag: [string, string, string] }
 const K = (base: string, second: string, accent: string, shorts: string, socks: string, sockTop: string, number: string, outline: string, pattern: KitDesign['pattern']): KitDesign => ({ base, second, accent, shorts, socks, sockTop, number, outline, pattern });
 const GKS = [K('#1fae6b', '#168a54', '#0b3d27', '#11633c', '#1fae6b', '#0b3d27', '#ffffff', '#0b3d27', 'diamond'), K('#f0b51f', '#d99a08', '#1b1b1b', '#1b1b1b', '#f0b51f', '#1b1b1b', '#1b1b1b', '#ffffff', 'chevron'), K('#9b5de5', '#7f3fd0', '#241038', '#3b1c5c', '#9b5de5', '#241038', '#ffffff', '#241038', 'waves'), K('#ff7a2f', '#e25f14', '#2a1206', '#2a1206', '#ff7a2f', '#2a1206', '#ffffff', '#2a1206', 'panels')];
@@ -22,7 +23,7 @@ export const ROSTER_META = { date: (raw as any).rosterDate as string, basis: (ra
 export const COACH: Record<string, string> = {}; export const PROFILE: Record<string, RawPlayer> = {};
 export const TEAMS: TeamDef[] = (raw as any).teams.map((t: any) => {
   const xiNum: number[] = t.startingXI; COACH[t.id] = t.coach;
-  const squad: SquadPlayer[] = t.players.map((p: RawPlayer) => { const r = rate(p, xiNum.includes(p.number)); const id = `${t.id}-${p.number}`; PROFILE[id] = p; return { id, name: p.name, num: p.number, pos: p.pos as Pos, alt: p.alt, foot: p.foot ?? 'R', height: p.heightCm ?? 181, attr: r.attr, ovr: r.ovr }; });
+  const squad: SquadPlayer[] = t.players.map((p: RawPlayer) => { const id = `${t.id}-${p.number}`, r = rate(p, xiNum.includes(p.number), SCOUT[id]); PROFILE[id] = p; return { id, name: p.name, num: p.number, pos: p.pos as Pos, alt: p.alt, foot: p.foot ?? 'R', height: p.heightCm ?? 181, attr: r.attr, ovr: r.ovr }; });
   return { id: t.id, name: t.name, short: t.id, formation: t.formation, tactics: TAC[t.id], squad, xi: xiNum.map(n => squad.findIndex(s => s.num === n)) };
 });
 export const teamById = (id: string) => TEAMS.find(t => t.id === id)!;

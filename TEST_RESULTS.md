@@ -4,9 +4,10 @@ Run in a cloud container: 4 CPU cores, **no graphics chip**, Chromium with softw
 | Check | Command | Result |
 |---|---|---|
 | Types and build | `npm run build` | Passes |
-| Squads, kits, match engine, shootouts, phone link | `npm test` | 13 of 13 pass |
+| Squads, kits, match engine, shootouts, phone link, commentary | `npm test` | 21 of 21 pass |
 | Forty knockout matches | one-off run | 36 went to penalties, all finished with one winner |
 | Two phones through the QR code | `npm run e2e` | 41 of 41 pass (one earlier run missed a direct link; the host now offers it again) |
+| One phone against the computer | `npm run e2e` (second half) | 23 of 23 pass |
 
 ## Computer v computer, 8 matches (`npm run soak`)
 14.5 shots, 6.6 on target, 1.25 goals, 1.25 expected goals, 155 passes (66% complete), 1.1 fouls per match of three-minute halves. One match simulates about 300 times faster than real time.
@@ -41,3 +42,14 @@ Motion checked at a steady 60 and at uneven 45 and 30 frames a second: no player
 
 ## Needs real hardware
 Frame rate and heat; two real phones over Wi-Fi and mobile data; vibration and full screen on iOS and Android; Safari and Firefox; the public relays; sound balance by ear. Press F2 in a match to see frame rate, frame time, p95 and controller latency.
+
+## Commentary, 25 December 2026
+All 3,891 lines recorded (97 minutes, 30 MB, 219 packs); none missing or silent. Median pitch of the lead voice, sampled over about 60 lines per style:
+
+| | Before | After |
+|---|---|---|
+| Calm | 134 Hz | 132 Hz |
+| Excited | 137 Hz | 175 Hz |
+| Goals and big saves | 141 Hz | 232 Hz |
+
+An offline speech recogniser got 13% of words wrong on calm lines both before and after the pitch work, 27% then 33% on excited ones, and 31% then 39% on shouts (16 clips, from an earlier take). Whole simulated matches confirm that shot calls name a player from the right team, scores are right and no longer line is said more than three times in a match. Nobody has judged the voices by ear yet.

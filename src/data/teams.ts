@@ -34,7 +34,7 @@ export const kitDistance = (a: KitDesign, b: KitDesign) => cd(dominant(a), domin
 /** home side keeps its first kit unless asked otherwise; the visitors change when colours clash */
 export function resolveKits(h: string, a: string, prefH: 'home' | 'away' = 'home', prefA: 'home' | 'away' = 'home') {
   const H = NATIONS[h], A = NATIONS[a], other = { home: 'away', away: 'home' } as const; const opt: ['home' | 'away', 'home' | 'away'][] = [[prefH, prefA], [prefH, other[prefA]], [other[prefH], prefA], [other[prefH], other[prefA]]];
-  let pick = opt.find(([x, y]) => kitDistance(H[x], A[y]) > 260); if (!pick) pick = opt.sort((p, q) => kitDistance(H[q[0]], A[q[1]]) - kitDistance(H[p[0]], A[p[1]]))[0];
+  let pick = opt.find(([x, y]) => kitDistance(H[x], A[y]) > 330); if (!pick) pick = opt.sort((p, q) => kitDistance(H[q[0]], A[q[1]]) - kitDistance(H[p[0]], A[p[1]]))[0];
   const outfield = [H[pick[0]], A[pick[1]]]; const used: KitDesign[] = []; const gk = outfield.map(() => { const g = [...GKS].filter(g => !used.includes(g)).sort((p, q) => Math.min(...outfield.map(o => kitDistance(q, o))) - Math.min(...outfield.map(o => kitDistance(p, o))))[0]; used.push(g); return g; });
   return { h: pick[0], a: pick[1], kits: outfield as [KitDesign, KitDesign], gk: gk as [KitDesign, KitDesign], changed: pick[1] !== prefA || pick[0] !== prefH };
 }

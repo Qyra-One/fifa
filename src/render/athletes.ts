@@ -78,9 +78,9 @@ vec3 athleteColor(){ float m=vMat; gRough=.62; gSkin=0.; gCloth=0.; gN=vec3(0.);
     if(m<.5){ vec3 f=texture2D(faceMask,vKuv).rgb; c=mix(c,c*vec3(.98,.62,.60)+vec3(.02,0.,.003),f.r*.75); gRough=mix(gRough,.36,f.r); float hd=clamp(vAux.x*1.1,0.,1.); float side=smoothstep(.0,.055,abs(vRest.x))*(1.-smoothstep(1.70,1.77,vRest.y)); float grain=.7+.3*vn(vRest*900.);
       c=mix(c,uHairCol*.5,clamp(f.g*1.15*grain,0.,.95)); c=mix(c,mix(c,uHairCol,.75),clamp(f.b*uBeard*(.45+.75*vn(vRest*1300.)),0.,.92)); c=mix(c,uHairCol*.55+uSkin*.06,hd*grain*(1.-uHair.z*.55*side)*step(.0005,uHair.x)); c*=1.-d.b*.18; }
     float pore=vn(vRest*1500.)-.5; gN=vec3(pore,vn(vRest*1500.+7.)-.5,0.)*.10*uDetail; return c; }
-  if(m<2.5){ gCloth=1.; vec4 k=texture2D(kitTex,vKuv); c=k.rgb; vec3 w=texture2D(wrinkle,vKuv*vec2(3.2,2.2)+uNum.w*.37).rgb; vec3 w2=texture2D(wrinkle,vKuv*vec2(1.7,1.1)+uNum.w*.61+.3).rgb; float amt=m<1.5?1.:1.15; gN=vec3((w.rg-.5)*.7+(w2.rg-.5)*.9,0.)*amt; c*=.86+.14*w.b+.10*w2.b; gRough=.74; 
+  if(m<2.5){ gCloth=1.; vec4 k=texture2D(kitTex,vKuv); c=k.rgb; vec3 w=texture2D(wrinkle,vKuv*vec2(3.2,2.2)+uNum.w*.37).rgb; vec3 w2=texture2D(wrinkle,vKuv*vec2(1.7,1.1)+uNum.w*.61+.3).rgb; float amt=m<1.5?1.:1.15; gN=vec3((w.rg-.5)*.7+(w2.rg-.5)*.9,0.)*amt; c*=.92+.08*w.b+.06*w2.b; gRough=.74; 
     float knit=sin((vRest.x+vRest.z)*2400.)*sin(vRest.y*2400.); c*=1.+knit*.05*uDetail;
-    vec2 n=vec2(0.); if(m<1.5&&uNum.z>.5){ n=number(vKuv,vec2(.75,.735),vec2(.062,.27)); vec2 n2=number(vKuv,vec2(.25,.70),vec2(.024,.09)); n=max(n,n2);} else if(m>1.5&&uNum.z>.5){ n=number(vKuv,vec2(.578,.166),vec2(.021,.05)); }
+    vec2 n=vec2(0.); if(m<1.5&&uNum.z>.5){ n=number(vKuv,vec2(.75,.735),vec2(.090,.25)); vec2 n2=number(vKuv,vec2(.25,.70),vec2(.034,.085)); n=max(n,n2);} else if(m>1.5&&uNum.z>.5){ n=number(vKuv,vec2(.578,.166),vec2(.030,.05)); }
     if(m<1.5){ c=mix(c,uNumOut,smoothstep(.35,.6,n.g)); c=mix(c,uNumCol,smoothstep(.35,.6,n.r)); } else c=mix(c,uNumSh,smoothstep(.35,.6,n.r)); if(n.r>.5) gRough=.5;
     if(uFlags.w>.5&&m<1.5&&vKuv.x<.24&&vKuv.y<.115&&vKuv.y>.055) c=mix(vec3(.95,.75,.05),vec3(.05),step(.9,fract(vKuv.y*70.)));
     c=mix(c,vec3(.10,.13,.045),uGrime*smoothstep(.45,.75,w2.b)*(m>1.5?.8:.25)); return c; }

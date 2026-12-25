@@ -1,0 +1,3 @@
+import { defineConfig } from 'vite';
+import { resolve } from 'node:path';
+export default defineConfig({ base: './', build: { target: 'es2022', assetsInlineLimit: 0, chunkSizeWarningLimit: 2000, rollupOptions: { input: { main: resolve(__dirname, 'index.html'), pad: resolve(__dirname, 'pad.html') } } }, server: { host: '127.0.0.1', port: 5173 }, test: { include: ['tests/**/*.test.ts'], testTimeout: 60000 } } as any);

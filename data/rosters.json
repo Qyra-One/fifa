@@ -1,0 +1,3949 @@
+{
+ "rosterDate": "2026-06-11",
+ "rosterBasis": "Official 26-man squads for the 2026 FIFA World Cup (11 June - 19 July 2026), including Argentina's injury replacement (Marcos Senesi for Leonardo Balerdi, No. 2). Clubs are as registered for the tournament. Caps and goals are totals before each team's first match.",
+ "seasonBasis": "'season' is 2025-26 domestic league only (Premier League, La Liga, Serie A, Bundesliga, Ligue 1, Eredivisie, Primeira Liga; Saudi Pro League for Cristiano Ronaldo and João Félix), summed across clubs. It is left out where the player's league is not covered or only part of the season is.",
+ "startingXIOrder": "Order matches the formation: goalkeeper, then defence, midfield and attack, each right to left. In a 4-2-3-1 the order is two holding midfielders, three attacking midfielders, striker. Left/right order within central pairs and trios is partly inferred.",
+ "sources": [
+  {
+   "title": "openfootball/worldcup.json - 2026 squads and match lineups (public domain)",
+   "url": "https://github.com/openfootball/worldcup.json",
+   "accessed": "2026-12-25"
+  },
+  {
+   "title": "Copy of Wikipedia '2026 FIFA World Cup squads' tables, 17 June 2026 (number, birth date, caps, goals, club) - MGACHA/2026-FIFA-World-Cup-Squads---Lakehouse-Script",
+   "url": "https://github.com/MGACHA/2026-FIFA-World-Cup-Squads---Lakehouse-Script",
+   "accessed": "2026-12-25"
+  },
+  {
+   "title": "Transcription of FIFA's official squad list PDF (number, birth date, club, height; CC BY 4.0) - matyuschenko/fifa-wc2026-players",
+   "url": "https://github.com/matyuschenko/fifa-wc2026-players",
+   "accessed": "2026-12-25"
+  },
+  {
+   "title": "World Cup 2026 lineups from FIFA Training Centre post-match reports (CC BY 4.0) - Hesham El Alamy, Alamyy/Worldcup26",
+   "url": "https://github.com/Alamyy/Worldcup26",
+   "accessed": "2026-12-25"
+  },
+  {
+   "title": "FIFA World Cup 2026 Dataset (CC0; coaches, cross-check) - mominullptr",
+   "url": "https://github.com/mominullptr/FIFA-World-Cup-2026-Dataset",
+   "accessed": "2026-12-25"
+  },
+  {
+   "title": "Transfermarkt player profiles extract (preferred foot, main position) - salimt/football-datasets",
+   "url": "https://github.com/salimt/football-datasets",
+   "accessed": "2026-12-25"
+  },
+  {
+   "title": "FBref 2025-26 league player stats, standard table only - m-mahadi/top5-football-dataset",
+   "url": "https://github.com/m-mahadi/top5-football-dataset",
+   "accessed": "2026-12-25"
+  },
+  {
+   "title": "Argentina call up Senesi for World Cup as replacement for injured Balerdi (Flashscore)",
+   "url": "https://www.flashscore.com/news/argentina-call-up-senesi-for-world-cup-as-replacement-for-injured-balerdi/GWjnWnpe/",
+   "accessed": "2026-12-25"
+  },
+  {
+   "title": "Senesi called up, three previous caps (Bolavip)",
+   "url": "https://bolavip.com/en/world-cup/new-teammate-for-lionel-messi-as-argentina-call-up-tottenham-cb-marcos-senesi-for-2026-world-cup",
+   "accessed": "2026-12-25"
+  },
+  {
+   "title": "João Cancelo official profile, height (FC Barcelona)",
+   "url": "https://www.fcbarcelona.com/en/futbol/primer-equipo/jugadores/5051/joao-pedro-cavaco-cancelo",
+   "accessed": "2026-12-25"
+  },
+  {
+   "title": "Tijjani Reijnders, height (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Tijjani_Reijnders",
+   "accessed": "2026-12-25"
+  },
+  {
+   "title": "Nico O'Reilly, height and position (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Nico_O%27Reilly",
+   "accessed": "2026-12-25"
+  },
+  {
+   "title": "Nico O'Reilly, preferred foot (England Football)",
+   "url": "https://www.englandfootball.com/england/mens-senior-team/squad/nico-o-reilly",
+   "accessed": "2026-12-25"
+  },
+  {
+   "title": "Theo Hernández, position and foot (Squawka)",
+   "url": "https://www.squawka.com/en/stats/players/theo-hernandez/",
+   "accessed": "2026-12-25"
+  },
+  {
+   "title": "N'Golo Kanté, position and foot (FotMob)",
+   "url": "https://www.fotmob.com/players/319300",
+   "accessed": "2026-12-25"
+  },
+  {
+   "title": "Marc Pubill, position and foot (FotMob)",
+   "url": "https://www.fotmob.com/players/1323897",
+   "accessed": "2026-12-25"
+  },
+  {
+   "title": "Welcome, Baena - right-footed, left winger (Atlético de Madrid)",
+   "url": "https://en.atleticodemadrid.com/noticias/welcome-baena",
+   "accessed": "2026-12-25"
+  },
+  {
+   "title": "Assan Ouédraogo, position and foot (FotMob)",
+   "url": "https://www.fotmob.com/en-GB/players/1486541/assan-ouedraogo",
+   "accessed": "2026-12-25"
+  },
+  {
+   "title": "Al-Nassr 2025-26 league stats (FBref)",
+   "url": "https://fbref.com/en/squads/6baef27f/2025-2026/Al-Nassr-Stats",
+   "accessed": "2026-12-25"
+  }
+ ],
+ "teams": [
+  {
+   "id": "ARG",
+   "name": "Argentina",
+   "coach": "Lionel Scaloni",
+   "formation": "4-4-2",
+   "formationSource": "https://www.prizepicks.com/playbook-article/argentina-vs-switzerland-lineups-confirmed-xis-johan-manzambi-injury-update-saturday-july-11 (4-4-2, same XI); https://www.si.com/soccer/england-vs-argentina-confirmed-lineups-2026-world-cup-semifinal (4-4-2)",
+   "lineupNote": "XI started vs Egypt and Switzerland. Tied on two uses with the XI from Austria/Cabo Verde (Medina, Almada, Lautaro Martínez for Tagliafico, Paredes, Álvarez); chosen because its players have more total starts. bundesliga.com labels the shape 4-1-3-2.",
+   "players": [
+    {
+     "name": "Juan Musso",
+     "number": 1,
+     "pos": "GK",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1994-05-06",
+     "heightCm": 193,
+     "club": "Atlético Madrid",
+     "caps": 4,
+     "goals": 0,
+     "season": {
+      "apps": 8,
+      "goals": 0,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Marcos Senesi",
+     "number": 2,
+     "pos": "CB",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1997-05-10",
+     "heightCm": 185,
+     "club": "Bournemouth",
+     "caps": 3,
+     "goals": 0,
+     "season": {
+      "apps": 37,
+      "goals": 0,
+      "assists": 5
+     }
+    },
+    {
+     "name": "Nicolás Tagliafico",
+     "number": 3,
+     "pos": "LB",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1992-08-31",
+     "heightCm": 172,
+     "club": "Lyon",
+     "caps": 76,
+     "goals": 1,
+     "season": {
+      "apps": 20,
+      "goals": 0,
+      "assists": 3
+     }
+    },
+    {
+     "name": "Gonzalo Montiel",
+     "number": 4,
+     "pos": "RB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1997-01-01",
+     "heightCm": 175,
+     "club": "River Plate",
+     "caps": 38,
+     "goals": 2
+    },
+    {
+     "name": "Leandro Paredes",
+     "number": 5,
+     "pos": "DM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1994-06-29",
+     "heightCm": 182,
+     "club": "Boca Juniors",
+     "caps": 77,
+     "goals": 5
+    },
+    {
+     "name": "Lisandro Martínez",
+     "number": 6,
+     "pos": "CB",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1998-01-18",
+     "heightCm": 175,
+     "club": "Manchester United",
+     "caps": 27,
+     "goals": 1,
+     "season": {
+      "apps": 18,
+      "goals": 0,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Rodrigo De Paul",
+     "number": 7,
+     "pos": "CM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1994-05-24",
+     "heightCm": 178,
+     "club": "Inter Miami CF",
+     "caps": 86,
+     "goals": 2
+    },
+    {
+     "name": "Valentín Barco",
+     "number": 8,
+     "pos": "CM",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "2004-07-23",
+     "heightCm": 172,
+     "club": "Strasbourg",
+     "caps": 3,
+     "goals": 1,
+     "season": {
+      "apps": 27,
+      "goals": 2,
+      "assists": 4
+     }
+    },
+    {
+     "name": "Julián Alvarez",
+     "number": 9,
+     "pos": "ST",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2000-01-31",
+     "heightCm": 170,
+     "club": "Atlético Madrid",
+     "caps": 51,
+     "goals": 14,
+     "season": {
+      "apps": 29,
+      "goals": 8,
+      "assists": 4
+     }
+    },
+    {
+     "name": "Lionel Messi",
+     "number": 10,
+     "pos": "RW",
+     "alt": [
+      "ST"
+     ],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1987-06-24",
+     "heightCm": 170,
+     "club": "Inter Miami CF",
+     "caps": 198,
+     "goals": 116
+    },
+    {
+     "name": "Giovani Lo Celso",
+     "number": 11,
+     "pos": "AM",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1996-04-09",
+     "heightCm": 177,
+     "club": "Real Betis",
+     "caps": 66,
+     "goals": 4,
+     "season": {
+      "apps": 24,
+      "goals": 2,
+      "assists": 3
+     }
+    },
+    {
+     "name": "Gerónimo Rulli",
+     "number": 12,
+     "pos": "GK",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1992-05-20",
+     "heightCm": 189,
+     "club": "Marseille",
+     "caps": 7,
+     "goals": 0,
+     "season": {
+      "apps": 29,
+      "goals": 0,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Cristian Romero",
+     "number": 13,
+     "pos": "CB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1998-04-27",
+     "heightCm": 185,
+     "club": "Tottenham Hotspur",
+     "caps": 50,
+     "goals": 3,
+     "season": {
+      "apps": 23,
+      "goals": 4,
+      "assists": 1
+     }
+    },
+    {
+     "name": "Exequiel Palacios",
+     "number": 14,
+     "pos": "CM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1998-10-05",
+     "heightCm": 177,
+     "club": "Bayer Leverkusen",
+     "caps": 39,
+     "goals": 0,
+     "season": {
+      "apps": 18,
+      "goals": 0,
+      "assists": 1
+     }
+    },
+    {
+     "name": "Nicolás González",
+     "number": 15,
+     "pos": "RW",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1998-04-06",
+     "heightCm": 180,
+     "club": "Atlético Madrid",
+     "caps": 50,
+     "goals": 6,
+     "season": {
+      "apps": 26,
+      "goals": 5,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Thiago Almada",
+     "number": 16,
+     "pos": "LW",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2001-04-26",
+     "heightCm": 171,
+     "club": "Atlético Madrid",
+     "caps": 15,
+     "goals": 4,
+     "season": {
+      "apps": 27,
+      "goals": 3,
+      "assists": 1
+     }
+    },
+    {
+     "name": "Giuliano Simeone",
+     "number": 17,
+     "pos": "RW",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2002-12-18",
+     "heightCm": 174,
+     "club": "Atlético Madrid",
+     "caps": 12,
+     "goals": 2,
+     "season": {
+      "apps": 31,
+      "goals": 4,
+      "assists": 6
+     }
+    },
+    {
+     "name": "Nico Paz",
+     "number": 18,
+     "pos": "AM",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "2004-09-08",
+     "heightCm": 185,
+     "club": "Como",
+     "caps": 8,
+     "goals": 1,
+     "season": {
+      "apps": 35,
+      "goals": 12,
+      "assists": 6
+     }
+    },
+    {
+     "name": "Nicolás Otamendi",
+     "number": 19,
+     "pos": "CB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1988-02-12",
+     "heightCm": 182,
+     "club": "Benfica",
+     "caps": 131,
+     "goals": 8,
+     "season": {
+      "apps": 30,
+      "goals": 2,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Alexis Mac Allister",
+     "number": 20,
+     "pos": "CM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1998-12-24",
+     "heightCm": 176,
+     "club": "Liverpool",
+     "caps": 45,
+     "goals": 6,
+     "season": {
+      "apps": 37,
+      "goals": 2,
+      "assists": 4
+     }
+    },
+    {
+     "name": "José Manuel López",
+     "number": 21,
+     "pos": "ST",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "2000-12-06",
+     "heightCm": 190,
+     "club": "Palmeiras",
+     "caps": 4,
+     "goals": 0
+    },
+    {
+     "name": "Lautaro Martínez",
+     "number": 22,
+     "pos": "ST",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1997-08-22",
+     "heightCm": 175,
+     "club": "Inter Milan",
+     "caps": 76,
+     "goals": 37,
+     "season": {
+      "apps": 30,
+      "goals": 17,
+      "assists": 6
+     }
+    },
+    {
+     "name": "Emiliano Martínez",
+     "number": 23,
+     "pos": "GK",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1992-09-02",
+     "heightCm": 195,
+     "club": "Aston Villa",
+     "caps": 59,
+     "goals": 0,
+     "season": {
+      "apps": 32,
+      "goals": 0,
+      "assists": 1
+     }
+    },
+    {
+     "name": "Enzo Fernández",
+     "number": 24,
+     "pos": "CM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2001-01-17",
+     "heightCm": 178,
+     "club": "Chelsea",
+     "caps": 41,
+     "goals": 6,
+     "season": {
+      "apps": 36,
+      "goals": 10,
+      "assists": 4
+     }
+    },
+    {
+     "name": "Facundo Medina",
+     "number": 25,
+     "pos": "CB",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1999-05-28",
+     "heightCm": 184,
+     "club": "Marseille",
+     "caps": 8,
+     "goals": 0,
+     "season": {
+      "apps": 17,
+      "goals": 0,
+      "assists": 1
+     }
+    },
+    {
+     "name": "Nahuel Molina",
+     "number": 26,
+     "pos": "RB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1998-04-06",
+     "heightCm": 179,
+     "club": "Atlético Madrid",
+     "caps": 58,
+     "goals": 1,
+     "season": {
+      "apps": 26,
+      "goals": 2,
+      "assists": 2
+     }
+    }
+   ],
+   "startingXI": [
+    23,
+    26,
+    13,
+    6,
+    3,
+    7,
+    20,
+    5,
+    24,
+    10,
+    9
+   ]
+  },
+  {
+   "id": "BRA",
+   "name": "Brazil",
+   "coach": "Carlo Ancelotti",
+   "formation": "4-3-3",
+   "formationSource": "https://fanduel.com/research/brazil-vs-japan-confirmed-lineups-and-formations-predictions-today-world-cup-round-of-32 (4-3-3, same XI)",
+   "lineupNote": "XI started vs Scotland and Japan. Raphinha was injured after two starts.",
+   "players": [
+    {
+     "name": "Alisson",
+     "number": 1,
+     "pos": "GK",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1992-10-02",
+     "heightCm": 193,
+     "club": "Liverpool",
+     "caps": 78,
+     "goals": 0,
+     "season": {
+      "apps": 26,
+      "goals": 0,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Éderson",
+     "number": 2,
+     "pos": "CM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1999-07-07",
+     "heightCm": 184,
+     "club": "Atalanta",
+     "caps": 3,
+     "goals": 0,
+     "season": {
+      "apps": 30,
+      "goals": 2,
+      "assists": 1
+     }
+    },
+    {
+     "name": "Gabriel Magalhães",
+     "number": 3,
+     "pos": "CB",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1997-12-19",
+     "heightCm": 190,
+     "club": "Arsenal",
+     "caps": 17,
+     "goals": 1,
+     "season": {
+      "apps": 32,
+      "goals": 3,
+      "assists": 4
+     }
+    },
+    {
+     "name": "Marquinhos",
+     "number": 4,
+     "pos": "CB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1994-05-14",
+     "heightCm": 183,
+     "club": "Paris Saint-Germain",
+     "caps": 105,
+     "goals": 7,
+     "season": {
+      "apps": 14,
+      "goals": 0,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Casemiro",
+     "number": 5,
+     "pos": "DM",
+     "alt": [
+      "CM"
+     ],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1992-02-23",
+     "heightCm": 185,
+     "club": "Manchester United",
+     "caps": 86,
+     "goals": 9,
+     "season": {
+      "apps": 34,
+      "goals": 9,
+      "assists": 2
+     }
+    },
+    {
+     "name": "Alex Sandro",
+     "number": 6,
+     "pos": "LB",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1991-01-26",
+     "heightCm": 180,
+     "club": "Flamengo",
+     "caps": 45,
+     "goals": 2
+    },
+    {
+     "name": "Vinícius Júnior",
+     "number": 7,
+     "pos": "LW",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2000-07-12",
+     "heightCm": 176,
+     "club": "Real Madrid",
+     "caps": 49,
+     "goals": 9,
+     "season": {
+      "apps": 36,
+      "goals": 16,
+      "assists": 5
+     }
+    },
+    {
+     "name": "Bruno Guimarães",
+     "number": 8,
+     "pos": "DM",
+     "alt": [
+      "CM"
+     ],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1997-11-16",
+     "heightCm": 182,
+     "club": "Newcastle United",
+     "caps": 43,
+     "goals": 3,
+     "season": {
+      "apps": 29,
+      "goals": 9,
+      "assists": 5
+     }
+    },
+    {
+     "name": "Matheus Cunha",
+     "number": 9,
+     "pos": "ST",
+     "alt": [
+      "AM"
+     ],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1999-05-27",
+     "heightCm": 183,
+     "club": "Manchester United",
+     "caps": 23,
+     "goals": 1,
+     "season": {
+      "apps": 33,
+      "goals": 10,
+      "assists": 2
+     }
+    },
+    {
+     "name": "Neymar",
+     "number": 10,
+     "pos": "AM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1992-02-05",
+     "heightCm": 175,
+     "club": "Santos",
+     "caps": 128,
+     "goals": 79
+    },
+    {
+     "name": "Raphinha",
+     "number": 11,
+     "pos": "LW",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1996-12-14",
+     "heightCm": 176,
+     "club": "Barcelona",
+     "caps": 39,
+     "goals": 11,
+     "season": {
+      "apps": 22,
+      "goals": 13,
+      "assists": 3
+     }
+    },
+    {
+     "name": "Weverton",
+     "number": 12,
+     "pos": "GK",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1987-12-13",
+     "heightCm": 189,
+     "club": "Grêmio",
+     "caps": 11,
+     "goals": 0
+    },
+    {
+     "name": "Danilo",
+     "number": 13,
+     "pos": "RB",
+     "alt": [
+      "CB"
+     ],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1991-07-15",
+     "heightCm": 184,
+     "club": "Flamengo",
+     "caps": 70,
+     "goals": 1
+    },
+    {
+     "name": "Bremer",
+     "number": 14,
+     "pos": "CB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1997-03-18",
+     "heightCm": 188,
+     "club": "Juventus",
+     "caps": 8,
+     "goals": 1,
+     "season": {
+      "apps": 26,
+      "goals": 4,
+      "assists": 3
+     }
+    },
+    {
+     "name": "Léo Pereira",
+     "number": 15,
+     "pos": "CB",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1996-01-31",
+     "heightCm": 189,
+     "club": "Flamengo",
+     "caps": 4,
+     "goals": 0
+    },
+    {
+     "name": "Douglas Santos",
+     "number": 16,
+     "pos": "LB",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1994-03-22",
+     "heightCm": 173,
+     "club": "Zenit Saint Petersburg",
+     "caps": 7,
+     "goals": 0
+    },
+    {
+     "name": "Fabinho",
+     "number": 17,
+     "pos": "DM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1993-10-23",
+     "heightCm": 188,
+     "club": "Al-Ittihad",
+     "caps": 33,
+     "goals": 0
+    },
+    {
+     "name": "Danilo Santos",
+     "number": 18,
+     "pos": "DM",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "2001-04-29",
+     "heightCm": 177,
+     "club": "Botafogo",
+     "caps": 4,
+     "goals": 2
+    },
+    {
+     "name": "Endrick",
+     "number": 19,
+     "pos": "ST",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "2006-07-21",
+     "heightCm": 172,
+     "club": "Lyon",
+     "caps": 17,
+     "goals": 4,
+     "season": {
+      "apps": 17,
+      "goals": 5,
+      "assists": 7
+     }
+    },
+    {
+     "name": "Lucas Paquetá",
+     "number": 20,
+     "pos": "AM",
+     "alt": [
+      "CM"
+     ],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1997-08-27",
+     "heightCm": 183,
+     "club": "Flamengo",
+     "caps": 63,
+     "goals": 13
+    },
+    {
+     "name": "Luiz Henrique",
+     "number": 21,
+     "pos": "RW",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "2001-01-02",
+     "heightCm": 182,
+     "club": "Zenit Saint Petersburg",
+     "caps": 15,
+     "goals": 2
+    },
+    {
+     "name": "Gabriel Martinelli",
+     "number": 22,
+     "pos": "LW",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2001-06-18",
+     "heightCm": 178,
+     "club": "Arsenal",
+     "caps": 23,
+     "goals": 4,
+     "season": {
+      "apps": 30,
+      "goals": 1,
+      "assists": 4
+     }
+    },
+    {
+     "name": "Ederson",
+     "number": 23,
+     "pos": "GK",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1993-08-17",
+     "heightCm": 188,
+     "club": "Fenerbahçe",
+     "caps": 32,
+     "goals": 0
+    },
+    {
+     "name": "Roger Ibañez",
+     "number": 24,
+     "pos": "CB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1998-11-23",
+     "heightCm": 186,
+     "club": "Al-Ahli",
+     "caps": 7,
+     "goals": 0
+    },
+    {
+     "name": "Igor Thiago",
+     "number": 25,
+     "pos": "ST",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2001-06-26",
+     "heightCm": 190,
+     "club": "Brentford",
+     "caps": 4,
+     "goals": 2,
+     "season": {
+      "apps": 38,
+      "goals": 22,
+      "assists": 1
+     }
+    },
+    {
+     "name": "Rayan",
+     "number": 26,
+     "pos": "RW",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "2006-08-03",
+     "heightCm": 187,
+     "club": "Bournemouth",
+     "caps": 2,
+     "goals": 1
+    }
+   ],
+   "startingXI": [
+    1,
+    13,
+    4,
+    3,
+    16,
+    8,
+    5,
+    20,
+    26,
+    9,
+    7
+   ]
+  },
+  {
+   "id": "POR",
+   "name": "Portugal",
+   "coach": "Roberto Martínez",
+   "formation": "4-2-3-1",
+   "formationSource": "https://www.bundesliga.com/en/world-cup/matchday/2026-2027/round-of-16/portugal-vs-spain/lineup (4-2-3-1, same XI)",
+   "lineupNote": "XI started twice (second group match and round of 16 vs Spain).",
+   "players": [
+    {
+     "name": "Diogo Costa",
+     "number": 1,
+     "pos": "GK",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1999-09-19",
+     "heightCm": 188,
+     "club": "Porto",
+     "caps": 42,
+     "goals": 0,
+     "season": {
+      "apps": 33,
+      "goals": 0,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Nélson Semedo",
+     "number": 2,
+     "pos": "RB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1993-11-16",
+     "heightCm": 179,
+     "club": "Fenerbahçe",
+     "caps": 49,
+     "goals": 0
+    },
+    {
+     "name": "Rúben Dias",
+     "number": 3,
+     "pos": "CB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1997-05-14",
+     "heightCm": 187,
+     "club": "Manchester City",
+     "caps": 75,
+     "goals": 3,
+     "season": {
+      "apps": 26,
+      "goals": 2,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Tomás Araújo",
+     "number": 4,
+     "pos": "CB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2002-05-16",
+     "heightCm": 187,
+     "club": "Benfica",
+     "caps": 4,
+     "goals": 0,
+     "season": {
+      "apps": 23,
+      "goals": 1,
+      "assists": 2
+     }
+    },
+    {
+     "name": "Diogo Dalot",
+     "number": 5,
+     "pos": "RB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1999-03-18",
+     "heightCm": 184,
+     "club": "Manchester United",
+     "caps": 34,
+     "goals": 3,
+     "season": {
+      "apps": 34,
+      "goals": 1,
+      "assists": 3
+     }
+    },
+    {
+     "name": "Matheus Nunes",
+     "number": 6,
+     "pos": "CM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1998-08-27",
+     "heightCm": 183,
+     "club": "Manchester City",
+     "caps": 19,
+     "goals": 2,
+     "season": {
+      "apps": 34,
+      "goals": 1,
+      "assists": 5
+     }
+    },
+    {
+     "name": "Cristiano Ronaldo",
+     "number": 7,
+     "pos": "ST",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1985-02-05",
+     "heightCm": 185,
+     "club": "Al-Nassr",
+     "caps": 227,
+     "goals": 143,
+     "season": {
+      "apps": 30,
+      "goals": 28,
+      "assists": 2
+     }
+    },
+    {
+     "name": "Bruno Fernandes",
+     "number": 8,
+     "pos": "AM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1994-09-08",
+     "heightCm": 183,
+     "club": "Manchester United",
+     "caps": 88,
+     "goals": 29,
+     "season": {
+      "apps": 35,
+      "goals": 9,
+      "assists": 21
+     }
+    },
+    {
+     "name": "Gonçalo Ramos",
+     "number": 9,
+     "pos": "ST",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2001-06-20",
+     "heightCm": 185,
+     "club": "Paris Saint-Germain",
+     "caps": 24,
+     "goals": 10,
+     "season": {
+      "apps": 30,
+      "goals": 6,
+      "assists": 1
+     }
+    },
+    {
+     "name": "Bernardo Silva",
+     "number": 10,
+     "pos": "AM",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1994-08-10",
+     "heightCm": 173,
+     "club": "Manchester City",
+     "caps": 108,
+     "goals": 14,
+     "season": {
+      "apps": 38,
+      "goals": 2,
+      "assists": 4
+     }
+    },
+    {
+     "name": "João Félix",
+     "number": 11,
+     "pos": "ST",
+     "alt": [
+      "AM",
+      "LW"
+     ],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1999-11-10",
+     "heightCm": 179,
+     "club": "Al-Nassr",
+     "caps": 53,
+     "goals": 12,
+     "season": {
+      "apps": 33,
+      "goals": 20,
+      "assists": 13
+     }
+    },
+    {
+     "name": "José Sá",
+     "number": 12,
+     "pos": "GK",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1993-01-17",
+     "heightCm": 192,
+     "club": "Wolverhampton Wanderers",
+     "caps": 5,
+     "goals": 0,
+     "season": {
+      "apps": 23,
+      "goals": 0,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Renato Veiga",
+     "number": 13,
+     "pos": "CB",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "2003-07-29",
+     "heightCm": 188,
+     "club": "Villarreal",
+     "caps": 12,
+     "goals": 1,
+     "season": {
+      "apps": 32,
+      "goals": 0,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Gonçalo Inácio",
+     "number": 14,
+     "pos": "CB",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "2001-08-25",
+     "heightCm": 185,
+     "club": "Sporting CP",
+     "caps": 21,
+     "goals": 2,
+     "season": {
+      "apps": 29,
+      "goals": 2,
+      "assists": 3
+     }
+    },
+    {
+     "name": "João Neves",
+     "number": 15,
+     "pos": "CM",
+     "alt": [
+      "DM"
+     ],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2004-09-27",
+     "heightCm": 171,
+     "club": "Paris Saint-Germain",
+     "caps": 21,
+     "goals": 3,
+     "season": {
+      "apps": 21,
+      "goals": 5,
+      "assists": 1
+     }
+    },
+    {
+     "name": "Francisco Trincão",
+     "number": 16,
+     "pos": "RW",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1999-12-29",
+     "heightCm": 184,
+     "club": "Sporting CP",
+     "caps": 17,
+     "goals": 3,
+     "season": {
+      "apps": 34,
+      "goals": 7,
+      "assists": 11
+     }
+    },
+    {
+     "name": "Rafael Leão",
+     "number": 17,
+     "pos": "LW",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1999-06-10",
+     "heightCm": 188,
+     "club": "Milan",
+     "caps": 44,
+     "goals": 5,
+     "season": {
+      "apps": 29,
+      "goals": 9,
+      "assists": 3
+     }
+    },
+    {
+     "name": "Pedro Neto",
+     "number": 18,
+     "pos": "RW",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "2000-03-09",
+     "heightCm": 174,
+     "club": "Chelsea",
+     "caps": 24,
+     "goals": 2,
+     "season": {
+      "apps": 34,
+      "goals": 5,
+      "assists": 6
+     }
+    },
+    {
+     "name": "Gonçalo Guedes",
+     "number": 19,
+     "pos": "LW",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1996-11-29",
+     "heightCm": 179,
+     "club": "Real Sociedad",
+     "caps": 34,
+     "goals": 8,
+     "season": {
+      "apps": 32,
+      "goals": 8,
+      "assists": 4
+     }
+    },
+    {
+     "name": "João Cancelo",
+     "number": 20,
+     "pos": "RB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1994-05-27",
+     "heightCm": 182,
+     "club": "Barcelona",
+     "caps": 67,
+     "goals": 12
+    },
+    {
+     "name": "Rúben Neves",
+     "number": 21,
+     "pos": "DM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1997-03-13",
+     "heightCm": 183,
+     "club": "Al-Hilal",
+     "caps": 66,
+     "goals": 1
+    },
+    {
+     "name": "Rui Silva",
+     "number": 22,
+     "pos": "GK",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1994-02-07",
+     "heightCm": 191,
+     "club": "Sporting CP",
+     "caps": 3,
+     "goals": 0,
+     "season": {
+      "apps": 32,
+      "goals": 0,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Vitinha",
+     "number": 23,
+     "pos": "CM",
+     "alt": [
+      "DM"
+     ],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2000-02-13",
+     "heightCm": 170,
+     "club": "Paris Saint-Germain",
+     "caps": 37,
+     "goals": 0,
+     "season": {
+      "apps": 29,
+      "goals": 1,
+      "assists": 7
+     }
+    },
+    {
+     "name": "Samú Costa",
+     "number": 24,
+     "pos": "DM",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "2000-11-27",
+     "heightCm": 185,
+     "club": "Mallorca",
+     "caps": 5,
+     "goals": 0,
+     "season": {
+      "apps": 34,
+      "goals": 7,
+      "assists": 2
+     }
+    },
+    {
+     "name": "Nuno Mendes",
+     "number": 25,
+     "pos": "LB",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "2002-06-19",
+     "heightCm": 177,
+     "club": "Paris Saint-Germain",
+     "caps": 43,
+     "goals": 1,
+     "season": {
+      "apps": 20,
+      "goals": 4,
+      "assists": 5
+     }
+    },
+    {
+     "name": "Francisco Conceição",
+     "number": 26,
+     "pos": "RW",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "2002-12-14",
+     "heightCm": 166,
+     "club": "Juventus",
+     "caps": 16,
+     "goals": 3,
+     "season": {
+      "apps": 31,
+      "goals": 3,
+      "assists": 5
+     }
+    }
+   ],
+   "startingXI": [
+    1,
+    20,
+    3,
+    13,
+    25,
+    15,
+    23,
+    18,
+    8,
+    11,
+    7
+   ]
+  },
+  {
+   "id": "FRA",
+   "name": "France",
+   "coach": "Didier Deschamps",
+   "formation": "4-2-3-1",
+   "formationSource": "https://www.inkl.com/news/france-vs-spain-confirmed-lineups-for-2026-world-cup-semifinal (Sports Illustrated, 4-2-3-1, same XI)",
+   "lineupNote": "XI started vs Sweden and Spain. Tied on two uses with the XI that had Manu Koné for Tchouaméni (four starts each).",
+   "players": [
+    {
+     "name": "Brice Samba",
+     "number": 1,
+     "pos": "GK",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1994-04-25",
+     "heightCm": 187,
+     "club": "Rennes",
+     "caps": 4,
+     "goals": 0,
+     "season": {
+      "apps": 32,
+      "goals": 0,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Malo Gusto",
+     "number": 2,
+     "pos": "RB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2003-05-19",
+     "heightCm": 179,
+     "club": "Chelsea",
+     "caps": 11,
+     "goals": 0,
+     "season": {
+      "apps": 34,
+      "goals": 2,
+      "assists": 3
+     }
+    },
+    {
+     "name": "Lucas Digne",
+     "number": 3,
+     "pos": "LB",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1993-07-20",
+     "heightCm": 178,
+     "club": "Aston Villa",
+     "caps": 58,
+     "goals": 0,
+     "season": {
+      "apps": 31,
+      "goals": 0,
+      "assists": 6
+     }
+    },
+    {
+     "name": "Dayot Upamecano",
+     "number": 4,
+     "pos": "CB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1998-10-27",
+     "heightCm": 186,
+     "club": "Bayern Munich",
+     "caps": 38,
+     "goals": 2,
+     "season": {
+      "apps": 24,
+      "goals": 1,
+      "assists": 1
+     }
+    },
+    {
+     "name": "Jules Koundé",
+     "number": 5,
+     "pos": "RB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1998-11-12",
+     "heightCm": 178,
+     "club": "Barcelona",
+     "caps": 48,
+     "goals": 0,
+     "season": {
+      "apps": 30,
+      "goals": 1,
+      "assists": 3
+     }
+    },
+    {
+     "name": "Manu Koné",
+     "number": 6,
+     "pos": "CM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2001-05-17",
+     "heightCm": 185,
+     "club": "Roma",
+     "caps": 14,
+     "goals": 0,
+     "season": {
+      "apps": 29,
+      "goals": 2,
+      "assists": 3
+     }
+    },
+    {
+     "name": "Ousmane Dembélé",
+     "number": 7,
+     "pos": "RW",
+     "alt": [],
+     "foot": "B",
+     "footVerified": true,
+     "birth": "1997-05-15",
+     "heightCm": 179,
+     "club": "Paris Saint-Germain",
+     "caps": 59,
+     "goals": 7,
+     "season": {
+      "apps": 22,
+      "goals": 10,
+      "assists": 7
+     }
+    },
+    {
+     "name": "Aurélien Tchouaméni",
+     "number": 8,
+     "pos": "DM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2000-01-27",
+     "heightCm": 188,
+     "club": "Real Madrid",
+     "caps": 46,
+     "goals": 3,
+     "season": {
+      "apps": 33,
+      "goals": 1,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Marcus Thuram",
+     "number": 9,
+     "pos": "ST",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1997-08-06",
+     "heightCm": 192,
+     "club": "Inter Milan",
+     "caps": 34,
+     "goals": 3,
+     "season": {
+      "apps": 29,
+      "goals": 13,
+      "assists": 6
+     }
+    },
+    {
+     "name": "Kylian Mbappé",
+     "number": 10,
+     "pos": "ST",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1998-12-20",
+     "heightCm": 180,
+     "club": "Real Madrid",
+     "caps": 98,
+     "goals": 56,
+     "season": {
+      "apps": 31,
+      "goals": 25,
+      "assists": 5
+     }
+    },
+    {
+     "name": "Michael Olise",
+     "number": 11,
+     "pos": "RW",
+     "alt": [
+      "AM"
+     ],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "2001-12-12",
+     "heightCm": 184,
+     "club": "Bayern Munich",
+     "caps": 17,
+     "goals": 7,
+     "season": {
+      "apps": 32,
+      "goals": 15,
+      "assists": 19
+     }
+    },
+    {
+     "name": "Bradley Barcola",
+     "number": 12,
+     "pos": "LW",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2002-09-02",
+     "heightCm": 187,
+     "club": "Paris Saint-Germain",
+     "caps": 20,
+     "goals": 3,
+     "season": {
+      "apps": 29,
+      "goals": 11,
+      "assists": 1
+     }
+    },
+    {
+     "name": "N'Golo Kanté",
+     "number": 13,
+     "pos": "DM",
+     "alt": [
+      "CM"
+     ],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1991-03-29",
+     "heightCm": 171,
+     "club": "Fenerbahçe",
+     "caps": 69,
+     "goals": 2
+    },
+    {
+     "name": "Adrien Rabiot",
+     "number": 14,
+     "pos": "CM",
+     "alt": [
+      "DM"
+     ],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1995-04-03",
+     "heightCm": 191,
+     "club": "Milan",
+     "caps": 59,
+     "goals": 7,
+     "season": {
+      "apps": 30,
+      "goals": 6,
+      "assists": 4
+     }
+    },
+    {
+     "name": "Ibrahima Konaté",
+     "number": 15,
+     "pos": "CB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1999-05-25",
+     "heightCm": 194,
+     "club": "Liverpool",
+     "caps": 28,
+     "goals": 0,
+     "season": {
+      "apps": 36,
+      "goals": 1,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Mike Maignan",
+     "number": 16,
+     "pos": "GK",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1995-07-03",
+     "heightCm": 191,
+     "club": "Milan",
+     "caps": 40,
+     "goals": 0,
+     "season": {
+      "apps": 37,
+      "goals": 0,
+      "assists": 0
+     }
+    },
+    {
+     "name": "William Saliba",
+     "number": 17,
+     "pos": "CB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2001-03-24",
+     "heightCm": 192,
+     "club": "Arsenal",
+     "caps": 32,
+     "goals": 0,
+     "season": {
+      "apps": 31,
+      "goals": 1,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Warren Zaïre-Emery",
+     "number": 18,
+     "pos": "CM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2006-03-08",
+     "heightCm": 176,
+     "club": "Paris Saint-Germain",
+     "caps": 11,
+     "goals": 1,
+     "season": {
+      "apps": 32,
+      "goals": 3,
+      "assists": 4
+     }
+    },
+    {
+     "name": "Théo Hernandez",
+     "number": 19,
+     "pos": "LB",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1997-10-06",
+     "heightCm": 184,
+     "club": "Al-Hilal",
+     "caps": 44,
+     "goals": 2
+    },
+    {
+     "name": "Désiré Doué",
+     "number": 20,
+     "pos": "RW",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2005-06-03",
+     "heightCm": 182,
+     "club": "Paris Saint-Germain",
+     "caps": 7,
+     "goals": 2,
+     "season": {
+      "apps": 23,
+      "goals": 7,
+      "assists": 4
+     }
+    },
+    {
+     "name": "Lucas Hernandez",
+     "number": 21,
+     "pos": "LB",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1996-02-14",
+     "heightCm": 184,
+     "club": "Paris Saint-Germain",
+     "caps": 42,
+     "goals": 0,
+     "season": {
+      "apps": 25,
+      "goals": 0,
+      "assists": 3
+     }
+    },
+    {
+     "name": "Jean-Philippe Mateta",
+     "number": 22,
+     "pos": "ST",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1997-06-28",
+     "heightCm": 192,
+     "club": "Crystal Palace",
+     "caps": 4,
+     "goals": 2,
+     "season": {
+      "apps": 32,
+      "goals": 12,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Robin Risser",
+     "number": 23,
+     "pos": "GK",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2004-12-02",
+     "heightCm": 193,
+     "club": "Lens",
+     "caps": 0,
+     "goals": 0,
+     "season": {
+      "apps": 33,
+      "goals": 0,
+      "assists": 1
+     }
+    },
+    {
+     "name": "Rayan Cherki",
+     "number": 24,
+     "pos": "RW",
+     "alt": [],
+     "foot": "B",
+     "footVerified": true,
+     "birth": "2003-08-17",
+     "heightCm": 180,
+     "club": "Manchester City",
+     "caps": 7,
+     "goals": 2,
+     "season": {
+      "apps": 33,
+      "goals": 4,
+      "assists": 12
+     }
+    },
+    {
+     "name": "Maghnes Akliouche",
+     "number": 25,
+     "pos": "RW",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "2002-02-25",
+     "heightCm": 183,
+     "club": "Monaco",
+     "caps": 9,
+     "goals": 1,
+     "season": {
+      "apps": 31,
+      "goals": 6,
+      "assists": 6
+     }
+    },
+    {
+     "name": "Maxence Lacroix",
+     "number": 26,
+     "pos": "CB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2000-04-06",
+     "heightCm": 192,
+     "club": "Crystal Palace",
+     "caps": 4,
+     "goals": 0,
+     "season": {
+      "apps": 35,
+      "goals": 1,
+      "assists": 2
+     }
+    }
+   ],
+   "startingXI": [
+    16,
+    5,
+    4,
+    17,
+    3,
+    8,
+    14,
+    7,
+    11,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "ENG",
+   "name": "England",
+   "coach": "Thomas Tuchel",
+   "formation": "4-2-3-1",
+   "formationSource": "https://www.si.com/soccer/england-vs-argentina-confirmed-lineups-2026-world-cup-semifinal (4-2-3-1); https://mundialplayertracker.com/matches/qf-m3/ (4-2-3-1, same XI)",
+   "lineupNote": "England never repeated an XI. This is the quarter-final XI vs Norway, which is close to the players with most starts; Djed Spence (4 starts) had more than John Stones (3).",
+   "players": [
+    {
+     "name": "Jordan Pickford",
+     "number": 1,
+     "pos": "GK",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1994-03-07",
+     "heightCm": 185,
+     "club": "Everton",
+     "caps": 83,
+     "goals": 0,
+     "season": {
+      "apps": 38,
+      "goals": 0,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Ezri Konsa",
+     "number": 2,
+     "pos": "RB",
+     "alt": [
+      "CB"
+     ],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1997-10-23",
+     "heightCm": 180,
+     "club": "Aston Villa",
+     "caps": 19,
+     "goals": 1,
+     "season": {
+      "apps": 34,
+      "goals": 0,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Nico O'Reilly",
+     "number": 3,
+     "pos": "LB",
+     "alt": [
+      "CM"
+     ],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "2005-03-21",
+     "heightCm": 193,
+     "club": "Manchester City",
+     "caps": 4,
+     "goals": 0,
+     "season": {
+      "apps": 34,
+      "goals": 5,
+      "assists": 3
+     }
+    },
+    {
+     "name": "Declan Rice",
+     "number": 4,
+     "pos": "CM",
+     "alt": [
+      "DM"
+     ],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1999-01-14",
+     "heightCm": 185,
+     "club": "Arsenal",
+     "caps": 72,
+     "goals": 6,
+     "season": {
+      "apps": 36,
+      "goals": 4,
+      "assists": 5
+     }
+    },
+    {
+     "name": "John Stones",
+     "number": 5,
+     "pos": "CB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1994-05-28",
+     "heightCm": 188,
+     "club": "Manchester City",
+     "caps": 88,
+     "goals": 3,
+     "season": {
+      "apps": 9,
+      "goals": 0,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Marc Guéhi",
+     "number": 6,
+     "pos": "CB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2000-07-13",
+     "heightCm": 183,
+     "club": "Manchester City",
+     "caps": 28,
+     "goals": 1,
+     "season": {
+      "apps": 35,
+      "goals": 3,
+      "assists": 3
+     }
+    },
+    {
+     "name": "Bukayo Saka",
+     "number": 7,
+     "pos": "RW",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "2001-09-05",
+     "heightCm": 178,
+     "club": "Arsenal",
+     "caps": 48,
+     "goals": 14,
+     "season": {
+      "apps": 31,
+      "goals": 7,
+      "assists": 5
+     }
+    },
+    {
+     "name": "Elliot Anderson",
+     "number": 8,
+     "pos": "CM",
+     "alt": [
+      "DM"
+     ],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2002-11-06",
+     "heightCm": 179,
+     "club": "Nottingham Forest",
+     "caps": 8,
+     "goals": 0,
+     "season": {
+      "apps": 38,
+      "goals": 4,
+      "assists": 4
+     }
+    },
+    {
+     "name": "Harry Kane",
+     "number": 9,
+     "pos": "ST",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1993-07-28",
+     "heightCm": 190,
+     "club": "Bayern Munich",
+     "caps": 113,
+     "goals": 79,
+     "season": {
+      "apps": 31,
+      "goals": 36,
+      "assists": 5
+     }
+    },
+    {
+     "name": "Jude Bellingham",
+     "number": 10,
+     "pos": "AM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2003-06-29",
+     "heightCm": 183,
+     "club": "Real Madrid",
+     "caps": 47,
+     "goals": 6,
+     "season": {
+      "apps": 28,
+      "goals": 6,
+      "assists": 4
+     }
+    },
+    {
+     "name": "Marcus Rashford",
+     "number": 11,
+     "pos": "LW",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1997-10-31",
+     "heightCm": 180,
+     "club": "Barcelona",
+     "caps": 71,
+     "goals": 18,
+     "season": {
+      "apps": 32,
+      "goals": 8,
+      "assists": 7
+     }
+    },
+    {
+     "name": "Tino Livramento",
+     "number": 12,
+     "pos": "RB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2002-11-12",
+     "heightCm": 182,
+     "club": "Newcastle United",
+     "caps": 6,
+     "goals": 0,
+     "season": {
+      "apps": 17,
+      "goals": 0,
+      "assists": 1
+     }
+    },
+    {
+     "name": "Dean Henderson",
+     "number": 13,
+     "pos": "GK",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1997-03-12",
+     "heightCm": 188,
+     "club": "Crystal Palace",
+     "caps": 4,
+     "goals": 0,
+     "season": {
+      "apps": 37,
+      "goals": 0,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Jordan Henderson",
+     "number": 14,
+     "pos": "DM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1990-06-17",
+     "heightCm": 183,
+     "club": "Brentford",
+     "caps": 90,
+     "goals": 3,
+     "season": {
+      "apps": 32,
+      "goals": 1,
+      "assists": 3
+     }
+    },
+    {
+     "name": "Dan Burn",
+     "number": 15,
+     "pos": "CB",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1992-05-09",
+     "heightCm": 201,
+     "club": "Newcastle United",
+     "caps": 7,
+     "goals": 0,
+     "season": {
+      "apps": 29,
+      "goals": 1,
+      "assists": 2
+     }
+    },
+    {
+     "name": "Kobbie Mainoo",
+     "number": 16,
+     "pos": "CM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2005-04-19",
+     "heightCm": 183,
+     "club": "Manchester United",
+     "caps": 13,
+     "goals": 0,
+     "season": {
+      "apps": 28,
+      "goals": 1,
+      "assists": 2
+     }
+    },
+    {
+     "name": "Morgan Rogers",
+     "number": 17,
+     "pos": "AM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2002-07-26",
+     "heightCm": 187,
+     "club": "Aston Villa",
+     "caps": 14,
+     "goals": 1,
+     "season": {
+      "apps": 37,
+      "goals": 10,
+      "assists": 6
+     }
+    },
+    {
+     "name": "Anthony Gordon",
+     "number": 18,
+     "pos": "LW",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2001-02-24",
+     "heightCm": 182,
+     "club": "Newcastle United",
+     "caps": 18,
+     "goals": 2,
+     "season": {
+      "apps": 26,
+      "goals": 6,
+      "assists": 2
+     }
+    },
+    {
+     "name": "Ollie Watkins",
+     "number": 19,
+     "pos": "ST",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1995-12-30",
+     "heightCm": 180,
+     "club": "Aston Villa",
+     "caps": 21,
+     "goals": 6,
+     "season": {
+      "apps": 37,
+      "goals": 16,
+      "assists": 3
+     }
+    },
+    {
+     "name": "Noni Madueke",
+     "number": 20,
+     "pos": "RW",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "2002-03-10",
+     "heightCm": 182,
+     "club": "Arsenal",
+     "caps": 10,
+     "goals": 1,
+     "season": {
+      "apps": 26,
+      "goals": 3,
+      "assists": 1
+     }
+    },
+    {
+     "name": "Eberechi Eze",
+     "number": 21,
+     "pos": "AM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1998-06-29",
+     "heightCm": 178,
+     "club": "Arsenal",
+     "caps": 16,
+     "goals": 3,
+     "season": {
+      "apps": 33,
+      "goals": 7,
+      "assists": 2
+     }
+    },
+    {
+     "name": "Ivan Toney",
+     "number": 22,
+     "pos": "ST",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1996-03-16",
+     "heightCm": 185,
+     "club": "Al-Ahli",
+     "caps": 8,
+     "goals": 1
+    },
+    {
+     "name": "James Trafford",
+     "number": 23,
+     "pos": "GK",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2002-10-10",
+     "heightCm": 197,
+     "club": "Manchester City",
+     "caps": 2,
+     "goals": 0,
+     "season": {
+      "apps": 4,
+      "goals": 0,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Reece James",
+     "number": 24,
+     "pos": "RB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1999-12-08",
+     "heightCm": 180,
+     "club": "Chelsea",
+     "caps": 23,
+     "goals": 1,
+     "season": {
+      "apps": 29,
+      "goals": 2,
+      "assists": 4
+     }
+    },
+    {
+     "name": "Djed Spence",
+     "number": 25,
+     "pos": "LB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2000-08-09",
+     "heightCm": 184,
+     "club": "Tottenham Hotspur",
+     "caps": 5,
+     "goals": 0,
+     "season": {
+      "apps": 30,
+      "goals": 0,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Jarell Quansah",
+     "number": 26,
+     "pos": "CB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2003-01-29",
+     "heightCm": 190,
+     "club": "Bayer Leverkusen",
+     "caps": 2,
+     "goals": 0,
+     "season": {
+      "apps": 28,
+      "goals": 4,
+      "assists": 0
+     }
+    }
+   ],
+   "startingXI": [
+    1,
+    2,
+    5,
+    6,
+    3,
+    4,
+    8,
+    20,
+    10,
+    18,
+    9
+   ]
+  },
+  {
+   "id": "ESP",
+   "name": "Spain",
+   "coach": "Luis de la Fuente",
+   "formation": "4-2-3-1",
+   "formationSource": "https://worldsoccertalk.com/world-cup/are-lamine-yamal-and-lionel-messi-playing-spain-vs-argentina-projected-lineups-for-the-2026-world-cup-final/ (4-2-3-1, same XI); https://www.si.com/soccer/spain-vs-argentina-confirmed-lineups-2026-world-cup-final",
+   "lineupNote": "XI started the quarter-final, semi-final and final. Tied on three uses with the XI that had Pedri for Fabián Ruiz (Pedri 5 starts, Fabián Ruiz 4), which some outlets label 4-3-3.",
+   "players": [
+    {
+     "name": "David Raya",
+     "number": 1,
+     "pos": "GK",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1995-09-15",
+     "heightCm": 186,
+     "club": "Arsenal",
+     "caps": 13,
+     "goals": 0,
+     "season": {
+      "apps": 37,
+      "goals": 0,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Marc Pubill",
+     "number": 2,
+     "pos": "CB",
+     "alt": [
+      "RB"
+     ],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2003-06-20",
+     "heightCm": 191,
+     "club": "Atlético Madrid",
+     "caps": 2,
+     "goals": 0,
+     "season": {
+      "apps": 19,
+      "goals": 1,
+      "assists": 1
+     }
+    },
+    {
+     "name": "Álex Grimaldo",
+     "number": 3,
+     "pos": "LB",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1995-09-20",
+     "heightCm": 171,
+     "club": "Bayer Leverkusen",
+     "caps": 14,
+     "goals": 0,
+     "season": {
+      "apps": 29,
+      "goals": 8,
+      "assists": 7
+     }
+    },
+    {
+     "name": "Eric García",
+     "number": 4,
+     "pos": "CB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2001-01-09",
+     "heightCm": 183,
+     "club": "Barcelona",
+     "caps": 21,
+     "goals": 0,
+     "season": {
+      "apps": 34,
+      "goals": 1,
+      "assists": 1
+     }
+    },
+    {
+     "name": "Marcos Llorente",
+     "number": 5,
+     "pos": "RB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1995-01-30",
+     "heightCm": 183,
+     "club": "Atlético Madrid",
+     "caps": 24,
+     "goals": 0,
+     "season": {
+      "apps": 29,
+      "goals": 0,
+      "assists": 4
+     }
+    },
+    {
+     "name": "Mikel Merino",
+     "number": 6,
+     "pos": "CM",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1996-06-22",
+     "heightCm": 188,
+     "club": "Arsenal",
+     "caps": 43,
+     "goals": 10,
+     "season": {
+      "apps": 22,
+      "goals": 4,
+      "assists": 3
+     }
+    },
+    {
+     "name": "Ferran Torres",
+     "number": 7,
+     "pos": "ST",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2000-02-29",
+     "heightCm": 183,
+     "club": "Barcelona",
+     "caps": 57,
+     "goals": 24,
+     "season": {
+      "apps": 33,
+      "goals": 16,
+      "assists": 2
+     }
+    },
+    {
+     "name": "Fabián Ruiz",
+     "number": 8,
+     "pos": "CM",
+     "alt": [
+      "DM"
+     ],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1996-04-03",
+     "heightCm": 188,
+     "club": "Paris Saint-Germain",
+     "caps": 42,
+     "goals": 6,
+     "season": {
+      "apps": 20,
+      "goals": 1,
+      "assists": 4
+     }
+    },
+    {
+     "name": "Gavi",
+     "number": 9,
+     "pos": "CM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2004-08-05",
+     "heightCm": 173,
+     "club": "Barcelona",
+     "caps": 30,
+     "goals": 5,
+     "season": {
+      "apps": 11,
+      "goals": 0,
+      "assists": 1
+     }
+    },
+    {
+     "name": "Dani Olmo",
+     "number": 10,
+     "pos": "AM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1998-05-07",
+     "heightCm": 179,
+     "club": "Barcelona",
+     "caps": 50,
+     "goals": 12,
+     "season": {
+      "apps": 33,
+      "goals": 7,
+      "assists": 8
+     }
+    },
+    {
+     "name": "Yéremy Pino",
+     "number": 11,
+     "pos": "RW",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2002-10-20",
+     "heightCm": 174,
+     "club": "Crystal Palace",
+     "caps": 23,
+     "goals": 4,
+     "season": {
+      "apps": 36,
+      "goals": 2,
+      "assists": 3
+     }
+    },
+    {
+     "name": "Pedro Porro",
+     "number": 12,
+     "pos": "RB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1999-09-13",
+     "heightCm": 173,
+     "club": "Tottenham Hotspur",
+     "caps": 18,
+     "goals": 0,
+     "season": {
+      "apps": 34,
+      "goals": 1,
+      "assists": 2
+     }
+    },
+    {
+     "name": "Joan Garcia",
+     "number": 13,
+     "pos": "GK",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2001-05-04",
+     "heightCm": 194,
+     "club": "Barcelona",
+     "caps": 2,
+     "goals": 0,
+     "season": {
+      "apps": 30,
+      "goals": 0,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Aymeric Laporte",
+     "number": 14,
+     "pos": "CB",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1994-05-27",
+     "heightCm": 191,
+     "club": "Athletic Bilbao",
+     "caps": 46,
+     "goals": 2,
+     "season": {
+      "apps": 25,
+      "goals": 0,
+      "assists": 1
+     }
+    },
+    {
+     "name": "Álex Baena",
+     "number": 15,
+     "pos": "LW",
+     "alt": [
+      "AM"
+     ],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2001-07-20",
+     "heightCm": 172,
+     "club": "Atlético Madrid",
+     "caps": 17,
+     "goals": 2,
+     "season": {
+      "apps": 27,
+      "goals": 2,
+      "assists": 3
+     }
+    },
+    {
+     "name": "Rodri",
+     "number": 16,
+     "pos": "DM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1996-06-22",
+     "heightCm": 190,
+     "club": "Manchester City",
+     "caps": 62,
+     "goals": 4,
+     "season": {
+      "apps": 21,
+      "goals": 1,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Nico Williams",
+     "number": 17,
+     "pos": "LW",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2002-07-12",
+     "heightCm": 181,
+     "club": "Athletic Bilbao",
+     "caps": 30,
+     "goals": 6,
+     "season": {
+      "apps": 25,
+      "goals": 6,
+      "assists": 3
+     }
+    },
+    {
+     "name": "Martín Zubimendi",
+     "number": 18,
+     "pos": "DM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1999-02-02",
+     "heightCm": 181,
+     "club": "Arsenal",
+     "caps": 26,
+     "goals": 3,
+     "season": {
+      "apps": 38,
+      "goals": 5,
+      "assists": 1
+     }
+    },
+    {
+     "name": "Lamine Yamal",
+     "number": 19,
+     "pos": "RW",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "2007-07-13",
+     "heightCm": 183,
+     "club": "Barcelona",
+     "caps": 25,
+     "goals": 6,
+     "season": {
+      "apps": 28,
+      "goals": 16,
+      "assists": 11
+     }
+    },
+    {
+     "name": "Pedri",
+     "number": 20,
+     "pos": "CM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2002-11-25",
+     "heightCm": 174,
+     "club": "Barcelona",
+     "caps": 41,
+     "goals": 6,
+     "season": {
+      "apps": 29,
+      "goals": 2,
+      "assists": 9
+     }
+    },
+    {
+     "name": "Mikel Oyarzabal",
+     "number": 21,
+     "pos": "ST",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1997-04-21",
+     "heightCm": 181,
+     "club": "Real Sociedad",
+     "caps": 53,
+     "goals": 25,
+     "season": {
+      "apps": 34,
+      "goals": 15,
+      "assists": 4
+     }
+    },
+    {
+     "name": "Pau Cubarsí",
+     "number": 22,
+     "pos": "CB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2007-01-22",
+     "heightCm": 183,
+     "club": "Barcelona",
+     "caps": 12,
+     "goals": 0,
+     "season": {
+      "apps": 31,
+      "goals": 1,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Unai Simón",
+     "number": 23,
+     "pos": "GK",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1997-06-11",
+     "heightCm": 190,
+     "club": "Athletic Bilbao",
+     "caps": 58,
+     "goals": 0,
+     "season": {
+      "apps": 37,
+      "goals": 0,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Marc Cucurella",
+     "number": 24,
+     "pos": "LB",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1998-07-22",
+     "heightCm": 173,
+     "club": "Chelsea",
+     "caps": 24,
+     "goals": 1,
+     "season": {
+      "apps": 34,
+      "goals": 1,
+      "assists": 4
+     }
+    },
+    {
+     "name": "Víctor Muñoz",
+     "number": 25,
+     "pos": "LW",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2003-07-13",
+     "heightCm": 173,
+     "club": "Osasuna",
+     "caps": 2,
+     "goals": 1,
+     "season": {
+      "apps": 34,
+      "goals": 6,
+      "assists": 2
+     }
+    },
+    {
+     "name": "Borja Iglesias",
+     "number": 26,
+     "pos": "ST",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1993-01-17",
+     "heightCm": 187,
+     "club": "Celta Vigo",
+     "caps": 8,
+     "goals": 0,
+     "season": {
+      "apps": 35,
+      "goals": 14,
+      "assists": 2
+     }
+    }
+   ],
+   "startingXI": [
+    23,
+    12,
+    22,
+    14,
+    24,
+    16,
+    8,
+    19,
+    10,
+    15,
+    21
+   ]
+  },
+  {
+   "id": "GER",
+   "name": "Germany",
+   "coach": "Julian Nagelsmann",
+   "formation": "4-2-3-1",
+   "formationSource": "https://www.fanduel.com/research/germany-vs-ivory-coast-confirmed-lineups-and-formations-with-predictions-world-cup-group-e; https://bulinews.com/confirmed-lineups-germany-ivory-coast (4-2-3-1, same XI)",
+   "lineupNote": "XI started vs Curaçao and Ivory Coast.",
+   "players": [
+    {
+     "name": "Manuel Neuer",
+     "number": 1,
+     "pos": "GK",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1986-03-27",
+     "heightCm": 193,
+     "club": "Bayern Munich",
+     "caps": 124,
+     "goals": 0,
+     "season": {
+      "apps": 22,
+      "goals": 0,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Antonio Rüdiger",
+     "number": 2,
+     "pos": "CB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1993-03-03",
+     "heightCm": 190,
+     "club": "Real Madrid",
+     "caps": 82,
+     "goals": 3,
+     "season": {
+      "apps": 18,
+      "goals": 1,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Waldemar Anton",
+     "number": 3,
+     "pos": "CB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1996-07-20",
+     "heightCm": 189,
+     "club": "Borussia Dortmund",
+     "caps": 13,
+     "goals": 0,
+     "season": {
+      "apps": 32,
+      "goals": 2,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Jonathan Tah",
+     "number": 4,
+     "pos": "CB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1996-02-11",
+     "heightCm": 195,
+     "club": "Bayern Munich",
+     "caps": 47,
+     "goals": 1,
+     "season": {
+      "apps": 28,
+      "goals": 2,
+      "assists": 1
+     }
+    },
+    {
+     "name": "Aleksandar Pavlović",
+     "number": 5,
+     "pos": "DM",
+     "alt": [],
+     "foot": "B",
+     "footVerified": true,
+     "birth": "2004-05-03",
+     "heightCm": 188,
+     "club": "Bayern Munich",
+     "caps": 11,
+     "goals": 1,
+     "season": {
+      "apps": 24,
+      "goals": 3,
+      "assists": 1
+     }
+    },
+    {
+     "name": "Joshua Kimmich",
+     "number": 6,
+     "pos": "RB",
+     "alt": [
+      "DM"
+     ],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1995-02-08",
+     "heightCm": 177,
+     "club": "Bayern Munich",
+     "caps": 110,
+     "goals": 10,
+     "season": {
+      "apps": 29,
+      "goals": 2,
+      "assists": 8
+     }
+    },
+    {
+     "name": "Kai Havertz",
+     "number": 7,
+     "pos": "ST",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1999-06-11",
+     "heightCm": 190,
+     "club": "Arsenal",
+     "caps": 58,
+     "goals": 22,
+     "season": {
+      "apps": 12,
+      "goals": 2,
+      "assists": 3
+     }
+    },
+    {
+     "name": "Leon Goretzka",
+     "number": 8,
+     "pos": "CM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1995-02-06",
+     "heightCm": 189,
+     "club": "Bayern Munich",
+     "caps": 70,
+     "goals": 15,
+     "season": {
+      "apps": 31,
+      "goals": 5,
+      "assists": 3
+     }
+    },
+    {
+     "name": "Jamie Leweling",
+     "number": 9,
+     "pos": "RW",
+     "alt": [],
+     "foot": "B",
+     "footVerified": true,
+     "birth": "2001-02-26",
+     "heightCm": 185,
+     "club": "VfB Stuttgart",
+     "caps": 5,
+     "goals": 1,
+     "season": {
+      "apps": 32,
+      "goals": 7,
+      "assists": 9
+     }
+    },
+    {
+     "name": "Jamal Musiala",
+     "number": 10,
+     "pos": "AM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2003-02-26",
+     "heightCm": 180,
+     "club": "Bayern Munich",
+     "caps": 42,
+     "goals": 9,
+     "season": {
+      "apps": 15,
+      "goals": 3,
+      "assists": 4
+     }
+    },
+    {
+     "name": "Nick Woltemade",
+     "number": 11,
+     "pos": "ST",
+     "alt": [
+      "AM"
+     ],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2002-02-14",
+     "heightCm": 198,
+     "club": "Newcastle United",
+     "caps": 11,
+     "goals": 4,
+     "season": {
+      "apps": 34,
+      "goals": 8,
+      "assists": 3
+     }
+    },
+    {
+     "name": "Oliver Baumann",
+     "number": 12,
+     "pos": "GK",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1990-06-02",
+     "heightCm": 187,
+     "club": "TSG Hoffenheim",
+     "caps": 13,
+     "goals": 0,
+     "season": {
+      "apps": 34,
+      "goals": 0,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Pascal Groß",
+     "number": 13,
+     "pos": "CM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1991-06-15",
+     "heightCm": 181,
+     "club": "Brighton & Hove Albion",
+     "caps": 18,
+     "goals": 1,
+     "season": {
+      "apps": 30,
+      "goals": 1,
+      "assists": 4
+     }
+    },
+    {
+     "name": "Maximilian Beier",
+     "number": 14,
+     "pos": "ST",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2002-10-17",
+     "heightCm": 185,
+     "club": "Borussia Dortmund",
+     "caps": 9,
+     "goals": 0,
+     "season": {
+      "apps": 32,
+      "goals": 9,
+      "assists": 6
+     }
+    },
+    {
+     "name": "Nico Schlotterbeck",
+     "number": 15,
+     "pos": "CB",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1999-12-01",
+     "heightCm": 191,
+     "club": "Borussia Dortmund",
+     "caps": 27,
+     "goals": 0,
+     "season": {
+      "apps": 28,
+      "goals": 5,
+      "assists": 1
+     }
+    },
+    {
+     "name": "Angelo Stiller",
+     "number": 16,
+     "pos": "DM",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "2001-04-04",
+     "heightCm": 183,
+     "club": "VfB Stuttgart",
+     "caps": 8,
+     "goals": 0,
+     "season": {
+      "apps": 34,
+      "goals": 2,
+      "assists": 5
+     }
+    },
+    {
+     "name": "Florian Wirtz",
+     "number": 17,
+     "pos": "AM",
+     "alt": [
+      "LW"
+     ],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2003-05-03",
+     "heightCm": 176,
+     "club": "Liverpool",
+     "caps": 41,
+     "goals": 11,
+     "season": {
+      "apps": 33,
+      "goals": 5,
+      "assists": 3
+     }
+    },
+    {
+     "name": "Nathaniel Brown",
+     "number": 18,
+     "pos": "LB",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "2003-06-16",
+     "heightCm": 176,
+     "club": "Eintracht Frankfurt",
+     "caps": 5,
+     "goals": 0,
+     "season": {
+      "apps": 33,
+      "goals": 4,
+      "assists": 4
+     }
+    },
+    {
+     "name": "Leroy Sané",
+     "number": 19,
+     "pos": "RW",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1996-01-11",
+     "heightCm": 183,
+     "club": "Galatasaray",
+     "caps": 76,
+     "goals": 17
+    },
+    {
+     "name": "Nadiem Amiri",
+     "number": 20,
+     "pos": "CM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1996-10-27",
+     "heightCm": 178,
+     "club": "Mainz 05",
+     "caps": 11,
+     "goals": 1,
+     "season": {
+      "apps": 26,
+      "goals": 12,
+      "assists": 2
+     }
+    },
+    {
+     "name": "Alexander Nübel",
+     "number": 21,
+     "pos": "GK",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1996-09-30",
+     "heightCm": 193,
+     "club": "VfB Stuttgart",
+     "caps": 3,
+     "goals": 0,
+     "season": {
+      "apps": 34,
+      "goals": 0,
+      "assists": 1
+     }
+    },
+    {
+     "name": "David Raum",
+     "number": 22,
+     "pos": "LB",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1998-04-22",
+     "heightCm": 180,
+     "club": "RB Leipzig",
+     "caps": 37,
+     "goals": 1,
+     "season": {
+      "apps": 30,
+      "goals": 3,
+      "assists": 7
+     }
+    },
+    {
+     "name": "Felix Nmecha",
+     "number": 23,
+     "pos": "CM",
+     "alt": [
+      "DM"
+     ],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2000-10-10",
+     "heightCm": 190,
+     "club": "Borussia Dortmund",
+     "caps": 8,
+     "goals": 1,
+     "season": {
+      "apps": 29,
+      "goals": 2,
+      "assists": 3
+     }
+    },
+    {
+     "name": "Malick Thiaw",
+     "number": 24,
+     "pos": "CB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2001-08-08",
+     "heightCm": 194,
+     "club": "Newcastle United",
+     "caps": 5,
+     "goals": 0,
+     "season": {
+      "apps": 35,
+      "goals": 4,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Assan Ouédraogo",
+     "number": 25,
+     "pos": "CM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2006-05-09",
+     "heightCm": 191,
+     "club": "RB Leipzig",
+     "caps": 1,
+     "goals": 1,
+     "season": {
+      "apps": 19,
+      "goals": 4,
+      "assists": 3
+     }
+    },
+    {
+     "name": "Deniz Undav",
+     "number": 26,
+     "pos": "ST",
+     "alt": [],
+     "foot": "B",
+     "footVerified": true,
+     "birth": "1996-07-19",
+     "heightCm": 179,
+     "club": "VfB Stuttgart",
+     "caps": 9,
+     "goals": 6,
+     "season": {
+      "apps": 29,
+      "goals": 19,
+      "assists": 7
+     }
+    }
+   ],
+   "startingXI": [
+    1,
+    6,
+    4,
+    15,
+    18,
+    23,
+    5,
+    19,
+    10,
+    17,
+    7
+   ]
+  },
+  {
+   "id": "NED",
+   "name": "Netherlands",
+   "coach": "Ronald Koeman",
+   "formation": "4-3-3",
+   "formationSource": "https://www.fanduel.com/research/netherlands-vs-sweden-confirmed-lineups-and-formations-with-predictions-world-cup-2026 (4-3-3, same XI)",
+   "lineupNote": "No XI was repeated. This is the XI vs Sweden, which is also the 11 players with most starts. The Morocco match was reported as a back three/five.",
+   "players": [
+    {
+     "name": "Bart Verbruggen",
+     "number": 1,
+     "pos": "GK",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2002-08-18",
+     "heightCm": 193,
+     "club": "Brighton & Hove Albion",
+     "caps": 29,
+     "goals": 0,
+     "season": {
+      "apps": 38,
+      "goals": 0,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Lutsharel Geertruida",
+     "number": 2,
+     "pos": "RB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2000-07-18",
+     "heightCm": 185,
+     "club": "Sunderland",
+     "caps": 21,
+     "goals": 0,
+     "season": {
+      "apps": 28,
+      "goals": 0,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Marten de Roon",
+     "number": 3,
+     "pos": "DM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1991-03-29",
+     "heightCm": 186,
+     "club": "Atalanta",
+     "caps": 43,
+     "goals": 1,
+     "season": {
+      "apps": 34,
+      "goals": 1,
+      "assists": 2
+     }
+    },
+    {
+     "name": "Virgil van Dijk",
+     "number": 4,
+     "pos": "CB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1991-07-08",
+     "heightCm": 195,
+     "club": "Liverpool",
+     "caps": 92,
+     "goals": 12,
+     "season": {
+      "apps": 38,
+      "goals": 6,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Nathan Aké",
+     "number": 5,
+     "pos": "CB",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1995-02-18",
+     "heightCm": 180,
+     "club": "Manchester City",
+     "caps": 59,
+     "goals": 5,
+     "season": {
+      "apps": 18,
+      "goals": 0,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Jan Paul van Hecke",
+     "number": 6,
+     "pos": "CB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2000-06-08",
+     "heightCm": 189,
+     "club": "Brighton & Hove Albion",
+     "caps": 12,
+     "goals": 0,
+     "season": {
+      "apps": 36,
+      "goals": 3,
+      "assists": 3
+     }
+    },
+    {
+     "name": "Justin Kluivert",
+     "number": 7,
+     "pos": "AM",
+     "alt": [],
+     "foot": "B",
+     "footVerified": true,
+     "birth": "1999-05-05",
+     "heightCm": 173,
+     "club": "Bournemouth",
+     "caps": 12,
+     "goals": 0,
+     "season": {
+      "apps": 20,
+      "goals": 2,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Ryan Gravenberch",
+     "number": 8,
+     "pos": "DM",
+     "alt": [
+      "CM"
+     ],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2002-05-16",
+     "heightCm": 190,
+     "club": "Liverpool",
+     "caps": 27,
+     "goals": 1,
+     "season": {
+      "apps": 36,
+      "goals": 5,
+      "assists": 3
+     }
+    },
+    {
+     "name": "Wout Weghorst",
+     "number": 9,
+     "pos": "ST",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1992-08-07",
+     "heightCm": 197,
+     "club": "Ajax",
+     "caps": 52,
+     "goals": 14,
+     "season": {
+      "apps": 27,
+      "goals": 8,
+      "assists": 4
+     }
+    },
+    {
+     "name": "Memphis Depay",
+     "number": 10,
+     "pos": "ST",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1994-02-13",
+     "heightCm": 178,
+     "club": "Corinthians",
+     "caps": 109,
+     "goals": 55
+    },
+    {
+     "name": "Cody Gakpo",
+     "number": 11,
+     "pos": "LW",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1999-05-07",
+     "heightCm": 193,
+     "club": "Liverpool",
+     "caps": 50,
+     "goals": 21,
+     "season": {
+      "apps": 36,
+      "goals": 7,
+      "assists": 5
+     }
+    },
+    {
+     "name": "Mats Wieffer",
+     "number": 12,
+     "pos": "DM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1999-11-16",
+     "heightCm": 189,
+     "club": "Brighton & Hove Albion",
+     "caps": 15,
+     "goals": 1,
+     "season": {
+      "apps": 26,
+      "goals": 2,
+      "assists": 3
+     }
+    },
+    {
+     "name": "Robin Roefs",
+     "number": 13,
+     "pos": "GK",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "2003-01-17",
+     "heightCm": 193,
+     "club": "Sunderland",
+     "caps": 1,
+     "goals": 0,
+     "season": {
+      "apps": 35,
+      "goals": 0,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Tijjani Reijnders",
+     "number": 14,
+     "pos": "CM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1998-07-29",
+     "heightCm": 185,
+     "club": "Manchester City",
+     "caps": 32,
+     "goals": 7,
+     "season": {
+      "apps": 28,
+      "goals": 5,
+      "assists": 2
+     }
+    },
+    {
+     "name": "Micky van de Ven",
+     "number": 15,
+     "pos": "LB",
+     "alt": [
+      "CB"
+     ],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "2001-04-19",
+     "heightCm": 193,
+     "club": "Tottenham Hotspur",
+     "caps": 21,
+     "goals": 1,
+     "season": {
+      "apps": 35,
+      "goals": 4,
+      "assists": 1
+     }
+    },
+    {
+     "name": "Guus Til",
+     "number": 16,
+     "pos": "AM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1997-12-22",
+     "heightCm": 188,
+     "club": "PSV Eindhoven",
+     "caps": 7,
+     "goals": 1,
+     "season": {
+      "apps": 29,
+      "goals": 14,
+      "assists": 4
+     }
+    },
+    {
+     "name": "Noa Lang",
+     "number": 17,
+     "pos": "LW",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1999-06-17",
+     "heightCm": 176,
+     "club": "Galatasaray",
+     "caps": 15,
+     "goals": 3
+    },
+    {
+     "name": "Donyell Malen",
+     "number": 18,
+     "pos": "RW",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1999-01-19",
+     "heightCm": 178,
+     "club": "Roma",
+     "caps": 53,
+     "goals": 13,
+     "season": {
+      "apps": 39,
+      "goals": 18,
+      "assists": 3
+     }
+    },
+    {
+     "name": "Brian Brobbey",
+     "number": 19,
+     "pos": "ST",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2002-02-01",
+     "heightCm": 181,
+     "club": "Sunderland",
+     "caps": 12,
+     "goals": 1,
+     "season": {
+      "apps": 31,
+      "goals": 7,
+      "assists": 1
+     }
+    },
+    {
+     "name": "Teun Koopmeiners",
+     "number": 20,
+     "pos": "AM",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "1998-02-28",
+     "heightCm": 185,
+     "club": "Juventus",
+     "caps": 28,
+     "goals": 3,
+     "season": {
+      "apps": 33,
+      "goals": 0,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Frenkie de Jong",
+     "number": 21,
+     "pos": "CM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1997-05-12",
+     "heightCm": 181,
+     "club": "Barcelona",
+     "caps": 66,
+     "goals": 2,
+     "season": {
+      "apps": 25,
+      "goals": 1,
+      "assists": 5
+     }
+    },
+    {
+     "name": "Denzel Dumfries",
+     "number": 22,
+     "pos": "RB",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "1996-04-18",
+     "heightCm": 188,
+     "club": "Inter Milan",
+     "caps": 72,
+     "goals": 11,
+     "season": {
+      "apps": 20,
+      "goals": 3,
+      "assists": 1
+     }
+    },
+    {
+     "name": "Mark Flekken",
+     "number": 23,
+     "pos": "GK",
+     "alt": [],
+     "foot": "B",
+     "footVerified": true,
+     "birth": "1993-06-13",
+     "heightCm": 195,
+     "club": "Bayer Leverkusen",
+     "caps": 12,
+     "goals": 0,
+     "season": {
+      "apps": 24,
+      "goals": 0,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Crysencio Summerville",
+     "number": 24,
+     "pos": "LW",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2001-10-30",
+     "heightCm": 172,
+     "club": "West Ham United",
+     "caps": 2,
+     "goals": 0,
+     "season": {
+      "apps": 31,
+      "goals": 5,
+      "assists": 2
+     }
+    },
+    {
+     "name": "Jorrel Hato",
+     "number": 25,
+     "pos": "LB",
+     "alt": [],
+     "foot": "L",
+     "footVerified": true,
+     "birth": "2006-03-07",
+     "heightCm": 182,
+     "club": "Chelsea",
+     "caps": 8,
+     "goals": 0,
+     "season": {
+      "apps": 22,
+      "goals": 0,
+      "assists": 0
+     }
+    },
+    {
+     "name": "Quinten Timber",
+     "number": 26,
+     "pos": "CM",
+     "alt": [],
+     "foot": "R",
+     "footVerified": true,
+     "birth": "2001-06-17",
+     "heightCm": 176,
+     "club": "Marseille",
+     "caps": 11,
+     "goals": 1,
+     "season": {
+      "apps": 32,
+      "goals": 2,
+      "assists": 4
+     }
+    }
+   ],
+   "startingXI": [
+    1,
+    22,
+    6,
+    4,
+    15,
+    8,
+    21,
+    14,
+    18,
+    19,
+    11
+   ]
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+// node tools/shot.mjs out.png "viewer.html?..." [w h]   (several pairs allowed, run in parallel)
+import { createRequire } from 'node:module'; const { chromium } = createRequire('/')('playwright');
+const a = process.argv.slice(2); const jobs = []; for (let i = 0; i < a.length; i += 2) jobs.push([a[i], a[i + 1]]);
+const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+let k = 0; await Promise.all([0, 1, 2].map(async () => { while (k < jobs.length) { const [o, u] = jobs[k++]; const q = new URLSearchParams(u.split('?')[1]); const p = await b.newPage({ viewport: { width: +(q.get('w') ?? 1400), height: +(q.get('h') ?? 700) } }); p.on('console', m => ['error', 'warning'].includes(m.type()) && !/GPU stall|swiftshader/i.test(m.text()) && console.log('[' + o.split('/').pop() + ']', m.text().slice(0, 1500))); p.on('pageerror', e => console.log('PAGEERR', e.message)); await p.goto('http://127.0.0.1:5173/' + u); await p.waitForFunction('window.READY', null, { timeout: 90000 }); await p.screenshot({ path: o }); await p.close(); } })); await b.close();

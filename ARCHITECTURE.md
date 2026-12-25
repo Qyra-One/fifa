@@ -36,3 +36,10 @@ Recordings are made offline in three steps, all in `tools/commentary`:
 1. `lines.mjs` holds the script and `ipa.mjs` how each surname is said. `squads.ts` refreshes `names.json` when squads change.
 2. `synth.mjs` reads the lines with Kokoro; `voice.py` performs them (calm about 130 Hz, excited 175 Hz, goals 230 Hz, with more effort and level).
 3. `manifest.mjs` joins the lines into packs (`public/assets/vo/*.bin`, one per player, team and purpose) and writes `src/audio/lines.json`. A match fetches only the packs it needs.
+
+## Kicks, saves and the ball
+- `src/anim/swing.ts` places both feet for a kick or a trap from where the ball will be at contact; the clip only moves hips, trunk and arms. `Locomotion` takes the feet back when it ends.
+- `Match.planSave` decides a save once (`Save`: point, time, body roll). `keeper()` waits until the dive will meet the ball; `stage.ts` puts the gloves on that point.
+- `Ball` gives a touched ball rolling spin; a proper kick (`launch`) sets its own. `netHit` reports how far the net is pushed, which `goalnet.ts` draws.
+- An opponent can only take the ball from its owner by `tackle()`, or once it is 1.75 m away from him.
+- `cutOff()` in `ai.ts` finds the first point where a defender can get in front of the runner. Lower levels do without it and run slower against a person.

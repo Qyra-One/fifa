@@ -94,3 +94,18 @@ Running: the legs froze when a player was moved to a new spot while already at s
 Difficulty is too low: a crude scripted player averages 6.5-0.5 on the easiest level and 4.5-1.3 on the hardest (six short matches each). Many of the goals come from runners who are clean through on the keeper. Faster keeper reactions were tried, made no clear difference and were taken out.
 
 Checks: types and build pass, unit tests 32 of 32, two-phone suite 44 of 44, solo suite 32 of 32. No frame rate was measured: there is no graphics chip here.
+
+## On-pitch rebuild, 25 December 2026
+Unit tests 39 of 39 (seven new ones in `tests/physics.test.ts`), two-phone browser suite 44 of 44, one-phone suite 32 of 32, type check and build clean.
+
+| | Before | After |
+|---|---|---|
+| Attacks that end with the ball changing side without a tackle, a kick or a shot (computer v computer, per match) | 12.2 | 1.3 |
+| Ball after a goal | rolled back out past the penalty spot | stays in the net |
+| Scripted player who runs straight at goal, hardest level | 4.5-1.3 | 0.5-1.2 |
+
+A second scripted player that also passes to open team-mates: about 1.3-0.5 on the easiest level, 1.0-0.5, 1.5-0.5, 0.2-0.7, and 0.0-1.2 on the hardest (six short matches each, so expect noise). Neither script plays like a person.
+
+Keeper, 40 staged shots drawn in the browser: 32 saved, hand to centre of ball at the save median 0.13 m, p90 0.31 m, touching (under 0.22 m) 72%.
+
+Unhindered shots, 90 from each spot: 88% scored from 8 m, 47% from 16 m, 7% from 22 m, 3% from 27 m. Computer v computer: 12.3 shots, 5.7 on target, 1.3 goals, 168 passes (65% complete) per match of three-minute halves.

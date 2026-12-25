@@ -19,7 +19,13 @@
 - [x] Sculpted heads for Ronaldo, Bellingham, Neymar and Musiala
 - [ ] Point qyra.page at GitHub and switch on Pages (repository owner)
 - [x] Passing led by stick direction
-- [ ] Defending and keepers against a runner who gets clean through (a scripted player wins about 5-1 even on the hardest level)
+- [x] Kicks rebuilt: planted foot, wind-up, contact at the ball, follow-through; a foot held out to receive
+- [x] Keeper rebuilt: dives, stands and smothers timed to put the gloves on the ball
+- [x] Defending rebuilt: goal-side containing, cutting off the run, cover near goal, tackles needed to win the ball; five levels regraded
+- [x] Ball rebuilt: skid then roll, pace of passes, rebounds off bodies, a net that gives and holds the ball
+- [ ] Gloves meet the ball on about 7 saves in 10; the rest are blocks with the body or a few centimetres out
+- [ ] Turning and small steps still simpler than the reference game; tackles and falls still use fixed animations
+- [ ] Crosses are rare from the computer (about 2 to 4 a match)
 - [ ] Two real phones on the live address
 - [ ] Frame rate and heat on an M4 MacBook Air at 1080p
 - [ ] Safari and Firefox pass

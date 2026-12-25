@@ -123,7 +123,7 @@ export class Rig {
 }
 const CONTACT = [B.pelvis, .115, B.chest, .12, B.head, .06, B.shinL, .055, B.shinR, .055, B.footL, .072, B.footR, .072, B.toesL, .024, B.toesR, .024, B.handL, .03, B.handR, .03, B.farmL, .045, B.farmR, .045, B.uarmL, .06, B.uarmR, .06];
 const TM = new Float32Array(4), TQ = new Float32Array(4), TL = new Float32Array(4);
-const m2q = (o: Q, xx: number, xy: number, xz: number, yx: number, yy: number, yz: number, zx: number, zy: number, zz: number) => { // columns x,y,z
+export const m2q = (o: Q, xx: number, xy: number, xz: number, yx: number, yy: number, yz: number, zx: number, zy: number, zz: number) => { // columns x,y,z
   const t = xx + yy + zz; let s;
   if (t > 0) { s = Math.sqrt(t + 1) * 2; o[3] = s / 4; o[0] = (yz - zy) / s; o[1] = (zx - xz) / s; o[2] = (xy - yx) / s; }
   else if (xx > yy && xx > zz) { s = Math.sqrt(1 + xx - yy - zz) * 2; o[3] = (yz - zy) / s; o[0] = s / 4; o[1] = (yx + xy) / s; o[2] = (zx + xz) / s; }

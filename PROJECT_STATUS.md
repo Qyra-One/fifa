@@ -12,6 +12,6 @@ Matches with full rules, computer opponents, substitutions, formations, extra ti
 - **Controller latency over Wi-Fi.** Only measured on one machine (see `TEST_RESULTS.md`).
 
 ## Known limits
-- Player faces are modelled by hand from features such as hair, beard, skin tone, build and face shape. They are not face scans, so stars are recognisable rather than exact.
+- Ten players (Messi, Vinícius, Kane, Yamal, Dembélé, Mbappé, Olise, Wirtz, Bruno Fernandes, Vitinha) have heads fitted to measurements from reference pictures. The other 198 use hand-written descriptions with the same hair, eye and skin rendering, so they suggest the player rather than match them. None are face scans.
 - Detailed skin and sweat appear in close-ups on Ultra, High and Balanced.
 - No TURN server: on strict networks, controllers use the slower relay path.

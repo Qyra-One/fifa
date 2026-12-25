@@ -8,5 +8,6 @@ Browser 3D football. TypeScript, three.js (WebGL2), Vite. No server of our own; 
 - Real player names and likenesses are used at the owner's request. Attributes come from `src/data/ratings.ts` and `scouting.ts`; never import ratings from commercial games.
 - A localhost QR code must never be presented as working on phones. The lobby warns about it; keep that.
 - No paid services, no secrets in the repository.
+- Faces: `looks.bin`, `looks.webp`, `folds.webp` come from `tools/likeness`. Never commit or ship reference photos.
 - Dev pages: `viewer.html`, `faces.html?ids=FRA-10&d=1`, `portraits.html` (driven by `tools/portraits.mjs`).
 - URL switches: `?q=Ultra|High|Balanced|Performance`, `?half=30`, `?seed=5`, `?nointro`, `?dev`, `?broker=ws://…`, `?pad=https://…/pad.html`. F2 or the backquote key opens the developer dashboard.

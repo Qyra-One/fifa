@@ -7,6 +7,8 @@
 - [x] Menus, squads, HUD, reports, tournament, training, settings
 - [x] QR rooms, phone controller, reconnect, rematch
 - [x] Unit, simulation and two-phone browser tests
+- [x] Heads fitted to reference measurements: 10 of 208 players
+- [ ] Fit the remaining 198 players (needs a permitted source of reference pictures)
 - [ ] Switch on GitHub Pages (repository owner)
 - [ ] Two real phones on the live address
 - [ ] Frame rate and heat on an M4 MacBook Air at 1080p

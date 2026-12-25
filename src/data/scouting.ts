@@ -90,11 +90,11 @@ const RAW: Record<string, string> = {
 4 Oopa-meccano 7 s0 2 14 8 A tsh
 5 Koon-day 5 t0 1 41 7 A tce
 6 Konay 7 f0 1 14 7 B ets
-7 Dem-bellay 6 f0 1 14 8 S dfpxac h3k-3j-3B-3
+7 Dem-bellay 6 f0 3 14 8 S dfpxac h3k-3j-3B-3
 8 Shoo-ah-maynee 7 f0 3 14 6 A ths
 9 Tooram 7 f0 3 14 8 B sh h2B3
 10 Em-bappay 5 z0 0 47 9 S dfwac h2j-1n2o2k1c1
-11 Oleesay 4 c1 1 75 7 S pxdfc h2
+11 Oleesay 5 r0 4 75 7 S pxdfc h2
 12 Barcola 5 c0 1 47 9 A da
 13 Kontay 7 b0 1 14 5 B te h-3B-2
 14 Rabbio 1 l2 3 65 5 A epc h3l2
@@ -118,7 +118,7 @@ const RAW: Record<string, string> = {
 6 Gwayhee 6 f0 1 14 6 A tcs
 7 Sacka 6 f0 2 14 8 A dxfc h-1
 8 Anderson 0 m4 2 62 6 A etp
-9 Kane 0 s4 3 26 5 S fpwhc j3h2c2l1
+9 Kane 0 m4 7 26 5 S fpwhc j3h2c2l1
 10 Bellingham 4 f0 2 47 7 S dephsc h2
 11 Rashford 5 f0 1 41 8 B fwd
 12 Livramento 4 c1 1 47 8 B ea
@@ -154,7 +154,7 @@ const RAW: Record<string, string> = {
 16 Rodree 1 n1 3 26 4 S ptcsw h2l2
 17 Nico_Williams 6 t7 1 14 9 A dxa
 18 Zoobi-mendy 1 n2 2 62 5 A ptc
-19 Yamahl 5 c0 0 47 8 S dpxac h2o2k-1B-4
+19 Yamahl 5 c0 0 47 8 S dpxac h2o2k-1B-4H7
 20 Pedree 1 n1 2 56 5 S pcdea h1k-3B-3
 21 Oyar-thabal 0 n2 2 62 6 A fpc
 22 Koobar-see 1 n2 0 65 6 A pct
